@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace TravelXperience.Layers.Entities
 {
-    internal class Iva
+    public class Iva
     {
         public int IvaId { get; set; }
         public decimal Porcentaje { get; set; }

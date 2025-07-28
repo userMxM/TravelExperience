@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace TravelXperience.Layers.Entities
 {
-    internal class DetalleFactura
+    public class DetalleFactura
     {
         public int DetalleId { get; set; }
         public int FacturaId { get; set; }

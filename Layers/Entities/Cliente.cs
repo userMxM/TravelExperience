@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace TravelXperience.Layers.Entities
 {
-    internal class Cliente
+    public class Cliente
     {
         public string Identificacion { get; set; }
         public string TipoDocumento { get; set; } // "CED" o "PAS"
@@ -17,9 +17,10 @@ namespace TravelXperience.Layers.Entities
         public string Telefono { get; set; }
         public string Correo { get; set; }
         public string Direccion { get; set; }
-        public string Provincia { get; set; }
+        public int IdProvincia { get; set; }
         public byte[] Fotografia { get; set; } // imagen en bytes
 
+        public Provincia Provincia { get; set; }
         public override string ToString() => $"{Nombre} {Apellido1}";
 
     }

@@ -90,9 +90,11 @@
     <Compile Include="Layers\Entities\EncabezadoFactura.cs" />
     <Compile Include="Layers\Entities\Excursion.cs" />
     <Compile Include="Layers\Entities\Iva.cs" />
+    <Compile Include="Layers\Entities\Provincia.cs" />
     <Compile Include="Layers\Entities\Rol.cs" />
+    <Compile Include="Layers\Entities\TipoPago.cs" />
+    <Compile Include="Layers\Entities\Tiquete.cs" />
     <Compile Include="Layers\Entities\Usuario.cs" />
-    <Compile Include="Layers\Entities\Vendedor.cs" />
     <Compile Include="Layers\Persistencia\DataBase.cs" />
     <Compile Include="Layers\Persistencia\FactoryConexion.cs" />
     <Compile Include="Layers\Persistencia\FactoryDataBase.cs" />

@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace TravelXperience.Layers.Entities
 {
-    internal class Autobus
+    public class Autobus
     {
       
-        public string Placa { get; set; }
+        public int IdAutobus { get; set; }
         public string Descripcion { get; set; }
         public int CantidadAsientos { get; set; }
     }
