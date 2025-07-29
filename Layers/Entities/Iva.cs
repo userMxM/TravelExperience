@@ -8,7 +8,7 @@ namespace TravelXperience.Layers.Entities
 {
     public class Iva
     {
-        public int IvaId { get; set; }
+        public DateTime Fecha { get; set; }
         public decimal Porcentaje { get; set; }
     }
 }

@@ -8,20 +8,19 @@ namespace TravelXperience.Layers.Entities
 {
     public class EncabezadoFactura
     {
-        public int FacturaId { get; set; }
-        public int ClienteId { get; set; }
-        public int VendedorId { get; set; }
+        public int IdFactura { get; set; }
+        public int IdCliente { get; set; }
+        public int IdUsuario { get; set; }
+        public int IdTipoPago { get; set; }
         public DateTime Fecha { get; set; }
         public string MetodoPago { get; set; } // Tarjeta o Sinpe
         public string NumeroPago { get; set; }
-        public decimal DescuentoPorc { get; set; }
-        public decimal MontoTotalColones { get; set; }
-        public decimal MontoTotalDolares { get; set; }
         public string XmlFactura { get; set; } // guardado como string o XML
         public byte[] FirmaCliente { get; set; }
 
         public Cliente Cliente { get; set; }
-        public Vendedor Vendedor { get; set; }
+        public Usuario Usuario { get; set; }
+        public TipoPago TipoPago { get; set; }
 
         public List<DetalleFactura> Detalles { get; set; }
     }
