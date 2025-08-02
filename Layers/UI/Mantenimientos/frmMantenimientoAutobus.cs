@@ -113,5 +113,100 @@ namespace TravelXperience.Layers.UI.Mantenimientos
 
             }
         }
+
+        private void btnNuevo_Click(object sender, EventArgs e)
+        {
+            this.CambiarEstado(EstadoMantenimiento.Nuevo);
+        }
+
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            Autobus oAutobus = null;
+            try
+            {
+                if (dgvDatos.SelectedRows.Count > 0)
+                {
+                    // Cambiar de estado
+                    this.CambiarEstado(EstadoMantenimiento.Editar);
+                    oAutobus = this.dgvDatos.SelectedRows[0].DataBoundItem as Autobus;
+                    this.txtPlaca.Text = oAutobus.IdAutobus.ToString();
+                    this.txtDescripcion.Text = oAutobus.Descripcion;
+                    this.nudCantidadAsientos.Value = (int) oAutobus.CantidadAsientos;
+                 
+                }
+                else
+                {
+                    MessageBox.Show("Seleccione el registro !", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+        }
+
+        private void dgvDatos_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvDatos.SelectedRows.Count > 0)
+            {
+                var autobus = dgvDatos.SelectedRows[0].DataBoundItem as Autobus;
+                txtPlaca.Text = autobus.IdAutobus.ToString();
+                txtDescripcion.Text = autobus.Descripcion;
+                nudCantidadAsientos.Value = autobus.CantidadAsientos;
+               
+            }
+        }
+
+        private void btnAceptar_Click(object sender, EventArgs e)
+        {
+            Autobus oAutobus = null;
+            IBLLAutobus _IBLLAutobus = new BLLAutobus();
+
+            try
+            {
+
+
+                if (nudCantidadAsientos.Value <= 0)
+                {
+                    MessageBox.Show("La cantidad debe ser mayor que cero.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+
+                // Validación del código
+                if (!int.TryParse(txtPlaca.Text, out int codigo))
+                {
+                    MessageBox.Show("El código debe ser un valor numérico válido!", "Atención");
+                    return;
+                }
+
+                oAutobus = new Autobus
+                {
+                    IdAutobus = codigo,
+                    Descripcion = this.txtDescripcion.Text,
+                    CantidadAsientos = (int)this.nudCantidadAsientos.Value,
+                
+                };
+
+                oAutobus = _IBLLAutobus.SaveAutobus(oAutobus);
+
+                if (oAutobus != null)
+                {
+                    CargarDatos();
+                    MessageBox.Show("Producto guardado exitosamente!", "Éxito",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }
