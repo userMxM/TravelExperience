@@ -196,7 +196,7 @@ namespace TravelXperience.Layers.DAL
             return new Cliente
             {
                 Identificacion = reader["Identificacion"].ToString(),
-                TipoDocumento = reader["TipoDocumento"].ToString(),
+               
                 Nombre = reader["Nombre"].ToString(),
                 Apellido1 = reader["Apellido1"].ToString(),
                 Apellido2 = reader["Apellido2"].ToString(),
@@ -212,7 +212,7 @@ namespace TravelXperience.Layers.DAL
          private static void AgregarParametrosCliente(SqlCommand comando, Cliente pCliente)
        {
             comando.Parameters.AddWithValue("@Identificacion", pCliente.Identificacion);
-            comando.Parameters.AddWithValue("@TipoDocumento", pCliente.TipoDocumento);
+           
             comando.Parameters.AddWithValue("@Nombre", pCliente.Nombre);
             comando.Parameters.AddWithValue("@Apellido1", pCliente.Apellido1);
             comando.Parameters.AddWithValue("@Apellido2", (object)pCliente.Apellido2 ?? DBNull.Value);

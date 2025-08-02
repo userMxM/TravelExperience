@@ -28,26 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMantenimientoAutobus));
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvDatos = new System.Windows.Forms.DataGridView();
             this.tblContainerClientes = new System.Windows.Forms.TableLayoutPanel();
-            this.txtApellidos = new System.Windows.Forms.TextBox();
+            this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.lblNombre = new System.Windows.Forms.Label();
-            this.txtIdentificacion = new System.Windows.Forms.TextBox();
+            this.txtPlaca = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
+            this.nudCantidadAsientos = new System.Windows.Forms.NumericUpDown();
             this.tstPrincipal = new System.Windows.Forms.ToolStrip();
             this.btnNuevo = new System.Windows.Forms.ToolStripButton();
             this.btnEditar = new System.Windows.Forms.ToolStripButton();
             this.btnBorrar = new System.Windows.Forms.ToolStripButton();
             this.btnSalir = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.erp = new System.Windows.Forms.ErrorProvider(this.components);
+            this.btnBuscar = new System.Windows.Forms.Button();
+            this.btnAceptar = new System.Windows.Forms.Button();
+            this.btnCancelar = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
             this.tblContainerClientes.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudCantidadAsientos)).BeginInit();
             this.tstPrincipal.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.erp)).BeginInit();
             this.SuspendLayout();
             // 
             // statusStrip1
@@ -58,28 +64,31 @@
             this.statusStrip1.TabIndex = 17;
             this.statusStrip1.Text = "statusStrip1";
             // 
-            // dataGridView1
+            // dgvDatos
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(375, 42);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(425, 257);
-            this.dataGridView1.TabIndex = 16;
+            this.dgvDatos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDatos.Location = new System.Drawing.Point(375, 42);
+            this.dgvDatos.Name = "dgvDatos";
+            this.dgvDatos.Size = new System.Drawing.Size(425, 257);
+            this.dgvDatos.TabIndex = 16;
             // 
             // tblContainerClientes
             // 
             this.tblContainerClientes.ColumnCount = 2;
             this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 44.03183F));
             this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 55.96817F));
-            this.tblContainerClientes.Controls.Add(this.txtApellidos, 1, 1);
+            this.tblContainerClientes.Controls.Add(this.txtDescripcion, 1, 1);
             this.tblContainerClientes.Controls.Add(this.lblNombre, 0, 0);
-            this.tblContainerClientes.Controls.Add(this.txtIdentificacion, 1, 0);
+            this.tblContainerClientes.Controls.Add(this.txtPlaca, 1, 0);
             this.tblContainerClientes.Controls.Add(this.label2, 0, 2);
             this.tblContainerClientes.Controls.Add(this.label1, 0, 1);
-            this.tblContainerClientes.Controls.Add(this.numericUpDown1, 1, 2);
+            this.tblContainerClientes.Controls.Add(this.nudCantidadAsientos, 1, 2);
+            this.tblContainerClientes.Controls.Add(this.btnAceptar, 0, 12);
+            this.tblContainerClientes.Controls.Add(this.btnCancelar, 1, 12);
+            this.tblContainerClientes.Controls.Add(this.btnBuscar, 1, 3);
             this.tblContainerClientes.Location = new System.Drawing.Point(0, 42);
             this.tblContainerClientes.Name = "tblContainerClientes";
-            this.tblContainerClientes.RowCount = 12;
+            this.tblContainerClientes.RowCount = 13;
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -92,16 +101,17 @@
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tblContainerClientes.Size = new System.Drawing.Size(377, 257);
             this.tblContainerClientes.TabIndex = 15;
             // 
-            // txtApellidos
+            // txtDescripcion
             // 
-            this.txtApellidos.BackColor = System.Drawing.Color.White;
-            this.txtApellidos.Location = new System.Drawing.Point(169, 29);
-            this.txtApellidos.Name = "txtApellidos";
-            this.txtApellidos.Size = new System.Drawing.Size(175, 20);
-            this.txtApellidos.TabIndex = 8;
+            this.txtDescripcion.BackColor = System.Drawing.Color.White;
+            this.txtDescripcion.Location = new System.Drawing.Point(169, 29);
+            this.txtDescripcion.Name = "txtDescripcion";
+            this.txtDescripcion.Size = new System.Drawing.Size(175, 20);
+            this.txtDescripcion.TabIndex = 8;
             // 
             // lblNombre
             // 
@@ -115,13 +125,13 @@
             this.lblNombre.Text = "Placa";
             this.lblNombre.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // txtIdentificacion
+            // txtPlaca
             // 
-            this.txtIdentificacion.BackColor = System.Drawing.Color.White;
-            this.txtIdentificacion.Location = new System.Drawing.Point(169, 3);
-            this.txtIdentificacion.Name = "txtIdentificacion";
-            this.txtIdentificacion.Size = new System.Drawing.Size(175, 20);
-            this.txtIdentificacion.TabIndex = 2;
+            this.txtPlaca.BackColor = System.Drawing.Color.White;
+            this.txtPlaca.Location = new System.Drawing.Point(169, 3);
+            this.txtPlaca.Name = "txtPlaca";
+            this.txtPlaca.Size = new System.Drawing.Size(175, 20);
+            this.txtPlaca.TabIndex = 2;
             // 
             // label2
             // 
@@ -147,12 +157,12 @@
             this.label1.Text = "Descripcion ";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // numericUpDown1
+            // nudCantidadAsientos
             // 
-            this.numericUpDown1.Location = new System.Drawing.Point(169, 55);
-            this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(120, 20);
-            this.numericUpDown1.TabIndex = 9;
+            this.nudCantidadAsientos.Location = new System.Drawing.Point(169, 55);
+            this.nudCantidadAsientos.Name = "nudCantidadAsientos";
+            this.nudCantidadAsientos.Size = new System.Drawing.Size(120, 20);
+            this.nudCantidadAsientos.TabIndex = 9;
             // 
             // tstPrincipal
             // 
@@ -199,6 +209,7 @@
             this.btnBorrar.Name = "btnBorrar";
             this.btnBorrar.Size = new System.Drawing.Size(86, 36);
             this.btnBorrar.Text = "&Borrar";
+            this.btnBorrar.Click += new System.EventHandler(this.btnBorrar_Click);
             // 
             // btnSalir
             // 
@@ -218,6 +229,44 @@
             this.toolStripButton1.Name = "toolStripButton1";
             this.toolStripButton1.Size = new System.Drawing.Size(74, 36);
             this.toolStripButton1.Text = "&Salir";
+            this.toolStripButton1.Click += new System.EventHandler(this.toolStripButton1_Click);
+            // 
+            // erp
+            // 
+            this.erp.ContainerControl = this;
+            // 
+            // btnBuscar
+            // 
+            this.btnBuscar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBuscar.Location = new System.Drawing.Point(169, 91);
+            this.btnBuscar.Name = "btnBuscar";
+            this.btnBuscar.Size = new System.Drawing.Size(121, 38);
+            this.btnBuscar.TabIndex = 13;
+            this.btnBuscar.Text = "&Buscar";
+            this.btnBuscar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnBuscar.UseVisualStyleBackColor = true;
+            // 
+            // btnAceptar
+            // 
+            this.btnAceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAceptar.Location = new System.Drawing.Point(3, 135);
+            this.btnAceptar.Name = "btnAceptar";
+            this.btnAceptar.Size = new System.Drawing.Size(117, 37);
+            this.btnAceptar.TabIndex = 14;
+            this.btnAceptar.Text = "&Aceptar";
+            this.btnAceptar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAceptar.UseVisualStyleBackColor = true;
+            // 
+            // btnCancelar
+            // 
+            this.btnCancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelar.Location = new System.Drawing.Point(169, 135);
+            this.btnCancelar.Name = "btnCancelar";
+            this.btnCancelar.Size = new System.Drawing.Size(121, 37);
+            this.btnCancelar.TabIndex = 15;
+            this.btnCancelar.Text = "&Cancelar";
+            this.btnCancelar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnCancelar.UseVisualStyleBackColor = true;
             // 
             // frmMantenimientoAutobus
             // 
@@ -225,17 +274,18 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(803, 324);
             this.Controls.Add(this.statusStrip1);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.dgvDatos);
             this.Controls.Add(this.tblContainerClientes);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoAutobus";
             this.Text = "frmMantenimientoAutobus";
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             this.tblContainerClientes.ResumeLayout(false);
             this.tblContainerClientes.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudCantidadAsientos)).EndInit();
             this.tstPrincipal.ResumeLayout(false);
             this.tstPrincipal.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.erp)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -244,19 +294,23 @@
         #endregion
 
         private System.Windows.Forms.StatusStrip statusStrip1;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvDatos;
         private System.Windows.Forms.TableLayoutPanel tblContainerClientes;
-        private System.Windows.Forms.TextBox txtApellidos;
+        private System.Windows.Forms.TextBox txtDescripcion;
         private System.Windows.Forms.Label lblNombre;
-        private System.Windows.Forms.TextBox txtIdentificacion;
+        private System.Windows.Forms.TextBox txtPlaca;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.NumericUpDown nudCantidadAsientos;
         private System.Windows.Forms.ToolStrip tstPrincipal;
         private System.Windows.Forms.ToolStripButton btnNuevo;
         private System.Windows.Forms.ToolStripButton btnEditar;
         private System.Windows.Forms.ToolStripButton btnBorrar;
         private System.Windows.Forms.ToolStripButton btnSalir;
         private System.Windows.Forms.ToolStripButton toolStripButton1;
+        private System.Windows.Forms.ErrorProvider erp;
+        private System.Windows.Forms.Button btnBuscar;
+        private System.Windows.Forms.Button btnAceptar;
+        private System.Windows.Forms.Button btnCancelar;
     }
 }

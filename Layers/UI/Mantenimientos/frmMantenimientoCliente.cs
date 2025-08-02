@@ -115,6 +115,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
 
         private void frmMantenimientoCliente_Load(object sender, EventArgs e)
         {
+           
             CargarProvinciasAsync();
             CargarDatos();
         }
@@ -268,7 +269,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                 txtCorreo.Text = user.Correo;
 
                 await CargarProvinciasAsync();
-                cmbProvincia.SelectedValue = user.Provincia;
+                cmbProvincia.SelectedValue = user.IdProvincia;
 
 
 
