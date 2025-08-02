@@ -61,5 +61,28 @@ namespace TravelXperience.Layers.UI
                 MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void ivaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmMantenimientoIva oForm;
+
+            try
+            {
+                oForm = new frmMantenimientoIva();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void toolStripMenuItemUsuarios_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

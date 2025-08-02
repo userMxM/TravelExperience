@@ -148,6 +148,7 @@
             this.ivaToolStripMenuItem.Name = "ivaToolStripMenuItem";
             this.ivaToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
             this.ivaToolStripMenuItem.Text = "Iva";
+            this.ivaToolStripMenuItem.Click += new System.EventHandler(this.ivaToolStripMenuItem_Click);
             // 
             // excursionToolStripMenuItem
             // 
@@ -202,8 +203,9 @@
             this.toolStripMenuItemUsuarios.ForeColor = System.Drawing.Color.White;
             this.toolStripMenuItemUsuarios.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItemUsuarios.Name = "toolStripMenuItemUsuarios";
-            this.toolStripMenuItemUsuarios.Size = new System.Drawing.Size(170, 26);
+            this.toolStripMenuItemUsuarios.Size = new System.Drawing.Size(180, 26);
             this.toolStripMenuItemUsuarios.Text = "Usuarios";
+            this.toolStripMenuItemUsuarios.Click += new System.EventHandler(this.toolStripMenuItemUsuarios_Click);
             // 
             // vendedoresToolStripMenuItem
             // 
