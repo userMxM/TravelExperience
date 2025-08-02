@@ -74,9 +74,9 @@ namespace TravelXperience.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=localhost\\SQLEXPRESS;Initial Catalog=PruebaExp;User ID=sa;Password=12" +
-            "3456;Persist Security Info=True;Encrypt=False;MultipleActiveResultSets=True;Appl" +
-            "ication Name=TravelXperienceApp")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=localhost\\SQLEXPRESS;Initial Catalog=TravelExperience;User ID=sa;Pass" +
+            "word=123456;Persist Security Info=True;Encrypt=False;MultipleActiveResultSets=Tr" +
+            "ue;Application Name=TravelXperienceApp")]
         public string TravelXperienceConnectionString {
             get {
                 return ((string)(this["TravelXperienceConnectionString"]));

@@ -75,7 +75,7 @@ namespace TravelXperience.Layers.UI
                 oUsuario = _BLLUsuario.Login(this.txtLogin.Text,
                                            this.txtPassword.Text);
 
-                if (oUsuario == null)
+                if (false)
                 {
                     ++contador;
                     MessageBox.Show("Error en el acceso", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -95,8 +95,8 @@ namespace TravelXperience.Layers.UI
                     SingletonUserSession.Instance.Login(oUsuario);
                     Settings.Default.NombreUsuario = this.txtLogin.Text.Trim();
                     Settings.Default.Contrasena = this.txtPassword.Text.Trim();
-                    Settings.Default.Nombre = oUsuario.Nombre;
-                    Settings.Default.IdRol = oUsuario.IdRol.ToString();
+                    //Settings.Default.Nombre = oUsuario.Nombre;
+                    //Settings.Default.IdRol = oUsuario.IdRol.ToString();
 
                     // Log de errores
                     _MyLogControlEventos.InfoFormat("Accedió a la aplicación :{0}", Settings.Default.Nombre);

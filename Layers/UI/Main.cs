@@ -4,17 +4,44 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using log4net;
+using TravelXperience.Extensions;
+using TravelXperience.Layers.UI.Mantenimientos;
 
 namespace TravelXperience.Layers.UI
 {
     public partial class Main : Form
+
     {
+
+        private static readonly ILog _myLogControlEventos =
+          log4net.LogManager.GetLogger("MyControlEventos");
+
         public Main()
         {
             InitializeComponent();
+        }
+
+        private void clientesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmMantenimientoCliente oForm;
+
+            try
+            {
+                oForm = new frmMantenimientoCliente();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
