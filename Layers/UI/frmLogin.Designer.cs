@@ -48,7 +48,7 @@
             // 
             // pcbLogin
             // 
-            this.pcbLogin.Location = new System.Drawing.Point(112, 13);
+            this.pcbLogin.Location = new System.Drawing.Point(268, 12);
             this.pcbLogin.Name = "pcbLogin";
             this.pcbLogin.Size = new System.Drawing.Size(163, 157);
             this.pcbLogin.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -59,7 +59,7 @@
             // 
             this.btnSalir.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnSalir.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSalir.Location = new System.Drawing.Point(190, 319);
+            this.btnSalir.Location = new System.Drawing.Point(346, 318);
             this.btnSalir.Name = "btnSalir";
             this.btnSalir.Size = new System.Drawing.Size(132, 53);
             this.btnSalir.TabIndex = 8;
@@ -71,7 +71,7 @@
             // btnAceptar
             // 
             this.btnAceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAceptar.Location = new System.Drawing.Point(37, 319);
+            this.btnAceptar.Location = new System.Drawing.Point(193, 318);
             this.btnAceptar.Name = "btnAceptar";
             this.btnAceptar.Size = new System.Drawing.Size(138, 53);
             this.btnAceptar.TabIndex = 7;
@@ -90,7 +90,7 @@
             this.tlpPanel.Controls.Add(this.txtLogin, 1, 0);
             this.tlpPanel.Controls.Add(this.txtPassword, 1, 1);
             this.tlpPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tlpPanel.Location = new System.Drawing.Point(25, 190);
+            this.tlpPanel.Location = new System.Drawing.Point(181, 189);
             this.tlpPanel.Name = "tlpPanel";
             this.tlpPanel.RowCount = 2;
             this.tlpPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -171,7 +171,8 @@
             this.Controls.Add(this.tlpPanel);
             this.Controls.Add(this.sttBarraInferior);
             this.Name = "frmLogin";
-            this.Text = "frmLogin";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Login";
             this.Load += new System.EventHandler(this.frmLogin_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pcbLogin)).EndInit();
             this.tlpPanel.ResumeLayout(false);

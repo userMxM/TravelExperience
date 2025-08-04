@@ -636,7 +636,7 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.tspBarraSuperior);
             this.Name = "frmProcesoFacturacion";
-            this.Text = "frmProcesoFacturacion";
+            this.Text = "Facturacion";
             ((System.ComponentModel.ISupportInitialize)(this.picFirma)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();

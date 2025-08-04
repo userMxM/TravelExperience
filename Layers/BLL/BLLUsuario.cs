@@ -16,7 +16,7 @@ namespace TravelXperience.Layers.BLL
         {
             IDALUsuario _DALUsuario = new DALUsuario();
             // Encriptar la contraseña
-            string encryptedPassword = Cryptography.EncrypthAES(pPassword);
+           string encryptedPassword = Cryptography.EncrypthAES(pPassword);
 
             return _DALUsuario.Login(pLogin, encryptedPassword);
         }

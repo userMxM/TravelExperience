@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using log4net;
 using TravelXperience.Extensions;
 using TravelXperience.Layers.UI.Mantenimientos;
+using TravelXperience.Layers.UI.Seguridad;
 
 namespace TravelXperience.Layers.UI
 {
@@ -82,7 +83,20 @@ namespace TravelXperience.Layers.UI
 
         private void toolStripMenuItemUsuarios_Click(object sender, EventArgs e)
         {
+            frmSeguridad oForm;
 
+            try
+            {
+                oForm = new frmSeguridad();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void excursionToolStripMenuItem_Click(object sender, EventArgs e)

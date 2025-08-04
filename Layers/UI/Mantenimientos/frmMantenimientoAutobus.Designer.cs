@@ -284,7 +284,7 @@
             this.Controls.Add(this.tblContainerClientes);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoAutobus";
-            this.Text = "frmMantenimientoAutobus";
+            this.Text = "Autobus";
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             this.tblContainerClientes.ResumeLayout(false);
             this.tblContainerClientes.PerformLayout();

@@ -55,6 +55,7 @@
             this.lblNombre = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.txtCorreo = new System.Windows.Forms.TextBox();
+            this.pbFoto = new System.Windows.Forms.PictureBox();
             this.dgvClientes = new System.Windows.Forms.DataGridView();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.tstPrincipal = new System.Windows.Forms.ToolStrip();
@@ -64,16 +65,15 @@
             this.btnSalir = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.erp = new System.Windows.Forms.ErrorProvider(this.components);
-            this.pbFoto = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
             this.tblContainerClientes.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbFoto)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).BeginInit();
             this.tstPrincipal.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.erp)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbFoto)).BeginInit();
             this.SuspendLayout();
             // 
             // splitContainer1
@@ -98,7 +98,7 @@
             this.tblContainerClientes.ColumnCount = 3;
             this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 38.54546F));
             this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 61.45454F));
-            this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 178F));
+            this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 179F));
             this.tblContainerClientes.Controls.Add(this.btnBuscar, 2, 0);
             this.tblContainerClientes.Controls.Add(this.txtIdentificacion, 1, 0);
             this.tblContainerClientes.Controls.Add(this.label1, 0, 1);
@@ -148,7 +148,7 @@
             // 
             this.btnBuscar.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBuscar.Image = ((System.Drawing.Image)(resources.GetObject("btnBuscar.Image")));
-            this.btnBuscar.Location = new System.Drawing.Point(332, 3);
+            this.btnBuscar.Location = new System.Drawing.Point(331, 3);
             this.btnBuscar.Name = "btnBuscar";
             this.btnBuscar.Size = new System.Drawing.Size(117, 44);
             this.btnBuscar.TabIndex = 38;
@@ -160,7 +160,7 @@
             // txtIdentificacion
             // 
             this.txtIdentificacion.BackColor = System.Drawing.Color.White;
-            this.txtIdentificacion.Location = new System.Drawing.Point(130, 3);
+            this.txtIdentificacion.Location = new System.Drawing.Point(129, 3);
             this.txtIdentificacion.Name = "txtIdentificacion";
             this.txtIdentificacion.Size = new System.Drawing.Size(175, 20);
             this.txtIdentificacion.TabIndex = 2;
@@ -180,7 +180,7 @@
             // txtNombre
             // 
             this.txtNombre.BackColor = System.Drawing.Color.White;
-            this.txtNombre.Location = new System.Drawing.Point(130, 53);
+            this.txtNombre.Location = new System.Drawing.Point(129, 53);
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(175, 20);
             this.txtNombre.TabIndex = 4;
@@ -200,7 +200,7 @@
             // txtApellido1
             // 
             this.txtApellido1.BackColor = System.Drawing.Color.White;
-            this.txtApellido1.Location = new System.Drawing.Point(130, 79);
+            this.txtApellido1.Location = new System.Drawing.Point(129, 79);
             this.txtApellido1.Name = "txtApellido1";
             this.txtApellido1.Size = new System.Drawing.Size(175, 20);
             this.txtApellido1.TabIndex = 6;
@@ -222,7 +222,7 @@
             this.rbtFemenino.AutoSize = true;
             this.rbtFemenino.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rbtFemenino.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.rbtFemenino.Location = new System.Drawing.Point(130, 359);
+            this.rbtFemenino.Location = new System.Drawing.Point(129, 359);
             this.rbtFemenino.Name = "rbtFemenino";
             this.rbtFemenino.Size = new System.Drawing.Size(147, 33);
             this.rbtFemenino.TabIndex = 19;
@@ -235,7 +235,7 @@
             this.rbtMasculino.AutoSize = true;
             this.rbtMasculino.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rbtMasculino.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.rbtMasculino.Location = new System.Drawing.Point(130, 313);
+            this.rbtMasculino.Location = new System.Drawing.Point(129, 313);
             this.rbtMasculino.Name = "rbtMasculino";
             this.rbtMasculino.Size = new System.Drawing.Size(140, 33);
             this.rbtMasculino.TabIndex = 18;
@@ -258,7 +258,7 @@
             // txtDireccionExacta
             // 
             this.txtDireccionExacta.BackColor = System.Drawing.Color.White;
-            this.txtDireccionExacta.Location = new System.Drawing.Point(130, 287);
+            this.txtDireccionExacta.Location = new System.Drawing.Point(129, 287);
             this.txtDireccionExacta.Name = "txtDireccionExacta";
             this.txtDireccionExacta.Size = new System.Drawing.Size(175, 20);
             this.txtDireccionExacta.TabIndex = 23;
@@ -266,7 +266,7 @@
             // cmbProvincia
             // 
             this.cmbProvincia.FormattingEnabled = true;
-            this.cmbProvincia.Location = new System.Drawing.Point(130, 157);
+            this.cmbProvincia.Location = new System.Drawing.Point(129, 157);
             this.cmbProvincia.Name = "cmbProvincia";
             this.cmbProvincia.Size = new System.Drawing.Size(175, 21);
             this.cmbProvincia.TabIndex = 12;
@@ -275,7 +275,7 @@
             // txtApellido2
             // 
             this.txtApellido2.BackColor = System.Drawing.Color.White;
-            this.txtApellido2.Location = new System.Drawing.Point(130, 105);
+            this.txtApellido2.Location = new System.Drawing.Point(129, 105);
             this.txtApellido2.Name = "txtApellido2";
             this.txtApellido2.Size = new System.Drawing.Size(147, 20);
             this.txtApellido2.TabIndex = 8;
@@ -294,7 +294,7 @@
             // 
             // mskTelefono
             // 
-            this.mskTelefono.Location = new System.Drawing.Point(130, 131);
+            this.mskTelefono.Location = new System.Drawing.Point(129, 131);
             this.mskTelefono.Mask = "0000-0000";
             this.mskTelefono.Name = "mskTelefono";
             this.mskTelefono.Size = new System.Drawing.Size(175, 20);
@@ -341,7 +341,7 @@
             this.btnCancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancelar.Image = ((System.Drawing.Image)(resources.GetObject("btnCancelar.Image")));
             this.btnCancelar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnCancelar.Location = new System.Drawing.Point(332, 359);
+            this.btnCancelar.Location = new System.Drawing.Point(331, 359);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(117, 45);
             this.btnCancelar.TabIndex = 40;
@@ -355,7 +355,7 @@
             this.btnAceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAceptar.Image = ((System.Drawing.Image)(resources.GetObject("btnAceptar.Image")));
             this.btnAceptar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAceptar.Location = new System.Drawing.Point(332, 313);
+            this.btnAceptar.Location = new System.Drawing.Point(331, 313);
             this.btnAceptar.Name = "btnAceptar";
             this.btnAceptar.Size = new System.Drawing.Size(117, 40);
             this.btnAceptar.TabIndex = 22;
@@ -392,10 +392,19 @@
             // txtCorreo
             // 
             this.txtCorreo.BackColor = System.Drawing.Color.White;
-            this.txtCorreo.Location = new System.Drawing.Point(130, 410);
+            this.txtCorreo.Location = new System.Drawing.Point(129, 410);
             this.txtCorreo.Name = "txtCorreo";
             this.txtCorreo.Size = new System.Drawing.Size(175, 20);
             this.txtCorreo.TabIndex = 42;
+            // 
+            // pbFoto
+            // 
+            this.pbFoto.Location = new System.Drawing.Point(129, 184);
+            this.pbFoto.Name = "pbFoto";
+            this.pbFoto.Size = new System.Drawing.Size(175, 97);
+            this.pbFoto.TabIndex = 43;
+            this.pbFoto.TabStop = false;
+            this.pbFoto.Click += new System.EventHandler(this.pbFoto_Click);
             // 
             // dgvClientes
             // 
@@ -489,15 +498,6 @@
             // 
             this.erp.ContainerControl = this;
             // 
-            // pbFoto
-            // 
-            this.pbFoto.Location = new System.Drawing.Point(130, 184);
-            this.pbFoto.Name = "pbFoto";
-            this.pbFoto.Size = new System.Drawing.Size(175, 97);
-            this.pbFoto.TabIndex = 43;
-            this.pbFoto.TabStop = false;
-            this.pbFoto.Click += new System.EventHandler(this.pbFoto_Click);
-            // 
             // frmMantenimientoCliente
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -507,7 +507,7 @@
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoCliente";
-            this.Text = "frmMantenimientoCliente";
+            this.Text = "Cliente";
             this.Load += new System.EventHandler(this.frmMantenimientoCliente_Load);
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);
@@ -515,11 +515,11 @@
             this.splitContainer1.ResumeLayout(false);
             this.tblContainerClientes.ResumeLayout(false);
             this.tblContainerClientes.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbFoto)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).EndInit();
             this.tstPrincipal.ResumeLayout(false);
             this.tstPrincipal.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.erp)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbFoto)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -121,6 +121,8 @@ namespace TravelXperience.Layers.UI.Seguridad
             this.mskContrasena.Clear();
             this.txtNombreUsuario.Clear();
             this.txtNombre.Clear();
+            txtApellidos.Clear();
+            txtCorreo.Clear();
             cmbRol.SelectedIndex = 0;
             cmbEstado.SelectedIndex = 0;
             txtNombreUsuario.Focus();
@@ -152,6 +154,8 @@ namespace TravelXperience.Layers.UI.Seguridad
                 oUsuario.Contrasena = mskContrasena.Text;
                 oUsuario.IdRol = (cmbRol.SelectedItem as Rol).IdRol;
                 oUsuario.Estado = cmbEstado.SelectedItem.Equals(Estados.Activo);
+                oUsuario.Apellidos = txtApellidos.Text;
+                oUsuario.Correo = txtCorreo.Text;   
                 //Salvar
                 oUsuario = _BLLUsuario.SaveUsuario(oUsuario);
 
@@ -196,6 +200,9 @@ namespace TravelXperience.Layers.UI.Seguridad
                     txtNombre.Text = oUsuario.Nombre;
                     mskContrasena.Text = Cryptography.DecrypthAES(oUsuario.Contrasena);
                     cmbRol.SelectedIndex = cmbRol.FindString(oUsuario.IdRol.ToString());
+                    txtApellidos.Text = oUsuario.Apellidos;
+                    txtCorreo.Text = oUsuario.Correo;
+                    
                 }
             }
             catch (Exception er)
@@ -239,6 +246,16 @@ namespace TravelXperience.Layers.UI.Seguridad
                 MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+        }
+
+        private void tplPanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void spcContenedor_Panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

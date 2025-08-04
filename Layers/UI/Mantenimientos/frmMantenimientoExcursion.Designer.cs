@@ -317,7 +317,7 @@
             this.Controls.Add(this.tblContainerClientes);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoExcursion";
-            this.Text = "frmMantenimientoExcursion";
+            this.Text = "Excursion";
             this.Load += new System.EventHandler(this.frmMantenimientoExcursion_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             this.tblContainerClientes.ResumeLayout(false);

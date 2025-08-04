@@ -32,6 +32,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSeguridad));
             this.spcContenedor = new System.Windows.Forms.SplitContainer();
             this.tplPanel = new System.Windows.Forms.TableLayoutPanel();
+            this.mskContrasena = new System.Windows.Forms.MaskedTextBox();
+            this.cmbEstado = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.lblNombreUsuario = new System.Windows.Forms.Label();
             this.txtNombreUsuario = new System.Windows.Forms.TextBox();
             this.txtNombre = new System.Windows.Forms.TextBox();
@@ -45,15 +48,16 @@
             this.toolStripBtnSalvarUsuario = new System.Windows.Forms.ToolStripButton();
             this.toolStripBtnSalir = new System.Windows.Forms.ToolStripButton();
             this.sttBarraInferior = new System.Windows.Forms.StatusStrip();
-            this.label1 = new System.Windows.Forms.Label();
-            this.cmbEstado = new System.Windows.Forms.ComboBox();
-            this.mskContrasena = new System.Windows.Forms.MaskedTextBox();
             this.ntfMensaje = new System.Windows.Forms.NotifyIcon(this.components);
             this.imgListaTreeView = new System.Windows.Forms.ImageList(this.components);
             this.cmdMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.borrarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.salirToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.epError = new System.Windows.Forms.ErrorProvider(this.components);
+            this.txtApellidos = new System.Windows.Forms.TextBox();
+            this.txtCorreo = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.spcContenedor)).BeginInit();
             this.spcContenedor.Panel1.SuspendLayout();
             this.spcContenedor.Panel2.SuspendLayout();
@@ -74,6 +78,7 @@
             // spcContenedor.Panel1
             // 
             this.spcContenedor.Panel1.Controls.Add(this.tplPanel);
+            this.spcContenedor.Panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.spcContenedor_Panel1_Paint);
             // 
             // spcContenedor.Panel2
             // 
@@ -87,6 +92,8 @@
             this.tplPanel.ColumnCount = 2;
             this.tplPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.tplPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tplPanel.Controls.Add(this.label3, 0, 6);
+            this.tplPanel.Controls.Add(this.label2, 0, 5);
             this.tplPanel.Controls.Add(this.mskContrasena, 1, 2);
             this.tplPanel.Controls.Add(this.cmbEstado, 1, 4);
             this.tplPanel.Controls.Add(this.label1, 0, 4);
@@ -97,16 +104,49 @@
             this.tplPanel.Controls.Add(this.lblContrasena, 0, 2);
             this.tplPanel.Controls.Add(this.lblRol, 0, 3);
             this.tplPanel.Controls.Add(this.cmbRol, 1, 3);
+            this.tplPanel.Controls.Add(this.txtApellidos, 1, 5);
+            this.tplPanel.Controls.Add(this.txtCorreo, 1, 6);
             this.tplPanel.Location = new System.Drawing.Point(10, 24);
             this.tplPanel.Name = "tplPanel";
-            this.tplPanel.RowCount = 5;
+            this.tplPanel.RowCount = 7;
             this.tplPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tplPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tplPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tplPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tplPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tplPanel.Size = new System.Drawing.Size(259, 138);
+            this.tplPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
+            this.tplPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.tplPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 9F));
+            this.tplPanel.Size = new System.Drawing.Size(273, 205);
             this.tplPanel.TabIndex = 1;
+            this.tplPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.tplPanel_Paint);
+            // 
+            // mskContrasena
+            // 
+            this.mskContrasena.Location = new System.Drawing.Point(92, 55);
+            this.mskContrasena.Name = "mskContrasena";
+            this.mskContrasena.PasswordChar = '*';
+            this.mskContrasena.Size = new System.Drawing.Size(160, 20);
+            this.mskContrasena.TabIndex = 34;
+            // 
+            // cmbEstado
+            // 
+            this.cmbEstado.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.cmbEstado.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbEstado.FormattingEnabled = true;
+            this.cmbEstado.Location = new System.Drawing.Point(92, 111);
+            this.cmbEstado.Name = "cmbEstado";
+            this.cmbEstado.Size = new System.Drawing.Size(186, 21);
+            this.cmbEstado.TabIndex = 10;
+            // 
+            // label1
+            // 
+            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(3, 115);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(83, 13);
+            this.label1.TabIndex = 9;
+            this.label1.Text = "Estado";
             // 
             // lblNombreUsuario
             // 
@@ -230,34 +270,6 @@
             this.sttBarraInferior.TabIndex = 3;
             this.sttBarraInferior.Text = "statusStrip1";
             // 
-            // label1
-            // 
-            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(3, 115);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(83, 13);
-            this.label1.TabIndex = 9;
-            this.label1.Text = "Estado";
-            // 
-            // cmbEstado
-            // 
-            this.cmbEstado.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.cmbEstado.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbEstado.FormattingEnabled = true;
-            this.cmbEstado.Location = new System.Drawing.Point(92, 111);
-            this.cmbEstado.Name = "cmbEstado";
-            this.cmbEstado.Size = new System.Drawing.Size(186, 21);
-            this.cmbEstado.TabIndex = 10;
-            // 
-            // mskContrasena
-            // 
-            this.mskContrasena.Location = new System.Drawing.Point(92, 55);
-            this.mskContrasena.Name = "mskContrasena";
-            this.mskContrasena.PasswordChar = '*';
-            this.mskContrasena.Size = new System.Drawing.Size(160, 20);
-            this.mskContrasena.TabIndex = 34;
-            // 
             // ntfMensaje
             // 
             this.ntfMensaje.Icon = ((System.Drawing.Icon)(resources.GetObject("ntfMensaje.Icon")));
@@ -280,19 +292,55 @@
             // borrarToolStripMenuItem
             // 
             this.borrarToolStripMenuItem.Name = "borrarToolStripMenuItem";
-            this.borrarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.borrarToolStripMenuItem.Size = new System.Drawing.Size(106, 22);
             this.borrarToolStripMenuItem.Text = "Borrar";
             this.borrarToolStripMenuItem.Click += new System.EventHandler(this.borrarToolStripMenuItem_Click);
             // 
             // salirToolStripMenuItem
             // 
             this.salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            this.salirToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.salirToolStripMenuItem.Size = new System.Drawing.Size(106, 22);
             this.salirToolStripMenuItem.Text = "Salir";
             // 
             // epError
             // 
             this.epError.ContainerControl = this;
+            // 
+            // txtApellidos
+            // 
+            this.txtApellidos.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtApellidos.Location = new System.Drawing.Point(92, 145);
+            this.txtApellidos.Name = "txtApellidos";
+            this.txtApellidos.Size = new System.Drawing.Size(186, 20);
+            this.txtApellidos.TabIndex = 35;
+            // 
+            // txtCorreo
+            // 
+            this.txtCorreo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtCorreo.Location = new System.Drawing.Point(92, 178);
+            this.txtCorreo.Name = "txtCorreo";
+            this.txtCorreo.Size = new System.Drawing.Size(186, 20);
+            this.txtCorreo.TabIndex = 36;
+            // 
+            // label2
+            // 
+            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(3, 148);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(83, 13);
+            this.label2.TabIndex = 37;
+            this.label2.Text = "Apellidos";
+            // 
+            // label3
+            // 
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(3, 181);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(83, 13);
+            this.label3.TabIndex = 38;
+            this.label3.Text = "Correo";
             // 
             // frmSeguridad
             // 
@@ -303,7 +351,7 @@
             this.Controls.Add(this.tspBarraPrincipal);
             this.Controls.Add(this.sttBarraInferior);
             this.Name = "frmSeguridad";
-            this.Text = "frmSeguridad";
+            this.Text = "Seguridad";
             this.Load += new System.EventHandler(this.frmSeguridad_Load);
             this.spcContenedor.Panel1.ResumeLayout(false);
             this.spcContenedor.Panel2.ResumeLayout(false);
@@ -346,5 +394,9 @@
         private System.Windows.Forms.ToolStripMenuItem borrarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem salirToolStripMenuItem;
         private System.Windows.Forms.ErrorProvider epError;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox txtApellidos;
+        private System.Windows.Forms.TextBox txtCorreo;
     }
 }

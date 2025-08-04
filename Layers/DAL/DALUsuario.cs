@@ -22,17 +22,21 @@ namespace TravelXperience.Layers.DAL
             string msg = "";
             SqlCommand command = new SqlCommand();
             Usuario oUsuario = null;
-            string sql = @"Insert into Usuario(NombreUsuario,IdRol,Contrasena,Nombre ) values (@NombreUsuario,@IdRol,@Contrasena,@Nombre )";
+            string sql = @"INSERT INTO Usuario (NombreUsuario, IdRol, Contrasena, Nombre, Estado, Apellidos, Correo)
+                       VALUES (@NombreUsuario, @IdRol, @Contrasena, @Nombre, @Estado, @Apellidos, @Correo)";
             double row = 0;
+
             try
             {
                 command.Parameters.AddWithValue("@NombreUsuario", pUsuario.NombreUsuario);
                 command.Parameters.AddWithValue("@IdRol", pUsuario.IdRol);
                 command.Parameters.AddWithValue("@Contrasena", pUsuario.Contrasena);
                 command.Parameters.AddWithValue("@Nombre", pUsuario.Nombre);
+                command.Parameters.AddWithValue("@Estado", pUsuario.Estado);
+                command.Parameters.AddWithValue("@Apellidos", pUsuario.Apellidos);
+                command.Parameters.AddWithValue("@Correo", pUsuario.Correo);
                 command.CommandText = sql;
                 command.CommandType = CommandType.Text;
-
 
                 using (IDataBase db = FactoryDatabase.CreateDataBase(FactoryConexion.CreateConnection()))
                 {
@@ -52,29 +56,32 @@ namespace TravelXperience.Layers.DAL
             catch (Exception er)
             {
                 msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
-                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToString());
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg);
                 throw;
             }
         }
-
 
         public Usuario UpdateUsuario(Usuario pUsuario)
         {
-
             SqlCommand command = new SqlCommand();
             Usuario oUsuario = null;
-            string sql = @"Update Usuario SET IdRol=@IdRol, Contrasena=@Contrasena, Nombre= @Nombre Where (NombreUsuario = @NombreUsuario)";
+            string sql = @"UPDATE Usuario SET IdRol = @IdRol, Contrasena = @Contrasena, Nombre = @Nombre, 
+                        Estado = @Estado, Apellidos = @Apellidos, Correo = @Correo 
+                        WHERE NombreUsuario = @NombreUsuario";
             double row = 0;
             string msg = "";
+
             try
             {
                 command.Parameters.AddWithValue("@NombreUsuario", pUsuario.NombreUsuario);
                 command.Parameters.AddWithValue("@IdRol", pUsuario.IdRol);
                 command.Parameters.AddWithValue("@Contrasena", pUsuario.Contrasena);
                 command.Parameters.AddWithValue("@Nombre", pUsuario.Nombre);
+                command.Parameters.AddWithValue("@Estado", pUsuario.Estado);
+                command.Parameters.AddWithValue("@Apellidos", pUsuario.Apellidos);
+                command.Parameters.AddWithValue("@Correo",pUsuario.Correo);
                 command.CommandText = sql;
                 command.CommandType = CommandType.Text;
-
 
                 using (IDataBase db = FactoryDatabase.CreateDataBase(FactoryConexion.CreateConnection()))
                 {
@@ -94,21 +101,24 @@ namespace TravelXperience.Layers.DAL
             catch (Exception er)
             {
                 msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
-                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToString());
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg);
                 throw;
             }
         }
 
+
+
         public Usuario Login(string pLogin, string pPassword)
         {
-
             SqlCommand command = new SqlCommand();
             IDataReader reader = null;
             Usuario oUsuario = null;
             string msg = "";
+
             try
             {
-                command.CommandText = @"select * from usuario with (rowlock)   where NombreUsuario = @pNombreUsuario and Contrasena = @pContrasena";
+                command.CommandText = @"SELECT * FROM Usuario WITH (ROWLOCK) 
+                                    WHERE NombreUsuario = @pNombreUsuario AND Contrasena = @pContrasena";
                 command.Parameters.AddWithValue("@pNombreUsuario", pLogin);
                 command.Parameters.AddWithValue("@pContrasena", pPassword);
                 command.CommandType = CommandType.Text;
@@ -116,15 +126,18 @@ namespace TravelXperience.Layers.DAL
                 using (IDataBase db = FactoryDatabase.CreateDataBase(FactoryConexion.CreateConnection()))
                 {
                     reader = db.ExecuteReader(command);
-
                     while (reader.Read())
                     {
-                        oUsuario = new Usuario();
-                        oUsuario.NombreUsuario = reader["NombreUsuario"].ToString();
-                        oUsuario.IdRol = int.Parse(reader["IdRol"].ToString());
-                        oUsuario.Contrasena = reader["Contrasena"].ToString();
-                        oUsuario.Nombre = reader["Nombre"].ToString();
-                        oUsuario.Estado = bool.Parse(reader["Estado"].ToString());
+                        oUsuario = new Usuario
+                        {
+                            NombreUsuario = reader["NombreUsuario"].ToString(),
+                            IdRol = int.Parse(reader["IdRol"].ToString()),
+                            Contrasena = reader["Contrasena"].ToString(),
+                            Nombre = reader["Nombre"].ToString(),
+                            Estado = bool.Parse(reader["Estado"].ToString()),
+                            Apellidos = reader["Apellidos"].ToString(),
+                            Correo = reader["Correo"].ToString()
+                        };
                     }
                 }
 
@@ -138,37 +151,39 @@ namespace TravelXperience.Layers.DAL
             catch (Exception er)
             {
                 msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
-                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToString());
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg);
                 throw;
             }
         }
 
         public Usuario GetUsuarioById(string pLogin)
         {
-
             SqlCommand command = new SqlCommand();
             IDataReader reader = null;
             Usuario oUsuario = null;
             string msg = "";
+
             try
             {
-                command.CommandText = @"select * from usuario with (rowlock)   where NombreUsuario = @NombreUsuario";
+                command.CommandText = @"SELECT * FROM Usuario WITH (ROWLOCK) WHERE NombreUsuario = @NombreUsuario";
                 command.Parameters.AddWithValue("@NombreUsuario", pLogin);
-
                 command.CommandType = CommandType.Text;
 
                 using (IDataBase db = FactoryDatabase.CreateDataBase(FactoryConexion.CreateConnection()))
                 {
                     reader = db.ExecuteReader(command);
-
                     while (reader.Read())
                     {
-                        oUsuario = new Usuario();
-                        oUsuario.NombreUsuario = reader["NombreUsuario"].ToString();
-                        oUsuario.IdRol = int.Parse(reader["IdRol"].ToString());
-                        oUsuario.Contrasena = reader["Contrasena"].ToString();
-                        oUsuario.Nombre = reader["Nombre"].ToString();
-                        oUsuario.Estado = bool.Parse(reader["Estado"].ToString());
+                        oUsuario = new Usuario
+                        {
+                            NombreUsuario = reader["NombreUsuario"].ToString(),
+                            IdRol = int.Parse(reader["IdRol"].ToString()),
+                            Contrasena = reader["Contrasena"].ToString(),
+                            Nombre = reader["Nombre"].ToString(),
+                            Estado = bool.Parse(reader["Estado"].ToString()),
+                            Apellidos = reader["Apellidos"].ToString(),
+                            Correo = reader["Correo"].ToString()
+                        };
                     }
                 }
 
@@ -182,7 +197,7 @@ namespace TravelXperience.Layers.DAL
             catch (Exception er)
             {
                 msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
-                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToString());
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg);
                 throw;
             }
         }
@@ -194,23 +209,27 @@ namespace TravelXperience.Layers.DAL
             IDataReader reader = null;
             Usuario oUsuario = null;
             IList<Usuario> lista = new List<Usuario>();
+
             try
             {
-                command.CommandText = @"select * from usuario with (rowlock)  ";
+                command.CommandText = @"SELECT * FROM Usuario WITH (ROWLOCK)";
                 command.CommandType = CommandType.Text;
 
                 using (IDataBase db = FactoryDatabase.CreateDataBase(FactoryConexion.CreateConnection()))
                 {
                     reader = db.ExecuteReader(command);
-
                     while (reader.Read())
                     {
-                        oUsuario = new Usuario();
-                        oUsuario.NombreUsuario = reader["NombreUsuario"].ToString();
-                        oUsuario.IdRol = int.Parse(reader["IdRol"].ToString());
-                        oUsuario.Contrasena = reader["Contrasena"].ToString();
-                        oUsuario.Nombre = reader["Nombre"].ToString();
-                        oUsuario.Estado = bool.Parse(reader["Estado"].ToString());
+                        oUsuario = new Usuario
+                        {
+                            NombreUsuario = reader["NombreUsuario"].ToString(),
+                            IdRol = int.Parse(reader["IdRol"].ToString()),
+                            Contrasena = reader["Contrasena"].ToString(),
+                            Nombre = reader["Nombre"].ToString(),
+                            Estado = bool.Parse(reader["Estado"].ToString()),
+                            Apellidos = reader["Apellidos"].ToString(),
+                            Correo = reader["Correo"].ToString()
+                        };
                         lista.Add(oUsuario);
                     }
                 }
@@ -225,18 +244,18 @@ namespace TravelXperience.Layers.DAL
             catch (Exception er)
             {
                 msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
-                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToString());
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg);
                 throw;
             }
         }
 
         public bool DeleteUsuario(string pLogin)
         {
-            StringBuilder conexion = new StringBuilder();
             SqlCommand command = new SqlCommand();
             string msg = "";
-            string sql = @"Delete  from  Usuario  where NombreUsuario = @NombreUsuario";
+            string sql = @"DELETE FROM Usuario WHERE NombreUsuario = @NombreUsuario";
             double row = 0;
+
             try
             {
                 command.Parameters.AddWithValue("@NombreUsuario", pLogin);
@@ -248,8 +267,7 @@ namespace TravelXperience.Layers.DAL
                     row = db.ExecuteNonQuery(command, IsolationLevel.ReadCommitted);
                 }
 
-
-                return row > 0 ? true : false;
+                return row > 0;
             }
             catch (SqlException er)
             {
@@ -259,7 +277,7 @@ namespace TravelXperience.Layers.DAL
             catch (Exception er)
             {
                 msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
-                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToString());
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg);
                 throw;
             }
         }

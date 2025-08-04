@@ -251,7 +251,7 @@
             this.Controls.Add(this.tblContainerClientes);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoIva";
-            this.Text = "frmMantenimientoIva";
+            this.Text = "Iva";
             this.Load += new System.EventHandler(this.frmMantenimientoIva_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             this.tblContainerClientes.ResumeLayout(false);

@@ -44,8 +44,6 @@
             this.reportesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.administracionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItemUsuarios = new System.Windows.Forms.ToolStripMenuItem();
-            this.vendedoresToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.clienteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sttBarraInferior.SuspendLayout();
             this.mspMenuPrincipal.SuspendLayout();
             this.SuspendLayout();
@@ -98,8 +96,7 @@
             this.mantenimientosToolStripMenuItem,
             this.procesosToolStripMenuItem,
             this.reportesToolStripMenuItem,
-            this.administracionToolStripMenuItem,
-            this.clienteToolStripMenuItem});
+            this.administracionToolStripMenuItem});
             this.mspMenuPrincipal.Location = new System.Drawing.Point(0, 0);
             this.mspMenuPrincipal.Name = "mspMenuPrincipal";
             this.mspMenuPrincipal.Padding = new System.Windows.Forms.Padding(9, 3, 0, 3);
@@ -190,8 +187,7 @@
             // administracionToolStripMenuItem
             // 
             this.administracionToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItemUsuarios,
-            this.vendedoresToolStripMenuItem});
+            this.toolStripMenuItemUsuarios});
             this.administracionToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.administracionToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.administracionToolStripMenuItem.Name = "administracionToolStripMenuItem";
@@ -208,23 +204,6 @@
             this.toolStripMenuItemUsuarios.Text = "Usuarios";
             this.toolStripMenuItemUsuarios.Click += new System.EventHandler(this.toolStripMenuItemUsuarios_Click);
             // 
-            // vendedoresToolStripMenuItem
-            // 
-            this.vendedoresToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(1)))), ((int)(((byte)(158)))), ((int)(((byte)(190)))));
-            this.vendedoresToolStripMenuItem.ForeColor = System.Drawing.SystemColors.Control;
-            this.vendedoresToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.vendedoresToolStripMenuItem.Name = "vendedoresToolStripMenuItem";
-            this.vendedoresToolStripMenuItem.Size = new System.Drawing.Size(170, 26);
-            this.vendedoresToolStripMenuItem.Text = "Vendedores";
-            // 
-            // clienteToolStripMenuItem
-            // 
-            this.clienteToolStripMenuItem.ForeColor = System.Drawing.SystemColors.Control;
-            this.clienteToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.clienteToolStripMenuItem.Name = "clienteToolStripMenuItem";
-            this.clienteToolStripMenuItem.Size = new System.Drawing.Size(76, 25);
-            this.clienteToolStripMenuItem.Text = "Cliente";
-            // 
             // Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -237,7 +216,7 @@
             this.IsMdiContainer = true;
             this.MainMenuStrip = this.mspMenuPrincipal;
             this.Name = "Main";
-            this.Text = "Main";
+            this.Text = "TravelExperience";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.sttBarraInferior.ResumeLayout(false);
             this.sttBarraInferior.PerformLayout();
@@ -263,8 +242,6 @@
         private System.Windows.Forms.ToolStripMenuItem reportesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem administracionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItemUsuarios;
-        private System.Windows.Forms.ToolStripMenuItem vendedoresToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem clienteToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem autobusToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ivaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem excursionToolStripMenuItem;
