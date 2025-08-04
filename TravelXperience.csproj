@@ -108,16 +108,19 @@
     <Compile Include="Extensions\ExceptionsExtention.cs" />
     <Compile Include="Interfaces\BLL\IBLLAutobus.cs" />
     <Compile Include="Interfaces\BLL\IBLLCliente.cs" />
+    <Compile Include="Interfaces\BLL\IBLLExcursion.cs" />
     <Compile Include="Interfaces\BLL\IBLLIva.cs" />
     <Compile Include="Interfaces\BLL\IBLLRol.cs" />
     <Compile Include="Interfaces\BLL\IBLLUsuario.cs" />
     <Compile Include="Interfaces\DAL\IDALAutobus.cs" />
     <Compile Include="Interfaces\DAL\IDALCliente.cs" />
+    <Compile Include="Interfaces\DAL\IDALExcursion.cs" />
     <Compile Include="Interfaces\DAL\IDALIva.cs" />
     <Compile Include="Interfaces\DAL\IDALRol.cs" />
     <Compile Include="Interfaces\DAL\IDALUsuario.cs" />
     <Compile Include="Layers\BLL\BLLAutobus.cs" />
     <Compile Include="Layers\BLL\BLLCliente.cs" />
+    <Compile Include="Layers\BLL\BLLExcursion.cs" />
     <Compile Include="Layers\BLL\BLLIva.cs" />
     <Compile Include="Layers\BLL\BLLNacional.cs" />
     <Compile Include="Layers\BLL\BLLProvincia.cs" />
@@ -128,6 +131,7 @@
     <Compile Include="Layers\DAL\BaseDLL.cs" />
     <Compile Include="Layers\DAL\DALAutobus.cs" />
     <Compile Include="Layers\DAL\DALCliente.cs" />
+    <Compile Include="Layers\DAL\DALExcursion.cs" />
     <Compile Include="Layers\DAL\DALIva.cs" />
     <Compile Include="Layers\DAL\DALProvincia.cs" />
     <Compile Include="Layers\DAL\DALRol.cs" />

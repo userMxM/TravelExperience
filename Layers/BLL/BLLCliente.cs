@@ -14,7 +14,8 @@ using TravelXperience.Layers.DAL;
 using TravelXperience.Layers.DAL.Apis;
 using TravelXperience.Layers.Entities;
 using TravelXperience.Layers.Entities.DTO;
-using Wild_Rider.Util;
+using TravelXperience.Util;
+
 
 namespace TravelXperience.Layers.BLL
 {

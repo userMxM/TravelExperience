@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Wild_Rider.Util
+namespace TravelXperience.Util
 {
     public class ImageUtils
     {

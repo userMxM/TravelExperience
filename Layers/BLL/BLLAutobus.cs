@@ -9,7 +9,8 @@ using TravelXperience.Interfaces.BLL;
 using TravelXperience.Interfaces.DAL;
 using TravelXperience.Layers.DAL;
 using TravelXperience.Layers.Entities;
-using Wild_Rider.Util;
+using TravelXperience.Util;
+
 
 namespace TravelXperience.Layers.BLL
 {

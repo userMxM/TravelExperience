@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 //using Wild_Rider.Layers.Entities;
 
-namespace Wild_Rider.Util
+namespace TravelXperience.Util
 {
     public class FacturaXml
     {

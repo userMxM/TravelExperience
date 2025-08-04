@@ -157,6 +157,7 @@
             this.excursionToolStripMenuItem.Name = "excursionToolStripMenuItem";
             this.excursionToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
             this.excursionToolStripMenuItem.Text = "Excursion";
+            this.excursionToolStripMenuItem.Click += new System.EventHandler(this.excursionToolStripMenuItem_Click);
             // 
             // procesosToolStripMenuItem
             // 

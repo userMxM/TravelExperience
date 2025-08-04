@@ -28,34 +28,34 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMantenimientoExcursion));
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvDatos = new System.Windows.Forms.DataGridView();
             this.tblContainerClientes = new System.Windows.Forms.TableLayoutPanel();
-            this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.lblNombre = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.mskTelefono = new System.Windows.Forms.MaskedTextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.txtCodigo = new System.Windows.Forms.TextBox();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
-            this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
-            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
+            this.cmbAutobus = new System.Windows.Forms.ComboBox();
+            this.dtpFechaSalida = new System.Windows.Forms.DateTimePicker();
+            this.dtpFechaRegreso = new System.Windows.Forms.DateTimePicker();
+            this.btnAceptar = new System.Windows.Forms.Button();
+            this.btnBuscar = new System.Windows.Forms.Button();
             this.tstPrincipal = new System.Windows.Forms.ToolStrip();
             this.btnNuevo = new System.Windows.Forms.ToolStripButton();
             this.btnEditar = new System.Windows.Forms.ToolStripButton();
             this.btnBorrar = new System.Windows.Forms.ToolStripButton();
             this.btnSalir = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.erp = new System.Windows.Forms.ErrorProvider(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
             this.tblContainerClientes.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
             this.tstPrincipal.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.erp)).BeginInit();
             this.SuspendLayout();
             // 
             // statusStrip1
@@ -66,33 +66,32 @@
             this.statusStrip1.TabIndex = 16;
             this.statusStrip1.Text = "statusStrip1";
             // 
-            // dataGridView1
+            // dgvDatos
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(428, 37);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(463, 257);
-            this.dataGridView1.TabIndex = 15;
+            this.dgvDatos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDatos.Location = new System.Drawing.Point(428, 37);
+            this.dgvDatos.Name = "dgvDatos";
+            this.dgvDatos.Size = new System.Drawing.Size(463, 257);
+            this.dgvDatos.TabIndex = 15;
+            this.dgvDatos.SelectionChanged += new System.EventHandler(this.dgvDatos_SelectionChanged);
             // 
             // tblContainerClientes
             // 
             this.tblContainerClientes.ColumnCount = 2;
             this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 38.54546F));
             this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 61.45454F));
-            this.tblContainerClientes.Controls.Add(this.label6, 0, 6);
             this.tblContainerClientes.Controls.Add(this.label5, 0, 3);
-            this.tblContainerClientes.Controls.Add(this.textBox1, 1, 1);
+            this.tblContainerClientes.Controls.Add(this.txtDescripcion, 1, 1);
             this.tblContainerClientes.Controls.Add(this.lblNombre, 0, 0);
             this.tblContainerClientes.Controls.Add(this.label1, 0, 1);
             this.tblContainerClientes.Controls.Add(this.label2, 0, 2);
-            this.tblContainerClientes.Controls.Add(this.label3, 0, 4);
-            this.tblContainerClientes.Controls.Add(this.mskTelefono, 1, 4);
             this.tblContainerClientes.Controls.Add(this.label4, 0, 5);
             this.tblContainerClientes.Controls.Add(this.txtCodigo, 1, 0);
-            this.tblContainerClientes.Controls.Add(this.comboBox1, 1, 5);
-            this.tblContainerClientes.Controls.Add(this.dateTimePicker1, 1, 2);
-            this.tblContainerClientes.Controls.Add(this.dateTimePicker2, 1, 3);
-            this.tblContainerClientes.Controls.Add(this.numericUpDown1, 1, 6);
+            this.tblContainerClientes.Controls.Add(this.cmbAutobus, 1, 5);
+            this.tblContainerClientes.Controls.Add(this.dtpFechaSalida, 1, 2);
+            this.tblContainerClientes.Controls.Add(this.dtpFechaRegreso, 1, 3);
+            this.tblContainerClientes.Controls.Add(this.btnAceptar, 0, 11);
+            this.tblContainerClientes.Controls.Add(this.btnBuscar, 1, 11);
             this.tblContainerClientes.Location = new System.Drawing.Point(0, 42);
             this.tblContainerClientes.Name = "tblContainerClientes";
             this.tblContainerClientes.RowCount = 12;
@@ -111,18 +110,6 @@
             this.tblContainerClientes.Size = new System.Drawing.Size(435, 257);
             this.tblContainerClientes.TabIndex = 14;
             // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(3, 157);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(111, 18);
-            this.label6.TabIndex = 30;
-            this.label6.Text = "Precio Colones";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
             // label5
             // 
             this.label5.AutoSize = true;
@@ -135,13 +122,13 @@
             this.label5.Text = "Fecha Regreso";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // textBox1
+            // txtDescripcion
             // 
-            this.textBox1.BackColor = System.Drawing.Color.White;
-            this.textBox1.Location = new System.Drawing.Point(170, 29);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(175, 20);
-            this.textBox1.TabIndex = 27;
+            this.txtDescripcion.BackColor = System.Drawing.Color.White;
+            this.txtDescripcion.Location = new System.Drawing.Point(170, 29);
+            this.txtDescripcion.Name = "txtDescripcion";
+            this.txtDescripcion.Size = new System.Drawing.Size(175, 20);
+            this.txtDescripcion.TabIndex = 27;
             // 
             // lblNombre
             // 
@@ -179,32 +166,12 @@
             this.label2.Text = "Fecha Salida";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(3, 104);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(147, 18);
-            this.label3.TabIndex = 24;
-            this.label3.Text = "Cantidad de Asientos";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // mskTelefono
-            // 
-            this.mskTelefono.Location = new System.Drawing.Point(170, 107);
-            this.mskTelefono.Mask = "0000-0000";
-            this.mskTelefono.Name = "mskTelefono";
-            this.mskTelefono.Size = new System.Drawing.Size(175, 20);
-            this.mskTelefono.TabIndex = 25;
-            // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(3, 130);
+            this.label4.Location = new System.Drawing.Point(3, 104);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(62, 18);
             this.label4.TabIndex = 9;
@@ -219,34 +186,54 @@
             this.txtCodigo.Size = new System.Drawing.Size(175, 20);
             this.txtCodigo.TabIndex = 2;
             // 
-            // comboBox1
+            // cmbAutobus
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(170, 133);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(121, 21);
-            this.comboBox1.TabIndex = 31;
+            this.cmbAutobus.FormattingEnabled = true;
+            this.cmbAutobus.Location = new System.Drawing.Point(170, 107);
+            this.cmbAutobus.Name = "cmbAutobus";
+            this.cmbAutobus.Size = new System.Drawing.Size(121, 21);
+            this.cmbAutobus.TabIndex = 31;
             // 
-            // dateTimePicker1
+            // dtpFechaSalida
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(170, 55);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(200, 20);
-            this.dateTimePicker1.TabIndex = 32;
+            this.dtpFechaSalida.Location = new System.Drawing.Point(170, 55);
+            this.dtpFechaSalida.Name = "dtpFechaSalida";
+            this.dtpFechaSalida.Size = new System.Drawing.Size(200, 20);
+            this.dtpFechaSalida.TabIndex = 32;
             // 
-            // dateTimePicker2
+            // dtpFechaRegreso
             // 
-            this.dateTimePicker2.Location = new System.Drawing.Point(170, 81);
-            this.dateTimePicker2.Name = "dateTimePicker2";
-            this.dateTimePicker2.Size = new System.Drawing.Size(200, 20);
-            this.dateTimePicker2.TabIndex = 33;
+            this.dtpFechaRegreso.Location = new System.Drawing.Point(170, 81);
+            this.dtpFechaRegreso.Name = "dtpFechaRegreso";
+            this.dtpFechaRegreso.Size = new System.Drawing.Size(200, 20);
+            this.dtpFechaRegreso.TabIndex = 33;
             // 
-            // numericUpDown1
+            // btnAceptar
             // 
-            this.numericUpDown1.Location = new System.Drawing.Point(170, 160);
-            this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(120, 20);
-            this.numericUpDown1.TabIndex = 34;
+            this.btnAceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAceptar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnAceptar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAceptar.Location = new System.Drawing.Point(3, 134);
+            this.btnAceptar.Name = "btnAceptar";
+            this.btnAceptar.Size = new System.Drawing.Size(122, 45);
+            this.btnAceptar.TabIndex = 35;
+            this.btnAceptar.Text = "&Aceptar";
+            this.btnAceptar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnAceptar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAceptar.UseVisualStyleBackColor = true;
+            this.btnAceptar.Click += new System.EventHandler(this.btnAceptar_Click);
+            // 
+            // btnBuscar
+            // 
+            this.btnBuscar.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBuscar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnBuscar.Location = new System.Drawing.Point(170, 134);
+            this.btnBuscar.Name = "btnBuscar";
+            this.btnBuscar.Size = new System.Drawing.Size(112, 44);
+            this.btnBuscar.TabIndex = 36;
+            this.btnBuscar.Text = "&Buscar";
+            this.btnBuscar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnBuscar.UseVisualStyleBackColor = true;
             // 
             // tstPrincipal
             // 
@@ -273,6 +260,7 @@
             this.btnNuevo.Name = "btnNuevo";
             this.btnNuevo.Size = new System.Drawing.Size(88, 36);
             this.btnNuevo.Text = "&Nuevo";
+            this.btnNuevo.Click += new System.EventHandler(this.btnNuevo_Click);
             // 
             // btnEditar
             // 
@@ -283,6 +271,7 @@
             this.btnEditar.Name = "btnEditar";
             this.btnEditar.Size = new System.Drawing.Size(84, 36);
             this.btnEditar.Text = "&Editar";
+            this.btnEditar.Click += new System.EventHandler(this.btnEditar_Click);
             // 
             // btnBorrar
             // 
@@ -293,6 +282,7 @@
             this.btnBorrar.Name = "btnBorrar";
             this.btnBorrar.Size = new System.Drawing.Size(86, 36);
             this.btnBorrar.Text = "&Borrar";
+            this.btnBorrar.Click += new System.EventHandler(this.btnBorrar_Click);
             // 
             // btnSalir
             // 
@@ -313,23 +303,28 @@
             this.toolStripButton1.Size = new System.Drawing.Size(74, 36);
             this.toolStripButton1.Text = "&Salir";
             // 
+            // erp
+            // 
+            this.erp.ContainerControl = this;
+            // 
             // frmMantenimientoExcursion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(889, 313);
             this.Controls.Add(this.statusStrip1);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.dgvDatos);
             this.Controls.Add(this.tblContainerClientes);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoExcursion";
             this.Text = "frmMantenimientoExcursion";
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.Load += new System.EventHandler(this.frmMantenimientoExcursion_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             this.tblContainerClientes.ResumeLayout(false);
             this.tblContainerClientes.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
             this.tstPrincipal.ResumeLayout(false);
             this.tstPrincipal.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.erp)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -338,27 +333,26 @@
         #endregion
 
         private System.Windows.Forms.StatusStrip statusStrip1;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvDatos;
         private System.Windows.Forms.TableLayoutPanel tblContainerClientes;
-        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtDescripcion;
         private System.Windows.Forms.Label lblNombre;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.MaskedTextBox mskTelefono;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtCodigo;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
-        private System.Windows.Forms.DateTimePicker dateTimePicker2;
-        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.ComboBox cmbAutobus;
+        private System.Windows.Forms.DateTimePicker dtpFechaSalida;
+        private System.Windows.Forms.DateTimePicker dtpFechaRegreso;
         private System.Windows.Forms.ToolStrip tstPrincipal;
         private System.Windows.Forms.ToolStripButton btnNuevo;
         private System.Windows.Forms.ToolStripButton btnEditar;
         private System.Windows.Forms.ToolStripButton btnBorrar;
         private System.Windows.Forms.ToolStripButton btnSalir;
         private System.Windows.Forms.ToolStripButton toolStripButton1;
+        private System.Windows.Forms.ErrorProvider erp;
+        private System.Windows.Forms.Button btnAceptar;
+        private System.Windows.Forms.Button btnBuscar;
     }
 }

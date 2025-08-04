@@ -84,5 +84,23 @@ namespace TravelXperience.Layers.UI
         {
 
         }
+
+        private void excursionToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmMantenimientoExcursion oForm;
+
+            try
+            {
+                oForm = new frmMantenimientoExcursion();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }

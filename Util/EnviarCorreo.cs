@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.IO;
 
-namespace Wild_Rider.Util
+namespace TravelXperience.Util
 {
     public class EnviarCorreo
     {
