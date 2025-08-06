@@ -79,6 +79,8 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Text.Encodings.Web, Version=9.0.0.7, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\System.Text.Encodings.Web.9.0.7\lib\net462\System.Text.Encodings.Web.dll</HintPath>
     </Reference>
@@ -103,6 +105,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Connected Services\Agente\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Enums\EstadoMantenimiento.cs" />
     <Compile Include="Enums\Estados.cs" />
     <Compile Include="Extensions\ExceptionsExtention.cs" />
@@ -112,11 +119,13 @@
     <Compile Include="Interfaces\BLL\IBLLIva.cs" />
     <Compile Include="Interfaces\BLL\IBLLRol.cs" />
     <Compile Include="Interfaces\BLL\IBLLUsuario.cs" />
+    <Compile Include="Interfaces\BLL\IDALTiquete.cs" />
     <Compile Include="Interfaces\DAL\IDALAutobus.cs" />
     <Compile Include="Interfaces\DAL\IDALCliente.cs" />
     <Compile Include="Interfaces\DAL\IDALExcursion.cs" />
     <Compile Include="Interfaces\DAL\IDALIva.cs" />
     <Compile Include="Interfaces\DAL\IDALRol.cs" />
+    <Compile Include="Interfaces\DAL\IDALTiquete.cs" />
     <Compile Include="Interfaces\DAL\IDALUsuario.cs" />
     <Compile Include="Layers\BLL\BLLAutobus.cs" />
     <Compile Include="Layers\BLL\BLLCliente.cs" />
@@ -135,6 +144,7 @@
     <Compile Include="Layers\DAL\DALIva.cs" />
     <Compile Include="Layers\DAL\DALProvincia.cs" />
     <Compile Include="Layers\DAL\DALRol.cs" />
+    <Compile Include="Layers\DAL\DALTiquete.cs" />
     <Compile Include="Layers\DAL\DALUsuario.cs" />
     <Compile Include="Layers\Entities\Autobus.cs" />
     <Compile Include="Layers\Entities\Cliente.cs" />
@@ -246,8 +256,11 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
+    <None Include="Connected Services\Agente\wsindicadoreseconomicos.wsdl" />
     <None Include="packages.config" />
+    <None Include="Properties\DataSources\System.Data.DataSet.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -261,9 +274,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Resources\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">
       <Visible>False</Visible>
@@ -275,6 +286,82 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\Agente\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\Agente\wsindicadoreseconomicos.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\Agente\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\Agente\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\Agente\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\Aceptar.png" />
+    <None Include="Resources\Imagen1.png" />
+    <None Include="Resources\Cancelar1.png" />
+    <None Include="Resources\Aceptar1.png" />
+    <None Include="Resources\Aceptar2.png" />
+    <Content Include="Resources\Admin.png" />
+    <None Include="Resources\Admin1.png" />
+    <Content Include="Resources\Bicicleta.png" />
+    <Content Include="Resources\Bodega.png" />
+    <Content Include="Resources\Borrar Imagen.png" />
+    <Content Include="Resources\Borrar.png" />
+    <Content Include="Resources\Buscar Whi.png" />
+    <Content Include="Resources\Buscar.png" />
+    <Content Include="Resources\Cancelar.png" />
+    <Content Include="Resources\Carrito.png" />
+    <Content Include="Resources\Cliente.png" />
+    <Content Include="Resources\Editar.png" />
+    <Content Include="Resources\Exito.png" />
+    <Content Include="Resources\Facturacion.png" />
+    <None Include="Resources\Facturacion1.png" />
+    <Content Include="Resources\Facturar.png" />
+    <Content Include="Resources\Imagen.png" />
+    <Content Include="Resources\Inventario.png" />
+    <Content Include="Resources\Juridica.png" />
+    <Content Include="Resources\Mantenimiento.png" />
+    <Content Include="Resources\Nueva Factura.png" />
+    <None Include="Resources\Nueva Factura1.png" />
+    <Content Include="Resources\Nuevo.png" />
+    <Content Include="Resources\orden Color.png" />
+    <Content Include="Resources\OrdenTrabajo.png" />
+    <Content Include="Resources\Procesos.png" />
+    <Content Include="Resources\Productos.png" />
+    <Content Include="Resources\Reporte.png" />
+    <Content Include="Resources\Restart.png" />
+    <None Include="Resources\Restart1.png" />
+    <Content Include="Resources\Sales.png" />
+    <Content Include="Resources\Salir.png" />
+    <None Include="Resources\Salir1.png" />
+    <None Include="Resources\Salir2.png" />
+    <Content Include="Resources\SalirRed.png" />
+    <Content Include="Resources\Save.png" />
+    <Content Include="Resources\Tarjetas.png" />
+    <Content Include="Resources\Telefono.png" />
+    <Content Include="Resources\Tienda.png" />
+    <Content Include="Resources\Tienda_Tr.png" />
+    <Content Include="Resources\Usuario Col.png" />
+    <None Include="Resources\Usuario Col1.png" />
+    <Content Include="Resources\Usuario.png" />
+    <None Include="Resources\Usuario1.png" />
+    <Content Include="Resources\UsuarioGrande.png" />
+    <Content Include="Resources\Usuarios.png" />
+    <Content Include="Resources\Vendedor.png" />
+    <Content Include="Resources\Ventas.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -41,7 +41,6 @@
             this.nudCantidadAsientos = new System.Windows.Forms.NumericUpDown();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.btnCancelar = new System.Windows.Forms.Button();
-            this.btnBuscar = new System.Windows.Forms.Button();
             this.tstPrincipal = new System.Windows.Forms.ToolStrip();
             this.btnNuevo = new System.Windows.Forms.ToolStripButton();
             this.btnEditar = new System.Windows.Forms.ToolStripButton();
@@ -88,7 +87,6 @@
             this.tblContainerClientes.Controls.Add(this.nudCantidadAsientos, 1, 2);
             this.tblContainerClientes.Controls.Add(this.btnAceptar, 0, 12);
             this.tblContainerClientes.Controls.Add(this.btnCancelar, 1, 12);
-            this.tblContainerClientes.Controls.Add(this.btnBuscar, 1, 3);
             this.tblContainerClientes.Location = new System.Drawing.Point(0, 42);
             this.tblContainerClientes.Name = "tblContainerClientes";
             this.tblContainerClientes.RowCount = 13;
@@ -170,7 +168,8 @@
             // btnAceptar
             // 
             this.btnAceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAceptar.Location = new System.Drawing.Point(3, 135);
+            this.btnAceptar.Image = global::TravelXperience.Properties.Resources.Aceptar;
+            this.btnAceptar.Location = new System.Drawing.Point(3, 91);
             this.btnAceptar.Name = "btnAceptar";
             this.btnAceptar.Size = new System.Drawing.Size(117, 37);
             this.btnAceptar.TabIndex = 14;
@@ -182,7 +181,8 @@
             // btnCancelar
             // 
             this.btnCancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCancelar.Location = new System.Drawing.Point(169, 135);
+            this.btnCancelar.Image = global::TravelXperience.Properties.Resources.Cancelar;
+            this.btnCancelar.Location = new System.Drawing.Point(169, 91);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(121, 37);
             this.btnCancelar.TabIndex = 15;
@@ -190,20 +190,9 @@
             this.btnCancelar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnCancelar.UseVisualStyleBackColor = true;
             // 
-            // btnBuscar
-            // 
-            this.btnBuscar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBuscar.Location = new System.Drawing.Point(169, 91);
-            this.btnBuscar.Name = "btnBuscar";
-            this.btnBuscar.Size = new System.Drawing.Size(121, 38);
-            this.btnBuscar.TabIndex = 13;
-            this.btnBuscar.Text = "&Buscar";
-            this.btnBuscar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnBuscar.UseVisualStyleBackColor = true;
-            // 
             // tstPrincipal
             // 
-            this.tstPrincipal.BackColor = System.Drawing.Color.Silver;
+            this.tstPrincipal.BackColor = System.Drawing.Color.OliveDrab;
             this.tstPrincipal.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tstPrincipal.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnNuevo,
@@ -315,7 +304,6 @@
         private System.Windows.Forms.ToolStripButton btnSalir;
         private System.Windows.Forms.ToolStripButton toolStripButton1;
         private System.Windows.Forms.ErrorProvider erp;
-        private System.Windows.Forms.Button btnBuscar;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.Button btnCancelar;
     }

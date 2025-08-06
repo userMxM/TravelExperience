@@ -56,7 +56,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             this.cmbAutobus.Enabled = false;
         
             this.btnAceptar.Enabled = false;
-            this.btnBuscar.Enabled = false;
+  
 
 
             switch (estado)
@@ -69,7 +69,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     this.cmbAutobus.Enabled = true;
                    
                     this.btnAceptar.Enabled = true;
-                    this.btnBuscar.Enabled = true;
+           
                     txtCodigo.Focus();
                     break;
                 case EstadoMantenimiento.Editar:
@@ -80,7 +80,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     this.cmbAutobus.Enabled = true;
                  
                     this.btnAceptar.Enabled = true;
-                    this.btnBuscar.Enabled = true;
+                 
                     txtCodigo.Focus();
                     break;
                 case EstadoMantenimiento.Borrar:
@@ -219,6 +219,11 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             
 
             }
+        }
+
+        private void dgvDatos_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

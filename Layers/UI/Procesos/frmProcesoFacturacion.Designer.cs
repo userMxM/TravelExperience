@@ -33,10 +33,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.picFirma = new System.Windows.Forms.PictureBox();
             this.pnlFirma = new System.Windows.Forms.Panel();
-            this.btnLimpiar = new System.Windows.Forms.Button();
-            this.btnGuardar = new System.Windows.Forms.Button();
             this.lblFirma = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label13 = new System.Windows.Forms.Label();
@@ -72,32 +69,25 @@
             this.lblVendedor = new System.Windows.Forms.Label();
             this.cmbVendedor = new System.Windows.Forms.ComboBox();
             this.label17 = new System.Windows.Forms.Label();
-            this.btnBuscarCliente = new System.Windows.Forms.Button();
             this.textBox10 = new System.Windows.Forms.TextBox();
             this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.tspBarraSuperior = new System.Windows.Forms.ToolStrip();
+            this.toolStripBtnSalir = new System.Windows.Forms.ToolStripButton();
+            this.picFirma = new System.Windows.Forms.PictureBox();
+            this.btnLimpiar = new System.Windows.Forms.Button();
+            this.btnGuardar = new System.Windows.Forms.Button();
+            this.btnBuscarCliente = new System.Windows.Forms.Button();
             this.toolStripBtnNuevo = new System.Windows.Forms.ToolStripButton();
             this.toolStripBtnFacturar = new System.Windows.Forms.ToolStripButton();
-            this.toolStripBtnSalir = new System.Windows.Forms.ToolStripButton();
-            ((System.ComponentModel.ISupportInitialize)(this.picFirma)).BeginInit();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetalleFactura)).BeginInit();
             this.tlbPanelTotalPagar.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.tlpAgrupamiento.SuspendLayout();
             this.tspBarraSuperior.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFirma)).BeginInit();
             this.SuspendLayout();
-            // 
-            // picFirma
-            // 
-            this.picFirma.BackColor = System.Drawing.Color.White;
-            this.picFirma.Location = new System.Drawing.Point(387, 512);
-            this.picFirma.Name = "picFirma";
-            this.picFirma.Size = new System.Drawing.Size(195, 141);
-            this.picFirma.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.picFirma.TabIndex = 50;
-            this.picFirma.TabStop = false;
             // 
             // pnlFirma
             // 
@@ -107,34 +97,6 @@
             this.pnlFirma.Name = "pnlFirma";
             this.pnlFirma.Size = new System.Drawing.Size(351, 141);
             this.pnlFirma.TabIndex = 49;
-            // 
-            // btnLimpiar
-            // 
-            this.btnLimpiar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLimpiar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.btnLimpiar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnLimpiar.Location = new System.Drawing.Point(943, 602);
-            this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(96, 45);
-            this.btnLimpiar.TabIndex = 48;
-            this.btnLimpiar.Text = "&Reiniciar";
-            this.btnLimpiar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnLimpiar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnLimpiar.UseVisualStyleBackColor = true;
-            // 
-            // btnGuardar
-            // 
-            this.btnGuardar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGuardar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.btnGuardar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnGuardar.Location = new System.Drawing.Point(943, 551);
-            this.btnGuardar.Name = "btnGuardar";
-            this.btnGuardar.Size = new System.Drawing.Size(96, 45);
-            this.btnGuardar.TabIndex = 47;
-            this.btnGuardar.Text = "&Guardar";
-            this.btnGuardar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnGuardar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnGuardar.UseVisualStyleBackColor = true;
             // 
             // lblFirma
             // 
@@ -172,6 +134,7 @@
             // 
             this.dgvDetalleFactura.AllowUserToAddRows = false;
             this.dgvDetalleFactura.AllowUserToDeleteRows = false;
+            this.dgvDetalleFactura.BackgroundColor = System.Drawing.Color.Beige;
             this.dgvDetalleFactura.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDetalleFactura.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.NoFactura,
@@ -245,7 +208,7 @@
             // 
             // tlbPanelTotalPagar
             // 
-            this.tlbPanelTotalPagar.BackColor = System.Drawing.Color.SlateGray;
+            this.tlbPanelTotalPagar.BackColor = System.Drawing.Color.Beige;
             this.tlbPanelTotalPagar.ColumnCount = 2;
             this.tlbPanelTotalPagar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 34.68208F));
             this.tlbPanelTotalPagar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 65.31792F));
@@ -330,7 +293,7 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.groupBox1.BackColor = System.Drawing.Color.Beige;
             this.groupBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.groupBox1.Controls.Add(this.tlpAgrupamiento);
             this.groupBox1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
@@ -344,7 +307,7 @@
             // 
             // tlpAgrupamiento
             // 
-            this.tlpAgrupamiento.BackColor = System.Drawing.Color.SlateGray;
+            this.tlpAgrupamiento.BackColor = System.Drawing.Color.Beige;
             this.tlpAgrupamiento.ColumnCount = 3;
             this.tlpAgrupamiento.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 129F));
             this.tlpAgrupamiento.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 213F));
@@ -542,20 +505,6 @@
             this.label17.TabIndex = 18;
             this.label17.Text = "Nombre Cliente";
             // 
-            // btnBuscarCliente
-            // 
-            this.btnBuscarCliente.BackColor = System.Drawing.Color.White;
-            this.btnBuscarCliente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBuscarCliente.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.btnBuscarCliente.Location = new System.Drawing.Point(345, 135);
-            this.btnBuscarCliente.Name = "btnBuscarCliente";
-            this.tlpAgrupamiento.SetRowSpan(this.btnBuscarCliente, 2);
-            this.btnBuscarCliente.Size = new System.Drawing.Size(139, 38);
-            this.btnBuscarCliente.TabIndex = 9;
-            this.btnBuscarCliente.Text = "Buscar Cliente";
-            this.btnBuscarCliente.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnBuscarCliente.UseVisualStyleBackColor = false;
-            // 
             // textBox10
             // 
             this.textBox10.Location = new System.Drawing.Point(132, 176);
@@ -580,52 +529,110 @@
             // 
             // tspBarraSuperior
             // 
-            this.tspBarraSuperior.BackColor = System.Drawing.Color.Gray;
+            this.tspBarraSuperior.BackColor = System.Drawing.Color.OliveDrab;
             this.tspBarraSuperior.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripBtnNuevo,
             this.toolStripBtnFacturar,
             this.toolStripBtnSalir});
             this.tspBarraSuperior.Location = new System.Drawing.Point(0, 0);
             this.tspBarraSuperior.Name = "tspBarraSuperior";
-            this.tspBarraSuperior.Size = new System.Drawing.Size(1070, 28);
+            this.tspBarraSuperior.Size = new System.Drawing.Size(1070, 39);
             this.tspBarraSuperior.TabIndex = 43;
             this.tspBarraSuperior.Text = "toolStrip1";
+            // 
+            // toolStripBtnSalir
+            // 
+            this.toolStripBtnSalir.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.toolStripBtnSalir.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.toolStripBtnSalir.Image = global::TravelXperience.Properties.Resources.Salir1;
+            this.toolStripBtnSalir.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.toolStripBtnSalir.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripBtnSalir.Name = "toolStripBtnSalir";
+            this.toolStripBtnSalir.Size = new System.Drawing.Size(77, 36);
+            this.toolStripBtnSalir.Text = "Salir";
+            // 
+            // picFirma
+            // 
+            this.picFirma.BackColor = System.Drawing.Color.White;
+            this.picFirma.Location = new System.Drawing.Point(387, 512);
+            this.picFirma.Name = "picFirma";
+            this.picFirma.Size = new System.Drawing.Size(195, 141);
+            this.picFirma.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.picFirma.TabIndex = 50;
+            this.picFirma.TabStop = false;
+            // 
+            // btnLimpiar
+            // 
+            this.btnLimpiar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLimpiar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnLimpiar.Image = global::TravelXperience.Properties.Resources.Restart;
+            this.btnLimpiar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLimpiar.Location = new System.Drawing.Point(906, 602);
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.Size = new System.Drawing.Size(133, 45);
+            this.btnLimpiar.TabIndex = 48;
+            this.btnLimpiar.Text = "&Reiniciar";
+            this.btnLimpiar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnLimpiar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnLimpiar.UseVisualStyleBackColor = true;
+            // 
+            // btnGuardar
+            // 
+            this.btnGuardar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGuardar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnGuardar.Image = global::TravelXperience.Properties.Resources.Aceptar1;
+            this.btnGuardar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnGuardar.Location = new System.Drawing.Point(906, 551);
+            this.btnGuardar.Name = "btnGuardar";
+            this.btnGuardar.Size = new System.Drawing.Size(133, 45);
+            this.btnGuardar.TabIndex = 47;
+            this.btnGuardar.Text = "&Guardar";
+            this.btnGuardar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnGuardar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnGuardar.UseVisualStyleBackColor = true;
+            // 
+            // btnBuscarCliente
+            // 
+            this.btnBuscarCliente.BackColor = System.Drawing.Color.White;
+            this.btnBuscarCliente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBuscarCliente.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnBuscarCliente.Image = global::TravelXperience.Properties.Resources.Usuario_Col;
+            this.btnBuscarCliente.Location = new System.Drawing.Point(345, 135);
+            this.btnBuscarCliente.Name = "btnBuscarCliente";
+            this.tlpAgrupamiento.SetRowSpan(this.btnBuscarCliente, 2);
+            this.btnBuscarCliente.Size = new System.Drawing.Size(139, 38);
+            this.btnBuscarCliente.TabIndex = 9;
+            this.btnBuscarCliente.Text = "Buscar Cliente";
+            this.btnBuscarCliente.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnBuscarCliente.UseVisualStyleBackColor = false;
             // 
             // toolStripBtnNuevo
             // 
             this.toolStripBtnNuevo.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.toolStripBtnNuevo.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.toolStripBtnNuevo.Image = global::TravelXperience.Properties.Resources.Nueva_Factura;
             this.toolStripBtnNuevo.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripBtnNuevo.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripBtnNuevo.Name = "toolStripBtnNuevo";
-            this.toolStripBtnNuevo.Size = new System.Drawing.Size(60, 25);
+            this.toolStripBtnNuevo.Size = new System.Drawing.Size(92, 36);
             this.toolStripBtnNuevo.Text = "Nuevo";
             // 
             // toolStripBtnFacturar
             // 
             this.toolStripBtnFacturar.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.toolStripBtnFacturar.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.toolStripBtnFacturar.Image = global::TravelXperience.Properties.Resources.Facturacion;
             this.toolStripBtnFacturar.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripBtnFacturar.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripBtnFacturar.Name = "toolStripBtnFacturar";
-            this.toolStripBtnFacturar.Size = new System.Drawing.Size(70, 25);
+            this.toolStripBtnFacturar.Size = new System.Drawing.Size(102, 36);
             this.toolStripBtnFacturar.Text = "Facturar";
-            // 
-            // toolStripBtnSalir
-            // 
-            this.toolStripBtnSalir.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.toolStripBtnSalir.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.toolStripBtnSalir.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.toolStripBtnSalir.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripBtnSalir.Name = "toolStripBtnSalir";
-            this.toolStripBtnSalir.Size = new System.Drawing.Size(45, 25);
-            this.toolStripBtnSalir.Text = "Salir";
             // 
             // frmProcesoFacturacion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.BackColor = System.Drawing.Color.OliveDrab;
             this.ClientSize = new System.Drawing.Size(1070, 672);
             this.Controls.Add(this.picFirma);
             this.Controls.Add(this.pnlFirma);
@@ -637,7 +644,6 @@
             this.Controls.Add(this.tspBarraSuperior);
             this.Name = "frmProcesoFacturacion";
             this.Text = "Facturacion";
-            ((System.ComponentModel.ISupportInitialize)(this.picFirma)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetalleFactura)).EndInit();
@@ -648,6 +654,7 @@
             this.tlpAgrupamiento.PerformLayout();
             this.tspBarraSuperior.ResumeLayout(false);
             this.tspBarraSuperior.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFirma)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

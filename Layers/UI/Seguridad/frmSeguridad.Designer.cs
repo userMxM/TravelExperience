@@ -32,6 +32,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSeguridad));
             this.spcContenedor = new System.Windows.Forms.SplitContainer();
             this.tplPanel = new System.Windows.Forms.TableLayoutPanel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.mskContrasena = new System.Windows.Forms.MaskedTextBox();
             this.cmbEstado = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -42,6 +44,8 @@
             this.lblContrasena = new System.Windows.Forms.Label();
             this.lblRol = new System.Windows.Forms.Label();
             this.cmbRol = new System.Windows.Forms.ComboBox();
+            this.txtApellidos = new System.Windows.Forms.TextBox();
+            this.txtCorreo = new System.Windows.Forms.TextBox();
             this.trvUsuarios = new System.Windows.Forms.TreeView();
             this.tspBarraPrincipal = new System.Windows.Forms.ToolStrip();
             this.toolStripBtnNuevo = new System.Windows.Forms.ToolStripButton();
@@ -54,10 +58,6 @@
             this.borrarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.salirToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.epError = new System.Windows.Forms.ErrorProvider(this.components);
-            this.txtApellidos = new System.Windows.Forms.TextBox();
-            this.txtCorreo = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.spcContenedor)).BeginInit();
             this.spcContenedor.Panel1.SuspendLayout();
             this.spcContenedor.Panel2.SuspendLayout();
@@ -119,6 +119,26 @@
             this.tplPanel.Size = new System.Drawing.Size(273, 205);
             this.tplPanel.TabIndex = 1;
             this.tplPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.tplPanel_Paint);
+            // 
+            // label3
+            // 
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(3, 181);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(83, 13);
+            this.label3.TabIndex = 38;
+            this.label3.Text = "Correo";
+            // 
+            // label2
+            // 
+            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(3, 148);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(83, 13);
+            this.label2.TabIndex = 37;
+            this.label2.Text = "Apellidos";
             // 
             // mskContrasena
             // 
@@ -214,6 +234,22 @@
             this.cmbRol.Size = new System.Drawing.Size(186, 21);
             this.cmbRol.TabIndex = 4;
             // 
+            // txtApellidos
+            // 
+            this.txtApellidos.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtApellidos.Location = new System.Drawing.Point(92, 145);
+            this.txtApellidos.Name = "txtApellidos";
+            this.txtApellidos.Size = new System.Drawing.Size(186, 20);
+            this.txtApellidos.TabIndex = 35;
+            // 
+            // txtCorreo
+            // 
+            this.txtCorreo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtCorreo.Location = new System.Drawing.Point(92, 178);
+            this.txtCorreo.Name = "txtCorreo";
+            this.txtCorreo.Size = new System.Drawing.Size(186, 20);
+            this.txtCorreo.TabIndex = 36;
+            // 
             // trvUsuarios
             // 
             this.trvUsuarios.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -225,6 +261,7 @@
             // 
             // tspBarraPrincipal
             // 
+            this.tspBarraPrincipal.BackColor = System.Drawing.Color.OliveDrab;
             this.tspBarraPrincipal.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripBtnNuevo,
             this.toolStripBtnSalvarUsuario,
@@ -305,42 +342,6 @@
             // epError
             // 
             this.epError.ContainerControl = this;
-            // 
-            // txtApellidos
-            // 
-            this.txtApellidos.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtApellidos.Location = new System.Drawing.Point(92, 145);
-            this.txtApellidos.Name = "txtApellidos";
-            this.txtApellidos.Size = new System.Drawing.Size(186, 20);
-            this.txtApellidos.TabIndex = 35;
-            // 
-            // txtCorreo
-            // 
-            this.txtCorreo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtCorreo.Location = new System.Drawing.Point(92, 178);
-            this.txtCorreo.Name = "txtCorreo";
-            this.txtCorreo.Size = new System.Drawing.Size(186, 20);
-            this.txtCorreo.TabIndex = 36;
-            // 
-            // label2
-            // 
-            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(3, 148);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(83, 13);
-            this.label2.TabIndex = 37;
-            this.label2.Text = "Apellidos";
-            // 
-            // label3
-            // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(3, 181);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(83, 13);
-            this.label3.TabIndex = 38;
-            this.label3.Text = "Correo";
             // 
             // frmSeguridad
             // 

@@ -29,9 +29,6 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.pcbLogin = new System.Windows.Forms.PictureBox();
-            this.btnSalir = new System.Windows.Forms.Button();
-            this.btnAceptar = new System.Windows.Forms.Button();
             this.tlpPanel = new System.Windows.Forms.TableLayoutPanel();
             this.lblUsuario = new System.Windows.Forms.Label();
             this.lblContrasenna = new System.Windows.Forms.Label();
@@ -40,45 +37,14 @@
             this.sttBarraInferior = new System.Windows.Forms.StatusStrip();
             this.toolStripPbBarra = new System.Windows.Forms.ToolStripProgressBar();
             this.epError = new System.Windows.Forms.ErrorProvider(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.pcbLogin)).BeginInit();
+            this.pcbLogin = new System.Windows.Forms.PictureBox();
+            this.btnSalir = new System.Windows.Forms.Button();
+            this.btnAceptar = new System.Windows.Forms.Button();
             this.tlpPanel.SuspendLayout();
             this.sttBarraInferior.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.epError)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pcbLogin)).BeginInit();
             this.SuspendLayout();
-            // 
-            // pcbLogin
-            // 
-            this.pcbLogin.Location = new System.Drawing.Point(268, 12);
-            this.pcbLogin.Name = "pcbLogin";
-            this.pcbLogin.Size = new System.Drawing.Size(163, 157);
-            this.pcbLogin.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pcbLogin.TabIndex = 9;
-            this.pcbLogin.TabStop = false;
-            // 
-            // btnSalir
-            // 
-            this.btnSalir.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnSalir.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSalir.Location = new System.Drawing.Point(346, 318);
-            this.btnSalir.Name = "btnSalir";
-            this.btnSalir.Size = new System.Drawing.Size(132, 53);
-            this.btnSalir.TabIndex = 8;
-            this.btnSalir.Text = "&Salir";
-            this.btnSalir.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnSalir.UseVisualStyleBackColor = true;
-            this.btnSalir.Click += new System.EventHandler(this.btnSalir_Click);
-            // 
-            // btnAceptar
-            // 
-            this.btnAceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAceptar.Location = new System.Drawing.Point(193, 318);
-            this.btnAceptar.Name = "btnAceptar";
-            this.btnAceptar.Size = new System.Drawing.Size(138, 53);
-            this.btnAceptar.TabIndex = 7;
-            this.btnAceptar.Text = "&Aceptar";
-            this.btnAceptar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnAceptar.UseVisualStyleBackColor = true;
-            this.btnAceptar.Click += new System.EventHandler(this.btnAceptar_Click);
             // 
             // tlpPanel
             // 
@@ -90,7 +56,7 @@
             this.tlpPanel.Controls.Add(this.txtLogin, 1, 0);
             this.tlpPanel.Controls.Add(this.txtPassword, 1, 1);
             this.tlpPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tlpPanel.Location = new System.Drawing.Point(181, 189);
+            this.tlpPanel.Location = new System.Drawing.Point(125, 191);
             this.tlpPanel.Name = "tlpPanel";
             this.tlpPanel.RowCount = 2;
             this.tlpPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -144,9 +110,9 @@
             this.sttBarraInferior.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.sttBarraInferior.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripPbBarra});
-            this.sttBarraInferior.Location = new System.Drawing.Point(0, 428);
+            this.sttBarraInferior.Location = new System.Drawing.Point(0, 423);
             this.sttBarraInferior.Name = "sttBarraInferior";
-            this.sttBarraInferior.Size = new System.Drawing.Size(800, 22);
+            this.sttBarraInferior.Size = new System.Drawing.Size(561, 22);
             this.sttBarraInferior.TabIndex = 5;
             this.sttBarraInferior.Text = "statusStrip1";
             // 
@@ -160,11 +126,49 @@
             // 
             this.epError.ContainerControl = this;
             // 
+            // pcbLogin
+            // 
+            this.pcbLogin.Image = global::TravelXperience.Properties.Resources.Admin;
+            this.pcbLogin.Location = new System.Drawing.Point(212, 14);
+            this.pcbLogin.Name = "pcbLogin";
+            this.pcbLogin.Size = new System.Drawing.Size(163, 157);
+            this.pcbLogin.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pcbLogin.TabIndex = 9;
+            this.pcbLogin.TabStop = false;
+            // 
+            // btnSalir
+            // 
+            this.btnSalir.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnSalir.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSalir.Image = global::TravelXperience.Properties.Resources.Cancelar;
+            this.btnSalir.Location = new System.Drawing.Point(290, 320);
+            this.btnSalir.Name = "btnSalir";
+            this.btnSalir.Size = new System.Drawing.Size(132, 53);
+            this.btnSalir.TabIndex = 8;
+            this.btnSalir.Text = "&Salir";
+            this.btnSalir.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnSalir.UseVisualStyleBackColor = true;
+            this.btnSalir.Click += new System.EventHandler(this.btnSalir_Click);
+            // 
+            // btnAceptar
+            // 
+            this.btnAceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAceptar.Image = global::TravelXperience.Properties.Resources.Aceptar;
+            this.btnAceptar.Location = new System.Drawing.Point(137, 320);
+            this.btnAceptar.Name = "btnAceptar";
+            this.btnAceptar.Size = new System.Drawing.Size(138, 53);
+            this.btnAceptar.TabIndex = 7;
+            this.btnAceptar.Text = "&Aceptar";
+            this.btnAceptar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnAceptar.UseVisualStyleBackColor = true;
+            this.btnAceptar.Click += new System.EventHandler(this.btnAceptar_Click);
+            // 
             // frmLogin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.BackColor = System.Drawing.Color.OliveDrab;
+            this.ClientSize = new System.Drawing.Size(561, 445);
             this.Controls.Add(this.pcbLogin);
             this.Controls.Add(this.btnSalir);
             this.Controls.Add(this.btnAceptar);
@@ -174,12 +178,12 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Login";
             this.Load += new System.EventHandler(this.frmLogin_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.pcbLogin)).EndInit();
             this.tlpPanel.ResumeLayout(false);
             this.tlpPanel.PerformLayout();
             this.sttBarraInferior.ResumeLayout(false);
             this.sttBarraInferior.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.epError)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pcbLogin)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

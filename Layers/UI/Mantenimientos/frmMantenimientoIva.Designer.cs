@@ -169,7 +169,7 @@
             // 
             // tstPrincipal
             // 
-            this.tstPrincipal.BackColor = System.Drawing.Color.Silver;
+            this.tstPrincipal.BackColor = System.Drawing.Color.OliveDrab;
             this.tstPrincipal.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tstPrincipal.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnNuevo,

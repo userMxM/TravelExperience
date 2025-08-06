@@ -44,7 +44,7 @@
             this.dtpFechaSalida = new System.Windows.Forms.DateTimePicker();
             this.dtpFechaRegreso = new System.Windows.Forms.DateTimePicker();
             this.btnAceptar = new System.Windows.Forms.Button();
-            this.btnBuscar = new System.Windows.Forms.Button();
+            this.btnCancelar = new System.Windows.Forms.Button();
             this.tstPrincipal = new System.Windows.Forms.ToolStrip();
             this.btnNuevo = new System.Windows.Forms.ToolStripButton();
             this.btnEditar = new System.Windows.Forms.ToolStripButton();
@@ -73,6 +73,7 @@
             this.dgvDatos.Name = "dgvDatos";
             this.dgvDatos.Size = new System.Drawing.Size(463, 257);
             this.dgvDatos.TabIndex = 15;
+            this.dgvDatos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDatos_CellContentClick);
             this.dgvDatos.SelectionChanged += new System.EventHandler(this.dgvDatos_SelectionChanged);
             // 
             // tblContainerClientes
@@ -91,7 +92,7 @@
             this.tblContainerClientes.Controls.Add(this.dtpFechaSalida, 1, 2);
             this.tblContainerClientes.Controls.Add(this.dtpFechaRegreso, 1, 3);
             this.tblContainerClientes.Controls.Add(this.btnAceptar, 0, 11);
-            this.tblContainerClientes.Controls.Add(this.btnBuscar, 1, 11);
+            this.tblContainerClientes.Controls.Add(this.btnCancelar, 1, 11);
             this.tblContainerClientes.Location = new System.Drawing.Point(0, 42);
             this.tblContainerClientes.Name = "tblContainerClientes";
             this.tblContainerClientes.RowCount = 12;
@@ -196,6 +197,7 @@
             // 
             // dtpFechaSalida
             // 
+            this.dtpFechaSalida.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpFechaSalida.Location = new System.Drawing.Point(170, 55);
             this.dtpFechaSalida.Name = "dtpFechaSalida";
             this.dtpFechaSalida.Size = new System.Drawing.Size(200, 20);
@@ -203,6 +205,7 @@
             // 
             // dtpFechaRegreso
             // 
+            this.dtpFechaRegreso.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpFechaRegreso.Location = new System.Drawing.Point(170, 81);
             this.dtpFechaRegreso.Name = "dtpFechaRegreso";
             this.dtpFechaRegreso.Size = new System.Drawing.Size(200, 20);
@@ -212,6 +215,7 @@
             // 
             this.btnAceptar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAceptar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnAceptar.Image = global::TravelXperience.Properties.Resources.Aceptar;
             this.btnAceptar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnAceptar.Location = new System.Drawing.Point(3, 134);
             this.btnAceptar.Name = "btnAceptar";
@@ -223,21 +227,23 @@
             this.btnAceptar.UseVisualStyleBackColor = true;
             this.btnAceptar.Click += new System.EventHandler(this.btnAceptar_Click);
             // 
-            // btnBuscar
+            // btnCancelar
             // 
-            this.btnBuscar.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBuscar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.btnBuscar.Location = new System.Drawing.Point(170, 134);
-            this.btnBuscar.Name = "btnBuscar";
-            this.btnBuscar.Size = new System.Drawing.Size(112, 44);
-            this.btnBuscar.TabIndex = 36;
-            this.btnBuscar.Text = "&Buscar";
-            this.btnBuscar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnBuscar.UseVisualStyleBackColor = true;
+            this.btnCancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelar.Image = ((System.Drawing.Image)(resources.GetObject("btnCancelar.Image")));
+            this.btnCancelar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCancelar.Location = new System.Drawing.Point(170, 134);
+            this.btnCancelar.Name = "btnCancelar";
+            this.btnCancelar.Size = new System.Drawing.Size(117, 45);
+            this.btnCancelar.TabIndex = 42;
+            this.btnCancelar.Text = "&Cancelar";
+            this.btnCancelar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnCancelar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnCancelar.UseVisualStyleBackColor = true;
             // 
             // tstPrincipal
             // 
-            this.tstPrincipal.BackColor = System.Drawing.Color.Silver;
+            this.tstPrincipal.BackColor = System.Drawing.Color.OliveDrab;
             this.tstPrincipal.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tstPrincipal.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnNuevo,
@@ -353,6 +359,6 @@
         private System.Windows.Forms.ToolStripButton toolStripButton1;
         private System.Windows.Forms.ErrorProvider erp;
         private System.Windows.Forms.Button btnAceptar;
-        private System.Windows.Forms.Button btnBuscar;
+        private System.Windows.Forms.Button btnCancelar;
     }
 }

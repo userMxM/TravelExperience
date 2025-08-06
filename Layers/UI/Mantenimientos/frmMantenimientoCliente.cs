@@ -16,6 +16,7 @@ using TravelXperience.Interfaces.BLL;
 using TravelXperience.Layers.BLL;
 using TravelXperience.Layers.DAL.Apis;
 using TravelXperience.Layers.Entities;
+using TravelXperience.Util;
 
 namespace TravelXperience.Layers.UI.Mantenimientos
 {
@@ -26,6 +27,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
 
         private static readonly ILog _MyLogControlEventos = log4net.LogManager.GetLogger("MyControlEventos");
 
+       
         public frmMantenimientoCliente()
         {
             InitializeComponent();
@@ -129,6 +131,16 @@ namespace TravelXperience.Layers.UI.Mantenimientos
         {
 
         }
+        private Image ResizeImage(Image image, int width, int height)
+        {
+            Bitmap resized = new Bitmap(width, height);
+            using (Graphics g = Graphics.FromImage(resized))
+            {
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.DrawImage(image, 0, 0, width, height);
+            }
+            return resized;
+        }
         private void CargarDatos()
         {
             this.CambiarEstado(EstadoMantenimiento.Ninguno);
@@ -227,8 +239,9 @@ namespace TravelXperience.Layers.UI.Mantenimientos
 
                         // Seleccionar provincia en el combo
                         cmbProvincia.SelectedValue = oCliente.IdProvincia;
-                        this.pbFoto.Image = new Bitmap(new MemoryStream(oCliente.Fotografia));
-                        this.pbFoto.SizeMode = PictureBoxSizeMode.StretchImage;
+                     this.pbFoto.Image = new Bitmap(new MemoryStream(oCliente.Fotografia));
+                     //   this.pbFoto.Image = imageUtils.ConvertirBytesAImagen(oCliente.Fotografia);
+                      this.pbFoto.SizeMode = PictureBoxSizeMode.StretchImage;
                         this.pbFoto.Tag = oCliente.Fotografia;
                         // Cargar fotografía si existe
                         //if (oCliente.Fotografia != null && oCliente.Fotografia.Length > 0)
@@ -415,35 +428,49 @@ namespace TravelXperience.Layers.UI.Mantenimientos
 
         private void pbFoto_Click(object sender, EventArgs e)
         {
-            try
+            OpenFileDialog opt = new OpenFileDialog();
+
+            if (opt.ShowDialog(this) == DialogResult.OK)
             {
-                OpenFileDialog opt = new OpenFileDialog();
-                opt.Title = "Seleccione la Imagen ";
-                opt.SupportMultiDottedExtensions = true;
-                opt.DefaultExt = "*.jpg";
-                opt.Filter = "Archivos de Imagenes (*.jpg)|*.jpg| All files (*.*)|*.*";
-                opt.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-                opt.FileName = "";
-
-                if (opt.ShowDialog(this) == DialogResult.OK)
+                // Cargar imagen original
+                using (Image originalImage = Image.FromFile(opt.FileName))
                 {
+                    // Redimensionar la imagen a un tamaño adecuado para el dgv (ej: 80x80)
+                    Image resizedImage = ResizeImage(originalImage, 80, 80);
 
-                    //ruta = opt.FileName.Trim();
-                    this.pbFoto.ImageLocation = opt.FileName;
+                    pbFoto.Image = resizedImage;
                     pbFoto.SizeMode = PictureBoxSizeMode.StretchImage;
 
-                    byte[] cadenaBytes = File.ReadAllBytes(opt.FileName);
-
-                    // Guarla la imagenen Bytes en el Tag de la imagen.
-                    pbFoto.Tag = (byte[])cadenaBytes;
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        resizedImage.Save(ms, System.Drawing.Imaging.ImageFormat.Jpeg);
+                        pbFoto.Tag = ms.ToArray(); // Guardamos la imagen en bytes
+                    }
                 }
             }
-            catch (Exception er)
-            {
-                string msg = "";
-                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
-                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
+        private void btnImagen_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog opt = new OpenFileDialog();
+
+            if (opt.ShowDialog(this) == DialogResult.OK)
+            {
+                // Cargar imagen original
+                using (Image originalImage = Image.FromFile(opt.FileName))
+                {
+                    // Redimensionar la imagen a un tamaño adecuado para el dgv (ej: 80x80)
+                    Image resizedImage = ResizeImage(originalImage, 80, 80);
+
+                    pbFoto.Image = resizedImage;
+                    pbFoto.SizeMode = PictureBoxSizeMode.StretchImage;
+
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        resizedImage.Save(ms, System.Drawing.Imaging.ImageFormat.Jpeg);
+                        pbFoto.Tag = ms.ToArray(); // Guardamos la imagen en bytes
+                    }
+                }
             }
         }
     }
