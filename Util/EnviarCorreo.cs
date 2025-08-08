@@ -11,9 +11,9 @@ namespace TravelXperience.Util
 {
     public class EnviarCorreo
     {
-        private string Contraseña = "czfc ltnp uxye kwhy";
+        private string Contraseña = "gszayscwarykhyay";
 
-        private string Email = "wildrider2025@gmail.com";
+        private string Email = "akaza333kny@gmail.com";
 
         // Método para enviar correo con adjunto
         public void EnviarCorreoConAdjunto(string asunto, string mensaje, string destinatario, byte[] archivoAdjunto, string nombreArchivo)
