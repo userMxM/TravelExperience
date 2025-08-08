@@ -203,7 +203,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                 if (oIva != null)
                 {
                     CargarDatos();
-                    MessageBox.Show("Producto guardado exitosamente!", "Éxito",
+                    MessageBox.Show("Iva guardado exitosamente!", "Éxito",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }

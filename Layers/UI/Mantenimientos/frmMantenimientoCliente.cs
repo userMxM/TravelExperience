@@ -53,7 +53,14 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             this.txtIdentificacion.Clear();
             this.txtNombre.Clear();
             this.txtApellido1.Clear();
-
+            txtApellido2.Clear();
+            txtCorreo.Clear();
+            txtDireccionExacta.Clear();
+            cmbProvincia.SelectedIndex = -1;
+            rbtFemenino.Checked = false;
+            rbtMasculino.Checked = false;
+            pbFoto.Image = null;
+            mskTelefono.Clear();
 
             //this.txtIdentificacion.Enabled = false;
             //this.txtNombre.Enabled = false;
@@ -279,11 +286,25 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                 txtNombre.Text = user.Nombre;
                 txtApellido1.Text = user.Apellido1;
                 txtApellido2.Text = user.Apellido2;
+               
                 txtCorreo.Text = user.Correo;
-
+                mskTelefono.Text = user.Telefono;
                 await CargarProvinciasAsync();
                 cmbProvincia.SelectedValue = user.IdProvincia;
 
+                if (user.Fotografia != null && user.Fotografia.Length > 0)
+                {
+                    using (MemoryStream ms = new MemoryStream(user.Fotografia))
+                    {
+                        pbFoto.Image = Image.FromStream(ms);
+                    }
+                    pbFoto.Tag = user.Fotografia;
+                }
+                else
+                {
+                    pbFoto.Image = null;
+                    pbFoto.Tag = null;
+                }
 
 
                 txtDireccionExacta.Text = user.Direccion;

@@ -197,7 +197,10 @@ namespace TravelXperience.Layers.DAL
                 IdAutobus = int.Parse(reader["IdAutobus"].ToString()),
                 Descripcion = reader["ExcursionDescripcion"].ToString(),
                 FechaSalida = DateTime.Parse(reader["FechaSalida"].ToString()),
-                FechaRegreso = DateTime.Parse(reader["FechaRegreso"].ToString())
+                FechaRegreso = DateTime.Parse(reader["FechaRegreso"].ToString()),
+                CantidadAsientos = int.Parse(reader["CantidadAsientos"].ToString()),
+                Precio = Decimal.Parse(reader["Precio"].ToString())
+
             };
         }
 
@@ -210,6 +213,8 @@ namespace TravelXperience.Layers.DAL
             comando.Parameters.AddWithValue("@ExcursionDescripcion", pExcursion.Descripcion);
             comando.Parameters.AddWithValue("@FechaSalida", pExcursion.FechaSalida);
             comando.Parameters.AddWithValue("@FechaRegreso", pExcursion.FechaRegreso);
+            comando.Parameters.AddWithValue("@CantidadAsientos", pExcursion.CantidadAsientos);
+            comando.Parameters.AddWithValue("@Precio", pExcursion.Precio);
         }
 
     }

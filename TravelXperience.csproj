@@ -116,6 +116,7 @@
     <Compile Include="Interfaces\BLL\IBLLAutobus.cs" />
     <Compile Include="Interfaces\BLL\IBLLCliente.cs" />
     <Compile Include="Interfaces\BLL\IBLLExcursion.cs" />
+    <Compile Include="Interfaces\BLL\IBLLFactura.cs" />
     <Compile Include="Interfaces\BLL\IBLLIva.cs" />
     <Compile Include="Interfaces\BLL\IBLLRol.cs" />
     <Compile Include="Interfaces\BLL\IBLLUsuario.cs" />
@@ -123,6 +124,7 @@
     <Compile Include="Interfaces\DAL\IDALAutobus.cs" />
     <Compile Include="Interfaces\DAL\IDALCliente.cs" />
     <Compile Include="Interfaces\DAL\IDALExcursion.cs" />
+    <Compile Include="Interfaces\DAL\IDALFactura.cs" />
     <Compile Include="Interfaces\DAL\IDALIva.cs" />
     <Compile Include="Interfaces\DAL\IDALRol.cs" />
     <Compile Include="Interfaces\DAL\IDALTiquete.cs" />
@@ -130,6 +132,7 @@
     <Compile Include="Layers\BLL\BLLAutobus.cs" />
     <Compile Include="Layers\BLL\BLLCliente.cs" />
     <Compile Include="Layers\BLL\BLLExcursion.cs" />
+    <Compile Include="Layers\BLL\BLLFactura.cs" />
     <Compile Include="Layers\BLL\BLLIva.cs" />
     <Compile Include="Layers\BLL\BLLNacional.cs" />
     <Compile Include="Layers\BLL\BLLProvincia.cs" />
@@ -141,6 +144,7 @@
     <Compile Include="Layers\DAL\DALAutobus.cs" />
     <Compile Include="Layers\DAL\DALCliente.cs" />
     <Compile Include="Layers\DAL\DALExcursion.cs" />
+    <Compile Include="Layers\DAL\DALFactura.cs" />
     <Compile Include="Layers\DAL\DALIva.cs" />
     <Compile Include="Layers\DAL\DALProvincia.cs" />
     <Compile Include="Layers\DAL\DALRol.cs" />
@@ -322,6 +326,7 @@
     <Content Include="Resources\Borrar.png" />
     <Content Include="Resources\Buscar Whi.png" />
     <Content Include="Resources\Buscar.png" />
+    <None Include="Resources\Buscar1.png" />
     <Content Include="Resources\Cancelar.png" />
     <Content Include="Resources\Carrito.png" />
     <Content Include="Resources\Cliente.png" />
@@ -350,6 +355,7 @@
     <None Include="Resources\Salir2.png" />
     <Content Include="Resources\SalirRed.png" />
     <Content Include="Resources\Save.png" />
+    <None Include="Resources\Save1.png" />
     <Content Include="Resources\Tarjetas.png" />
     <Content Include="Resources\Telefono.png" />
     <Content Include="Resources\Tienda.png" />

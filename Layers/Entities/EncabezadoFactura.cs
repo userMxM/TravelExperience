@@ -18,6 +18,10 @@ namespace TravelXperience.Layers.Entities
         public string XmlFactura { get; set; } // guardado como string o XML
         public byte[] FirmaCliente { get; set; }
 
+        public List<DetalleFactura> _ListaFacturaDetalle { get; } = new List<DetalleFactura>();
+
+        public void AddDetalle(DetalleFactura pFacturaDetalle) => _ListaFacturaDetalle.Add(pFacturaDetalle);
+
         public Cliente Cliente { get; set; }
         public Usuario Usuario { get; set; }
         public TipoPago TipoPago { get; set; }

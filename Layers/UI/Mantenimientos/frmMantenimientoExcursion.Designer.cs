@@ -52,6 +52,10 @@
             this.btnSalir = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.erp = new System.Windows.Forms.ErrorProvider(this.components);
+            this.label3 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.txtCantidadAsientos = new System.Windows.Forms.TextBox();
+            this.txtPrecio = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
             this.tblContainerClientes.SuspendLayout();
             this.tstPrincipal.SuspendLayout();
@@ -81,6 +85,8 @@
             this.tblContainerClientes.ColumnCount = 2;
             this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 38.54546F));
             this.tblContainerClientes.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 61.45454F));
+            this.tblContainerClientes.Controls.Add(this.txtCantidadAsientos, 1, 5);
+            this.tblContainerClientes.Controls.Add(this.label3, 0, 4);
             this.tblContainerClientes.Controls.Add(this.label5, 0, 3);
             this.tblContainerClientes.Controls.Add(this.txtDescripcion, 1, 1);
             this.tblContainerClientes.Controls.Add(this.lblNombre, 0, 0);
@@ -88,14 +94,16 @@
             this.tblContainerClientes.Controls.Add(this.label2, 0, 2);
             this.tblContainerClientes.Controls.Add(this.label4, 0, 5);
             this.tblContainerClientes.Controls.Add(this.txtCodigo, 1, 0);
-            this.tblContainerClientes.Controls.Add(this.cmbAutobus, 1, 5);
             this.tblContainerClientes.Controls.Add(this.dtpFechaSalida, 1, 2);
             this.tblContainerClientes.Controls.Add(this.dtpFechaRegreso, 1, 3);
-            this.tblContainerClientes.Controls.Add(this.btnAceptar, 0, 11);
-            this.tblContainerClientes.Controls.Add(this.btnCancelar, 1, 11);
+            this.tblContainerClientes.Controls.Add(this.btnAceptar, 0, 13);
+            this.tblContainerClientes.Controls.Add(this.btnCancelar, 1, 13);
+            this.tblContainerClientes.Controls.Add(this.cmbAutobus, 1, 4);
+            this.tblContainerClientes.Controls.Add(this.label6, 0, 12);
+            this.tblContainerClientes.Controls.Add(this.txtPrecio, 1, 12);
             this.tblContainerClientes.Location = new System.Drawing.Point(0, 42);
             this.tblContainerClientes.Name = "tblContainerClientes";
-            this.tblContainerClientes.RowCount = 12;
+            this.tblContainerClientes.RowCount = 14;
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -108,6 +116,8 @@
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 31F));
+            this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 9F));
             this.tblContainerClientes.Size = new System.Drawing.Size(435, 257);
             this.tblContainerClientes.TabIndex = 14;
             // 
@@ -172,11 +182,11 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(3, 104);
+            this.label4.Location = new System.Drawing.Point(3, 131);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(62, 18);
+            this.label4.Size = new System.Drawing.Size(147, 18);
             this.label4.TabIndex = 9;
-            this.label4.Text = "Autobus";
+            this.label4.Text = "Cantidad de Asientos";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtCodigo
@@ -217,7 +227,7 @@
             this.btnAceptar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnAceptar.Image = global::TravelXperience.Properties.Resources.Aceptar;
             this.btnAceptar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAceptar.Location = new System.Drawing.Point(3, 134);
+            this.btnAceptar.Location = new System.Drawing.Point(3, 191);
             this.btnAceptar.Name = "btnAceptar";
             this.btnAceptar.Size = new System.Drawing.Size(122, 45);
             this.btnAceptar.TabIndex = 35;
@@ -232,7 +242,7 @@
             this.btnCancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancelar.Image = ((System.Drawing.Image)(resources.GetObject("btnCancelar.Image")));
             this.btnCancelar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnCancelar.Location = new System.Drawing.Point(170, 134);
+            this.btnCancelar.Location = new System.Drawing.Point(170, 191);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(117, 45);
             this.btnCancelar.TabIndex = 42;
@@ -313,6 +323,46 @@
             // 
             this.erp.ContainerControl = this;
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(3, 104);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(62, 18);
+            this.label3.TabIndex = 43;
+            this.label3.Text = "Autobus";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.Location = new System.Drawing.Point(3, 157);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(51, 18);
+            this.label6.TabIndex = 44;
+            this.label6.Text = "Precio";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txtCantidadAsientos
+            // 
+            this.txtCantidadAsientos.BackColor = System.Drawing.Color.White;
+            this.txtCantidadAsientos.Location = new System.Drawing.Point(170, 134);
+            this.txtCantidadAsientos.Name = "txtCantidadAsientos";
+            this.txtCantidadAsientos.Size = new System.Drawing.Size(175, 20);
+            this.txtCantidadAsientos.TabIndex = 45;
+            // 
+            // txtPrecio
+            // 
+            this.txtPrecio.BackColor = System.Drawing.Color.White;
+            this.txtPrecio.Location = new System.Drawing.Point(170, 160);
+            this.txtPrecio.Name = "txtPrecio";
+            this.txtPrecio.Size = new System.Drawing.Size(175, 20);
+            this.txtPrecio.TabIndex = 46;
+            // 
             // frmMantenimientoExcursion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -360,5 +410,9 @@
         private System.Windows.Forms.ErrorProvider erp;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.Button btnCancelar;
+        private System.Windows.Forms.TextBox txtCantidadAsientos;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.TextBox txtPrecio;
     }
 }

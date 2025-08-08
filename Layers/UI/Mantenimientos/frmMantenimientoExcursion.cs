@@ -47,7 +47,8 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             erp.Clear();
             this.txtCodigo.Clear();
             this.txtDescripcion.Clear();
-
+            txtCantidadAsientos.Clear();
+            txtPrecio.Clear();
 
             this.txtCodigo.Enabled = false;
             this.txtDescripcion.Enabled = false;
@@ -67,7 +68,8 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     this.dtpFechaRegreso.Enabled = true;
                     this.dtpFechaSalida.Enabled = true;
                     this.cmbAutobus.Enabled = true;
-                   
+                    txtCantidadAsientos.Enabled = true;
+                    txtPrecio.Enabled = true;
                     this.btnAceptar.Enabled = true;
            
                     txtCodigo.Focus();
@@ -78,7 +80,8 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     this.dtpFechaRegreso.Enabled = true;
                     this.dtpFechaSalida.Enabled = true;
                     this.cmbAutobus.Enabled = true;
-                 
+                    txtCantidadAsientos.Enabled = true;
+                    txtPrecio.Enabled = true;
                     this.btnAceptar.Enabled = true;
                  
                     txtCodigo.Focus();
@@ -115,6 +118,8 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     this.cmbAutobus.SelectedValue = oExcursion.IdExcursion;
                     this.dtpFechaRegreso.Value = oExcursion.FechaRegreso;
                     this.dtpFechaSalida.Value = oExcursion.FechaSalida;
+                    this.txtPrecio.Text = oExcursion.Precio.ToString();
+                    this.txtCantidadAsientos.Text = oExcursion.CantidadAsientos.ToString();
                 }
                 else
                 {
@@ -154,13 +159,15 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     Descripcion = txtDescripcion.Text,
                     FechaSalida = dtpFechaSalida.Value,
                     FechaRegreso = dtpFechaRegreso.Value,
-                };
+                    Precio = Convert.ToDecimal(txtPrecio.Text),
+                    CantidadAsientos = int.Parse(txtCantidadAsientos.Text),
+                 };
 
                 oExcursion = _IBLLExcursion.SaveExcursion(oExcursion);
                 if (oExcursion != null)
                 {
                     CargarDatos();
-                    MessageBox.Show("Cliente guardado exitosamente!", "Éxito",
+                    MessageBox.Show("Excursion guardada exitosamente!", "Éxito",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
@@ -215,8 +222,9 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                 cmbAutobus.SelectedValue = excursion.IdAutobus;
                 dtpFechaRegreso.Value = excursion.FechaRegreso;
                 dtpFechaSalida.Value = excursion.FechaSalida;
+                this.txtPrecio.Text = excursion.Precio.ToString();
+                this.txtCantidadAsientos.Text = excursion.CantidadAsientos.ToString();
 
-            
 
             }
         }

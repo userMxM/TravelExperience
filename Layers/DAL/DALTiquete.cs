@@ -40,8 +40,8 @@ namespace TravelXperience.Layers.DAL
                         {
                             IdTiquete = (int)reader["IdTiquete"],
                             IdExcursion = (int)reader["IdExcursion"],
-                            Estado = (bool)reader["Estado"],
-                            Precio = (decimal)reader["Precio"]
+                            Estado = (bool)reader["Estado"]
+                          //  Precio = (decimal)reader["Precio"]
                         };
                         lista.Add(oTiquete);
                     }
@@ -134,7 +134,7 @@ namespace TravelXperience.Layers.DAL
                             oTiquete.IdTiquete = Convert.ToInt32(dr["IdTiquete"]);
                             oTiquete.IdExcursion = Convert.ToInt32(dr["IdExcursion"]);
                             oTiquete.Estado = Convert.ToBoolean(dr["Estado"]);
-                            oTiquete.Precio = Convert.ToDecimal(dr["Precio"]);
+                           // oTiquete.Precio = Convert.ToDecimal(dr["Precio"]);
                           
                         }
                     }
@@ -161,13 +161,13 @@ namespace TravelXperience.Layers.DAL
             Tiquete oTiquete = null;
             SqlCommand command = new SqlCommand();
             // Insert
-            string sql = @"Insert into Tiquete (IdTiquete, IdExcursion, Estado, Precio) values(@IdTiquete,@IdExcursion, @Estado, @Precio)";
+            string sql = @"Insert into Tiquete (IdTiquete, IdExcursion, Estado) values(@IdTiquete,@IdExcursion, @Estado)";
             try
             {
                 command.Parameters.AddWithValue("@IdTiquete", oTiquete.IdTiquete);
                 command.Parameters.AddWithValue("@IdExcursion", oTiquete.IdExcursion);
                 command.Parameters.AddWithValue("@Estado", oTiquete.Estado);
-                command.Parameters.AddWithValue("@Precio", oTiquete.Precio);
+               // command.Parameters.AddWithValue("@Precio", oTiquete.Precio);
                 command.CommandType = CommandType.Text;
                 command.CommandText = sql;
 

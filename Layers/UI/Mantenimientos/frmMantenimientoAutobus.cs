@@ -196,7 +196,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                 if (oAutobus != null)
                 {
                     CargarDatos();
-                    MessageBox.Show("Producto guardado exitosamente!", "Éxito",
+                    MessageBox.Show("Autobus guardado exitosamente!", "Éxito",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }

@@ -14,7 +14,7 @@ namespace TravelXperience.Layers.Entities
         public DateTime FechaSalida { get; set; }
         public DateTime FechaRegreso { get; set; }
         public int CantidadAsientos { get; set; }
-        
+        public decimal Precio { get; set; }
 
         public Autobus Autobus { get; set; }
     }
