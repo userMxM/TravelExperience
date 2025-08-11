@@ -124,14 +124,16 @@
     <Compile Include="Interfaces\BLL\IBLLFactura.cs" />
     <Compile Include="Interfaces\BLL\IBLLIva.cs" />
     <Compile Include="Interfaces\BLL\IBLLRol.cs" />
+    <Compile Include="Interfaces\BLL\IBLLTipoPago.cs" />
+    <Compile Include="Interfaces\BLL\IBLLTiquete.cs" />
     <Compile Include="Interfaces\BLL\IBLLUsuario.cs" />
-    <Compile Include="Interfaces\BLL\IDALTiquete.cs" />
     <Compile Include="Interfaces\DAL\IDALAutobus.cs" />
     <Compile Include="Interfaces\DAL\IDALCliente.cs" />
     <Compile Include="Interfaces\DAL\IDALExcursion.cs" />
     <Compile Include="Interfaces\DAL\IDALFactura.cs" />
     <Compile Include="Interfaces\DAL\IDALIva.cs" />
     <Compile Include="Interfaces\DAL\IDALRol.cs" />
+    <Compile Include="Interfaces\DAL\IDALTipoPago.cs" />
     <Compile Include="Interfaces\DAL\IDALTiquete.cs" />
     <Compile Include="Interfaces\DAL\IDALUsuario.cs" />
     <Compile Include="Layers\BLL\BLLAutobus.cs" />
@@ -142,6 +144,8 @@
     <Compile Include="Layers\BLL\BLLNacional.cs" />
     <Compile Include="Layers\BLL\BLLProvincia.cs" />
     <Compile Include="Layers\BLL\BLLRol.cs" />
+    <Compile Include="Layers\BLL\BLLTipoPago.cs" />
+    <Compile Include="Layers\BLL\BLLTiquete.cs" />
     <Compile Include="Layers\BLL\BLLUsuario.cs" />
     <Compile Include="Layers\DAL\Apis\NacionalApi.cs" />
     <Compile Include="Layers\DAL\Apis\ProvinciaApi.cs" />
@@ -153,11 +157,15 @@
     <Compile Include="Layers\DAL\DALIva.cs" />
     <Compile Include="Layers\DAL\DALProvincia.cs" />
     <Compile Include="Layers\DAL\DALRol.cs" />
+    <Compile Include="Layers\DAL\DALTipoPago.cs" />
     <Compile Include="Layers\DAL\DALTiquete.cs" />
     <Compile Include="Layers\DAL\DALUsuario.cs" />
+    <Compile Include="Layers\DAL\ServiceBCCR.cs" />
     <Compile Include="Layers\Entities\Autobus.cs" />
     <Compile Include="Layers\Entities\Cliente.cs" />
     <Compile Include="Layers\Entities\DetalleFactura.cs" />
+    <Compile Include="Layers\Entities\Dolar.cs" />
+    <Compile Include="Layers\Entities\DTO\ExcursionDTO.cs" />
     <Compile Include="Layers\Entities\DTO\NombreCompleto.cs" />
     <Compile Include="Layers\Entities\EncabezadoFactura.cs" />
     <Compile Include="Layers\Entities\Excursion.cs" />
@@ -172,6 +180,12 @@
     <Compile Include="Layers\Persistencia\FactoryConexion.cs" />
     <Compile Include="Layers\Persistencia\FactoryDataBase.cs" />
     <Compile Include="Layers\Persistencia\IDataBase.cs" />
+    <Compile Include="Layers\UI\Busqueda\frmFiltroExcursion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Layers\UI\Busqueda\frmFiltroExcursion.Designer.cs">
+      <DependentUpon>frmFiltroExcursion.cs</DependentUpon>
+    </Compile>
     <Compile Include="Layers\UI\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -233,6 +247,9 @@
     <Compile Include="Util\UtilError.cs" />
     <Compile Include="Util\Utils.cs" />
     <Compile Include="Util\ValidarNoTarjeta.cs" />
+    <EmbeddedResource Include="Layers\UI\Busqueda\frmFiltroExcursion.resx">
+      <DependentUpon>frmFiltroExcursion.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Layers\UI\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TravelXperience.Layers.Entities;
+using TravelXperience.Layers.Entities.DTO;
 
 namespace TravelXperience.Interfaces.BLL
 {
@@ -12,7 +13,10 @@ namespace TravelXperience.Interfaces.BLL
         Excursion SaveExcursion(Excursion pExcursion);
         Excursion GetExcursionByIdentificacion(int identificacion);
         List<Excursion> GetAllExcursiones();
+        List<ExcursionDTO> GetExcursionByFilter(string descripcion);
         bool DeleteExcursion(int identificacion);
         Excursion UpdateExcursion(Excursion pExcursion);
+        Excursion AvabilitySeat(int pId, double pCantidadSolicitada);
+
     }
 }

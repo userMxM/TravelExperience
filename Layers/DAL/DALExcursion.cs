@@ -10,6 +10,7 @@ using log4net;
 using TravelXperience.Extensions;
 using TravelXperience.Layers.Entities;
 using TravelXperience.Interfaces.DAL;
+using TravelXperience.Layers.Entities.DTO;
 
 namespace TravelXperience.Layers.DAL
 {
@@ -19,6 +20,7 @@ namespace TravelXperience.Layers.DAL
         private static readonly ILog _MyLogControlEventos = LogManager.GetLogger("MyControlEventos");
         private const string SP_INSERTAR = "usp_INSERT_Excursion";
         private const string SP_ACTUALIZAR = "usp_UPDATE_Excursion";
+        private const string SP_SELECCIONAR_POR_DESCRIPCION = "usp_SELECT_Excursion_ByFilter";
         private const string SP_SELECCIONAR_POR_ID = "usp_SELECT_Excursion_ByID";
         private const string SP_SELECCIONAR_TODOS = "usp_SELECT_Excursion_All";
         private const string SP_ELIMINAR = "usp_DELETE_Excursion_ByID";
@@ -187,6 +189,51 @@ namespace TravelXperience.Layers.DAL
                 _MyLogControlEventos.ErrorFormat("Error {0}", msg);
                 throw;
             }
+        }
+
+        public List<ExcursionDTO> GetExcursionByFilter(string descripcion)
+        {
+            SqlCommand comando = CrearComando(SP_SELECCIONAR_POR_DESCRIPCION);
+            comando.Parameters.AddWithValue("@Descripcion", descripcion);
+            IDataReader reader = null;
+            List<ExcursionDTO> listaProductos = new List<ExcursionDTO>();
+            string msg = string.Empty;
+
+            try
+            {
+                using (IDataBase db = FactoryDatabase.CreateDataBase(FactoryConexion.CreateConnection()))
+                {
+                    reader = db.ExecuteReader(comando);
+                    while (reader.Read())
+                    {
+                        ExcursionDTO oExcursion = CrearProductoDesdeReaderDTO(reader);
+                        listaProductos.Add(oExcursion);
+                    }
+                }
+                return listaProductos;
+            }
+            catch (SqlException er)
+            {
+                msg = msg.ToExceptionDetail(MethodBase.GetCurrentMethod(), er, comando);
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg);
+                throw new CustomException(msg.ToSqlServerDetailError(er));
+            }
+            catch (Exception er)
+            {
+                msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg);
+                throw;
+            }
+        }
+        private static ExcursionDTO CrearProductoDesdeReaderDTO(IDataReader reader)
+        {
+            return new ExcursionDTO
+            {
+                IdExcursion = int.Parse(reader["IdExcursion"].ToString()),
+                Descripcion = reader["Descripcion"].ToString(),
+                CantidadAsientos = int.Parse(reader["CantidadAsientos"].ToString()),
+                Precio = decimal.Parse(reader["Precio"].ToString())
+            };
         }
 
         private static Excursion CrearExcursionDesdeReader(IDataReader reader)

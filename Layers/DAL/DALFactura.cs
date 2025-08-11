@@ -17,10 +17,10 @@ namespace TravelXperience.Layers.DAL
     {
 
         private static readonly ILog _MyLogControlEventos = LogManager.GetLogger("MyControlEventos");
-        private const string SP_INSERTAR_ENCABEZADO = "usp_INSERT_EncabezadoFactura";
-        private const string SP_INSERTAR_DETALLE = "usp_INSERT_DetalleFactura";
-        private const string SP_SELECCIONAR_ENCABEZADO_POR_ID = "usp_SELECT_EncabezadoFactura_ByID ";
-        private const string SP_SELECCIONAR_DETALLE_POR_ID = "usp_SELECT_DetalleFactura_ByID";
+        private const string SP_INSERTAR_ENCABEZADO = "usp_INSERT_FacturaEncabezado";
+        private const string SP_INSERTAR_DETALLE = "usp_INSERT_FacturaDetalle";
+        private const string SP_SELECCIONAR_ENCABEZADO_POR_ID = "usp_SELECT_FacturaEncabezado_ByID ";
+        private const string SP_SELECCIONAR_DETALLE_POR_ID = "usp_SELECT_FacturaDetalle_ByID";
         private const string SP_SIGUIENTE_FACTURA = "usp_SELECT_NextFactura";
         private const string SP_CURRENT_FACTURA = "usp_SELECT_CurrentFactura";
 
@@ -50,8 +50,8 @@ namespace TravelXperience.Layers.DAL
                     listaCommands.Add(cmdDetalle);
 
                     // Comando para actualizar inventario
-                    SqlCommand cmdInventario = CrearComandoActualizarCupo(detalle);
-                    listaCommands.Add(cmdInventario);
+                  //  SqlCommand cmdInventario = CrearComandoActualizarCupo(detalle);
+                 //   listaCommands.Add(cmdInventario);
                 }
 
                 using (IDataBase db = FactoryDatabase.CreateDataBase(FactoryConexion.CreateConnection()))
@@ -246,12 +246,13 @@ namespace TravelXperience.Layers.DAL
             return new EncabezadoFactura
             {
                 IdFactura = Convert.ToInt32(reader["IdFactura"]),
-                IdCliente = Convert.ToInt32(reader["IdCliente"]),
-                IdUsuario = Convert.ToInt32(reader["IdUsuario"]),
+                IdCliente = reader["IdCliente"].ToString(),
+                IdUsuario = reader["IdUsuario"].ToString(),
                 IdTipoPago = Convert.ToInt32(reader["IdTipoPago"]),
                 Fecha = Convert.ToDateTime(reader["Fecha"]),
                 NumeroPago = reader["NumeroPago"] != DBNull.Value ? reader["NumeroPago"].ToString() : null,
-                XmlFactura = reader["XmlFactura"] != DBNull.Value ? reader["XmlFactura"].ToString() : null,
+                //XmlFactura = new XmlDocument { InnerXml = reader["XmlFactura"].ToString() },
+                XmlFactura = reader["XmlFactura"].ToString(),
                 FirmaCliente = reader["FirmaCliente"] != DBNull.Value ? (byte[])reader["FirmaCliente"] : null
             };
         }
@@ -280,7 +281,6 @@ namespace TravelXperience.Layers.DAL
             comando.Parameters.AddWithValue("@Cantidad", detalle.CantidadPersonas);
             return comando;
         }
-
 
 
     }

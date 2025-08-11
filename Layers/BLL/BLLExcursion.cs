@@ -9,6 +9,7 @@ using TravelXperience.Interfaces.BLL;
 using TravelXperience.Interfaces.DAL;
 using TravelXperience.Layers.DAL;
 using TravelXperience.Layers.Entities;
+using TravelXperience.Layers.Entities.DTO;
 using TravelXperience.Util;
 
 
@@ -142,6 +143,24 @@ namespace TravelXperience.Layers.BLL
                 throw;
             }
         }
+        public List<ExcursionDTO> GetExcursionByFilter(string pDescripcion)
+        {
+            try
+            {
+                IDALExcursion _IDALExcursion = new DALExcursion();
+                return _IDALExcursion.GetExcursionByFilter(pDescripcion);
+            }
+            catch (BusinessException)
+            {
+                throw;
+            }
+            catch (Exception er)
+            {
+                string msg = $"Error en {MethodBase.GetCurrentMethod().Name}: {er.Message}";
+                _MyLogControlEventos.Error(msg, er);
+                throw;
+            }
+        }
 
         public Excursion UpdateExcursion(Excursion pExcursion)
         {
@@ -175,5 +194,22 @@ namespace TravelXperience.Layers.BLL
                 throw;
             }
         }
+
+        public Excursion AvabilitySeat(int pId, double pCantidadSolicitada)
+        {
+            IDALExcursion _IDALExcursion = new DALExcursion();
+            Excursion oExcursion = _IDALExcursion.GetExcursionByIdentificacion(pId);
+
+            if (oExcursion == null)
+            {
+                throw new Exception($"El código {pId} no existe!");
+            }
+
+            if (oExcursion.CantidadAsientos < pCantidadSolicitada)
+                throw new Exception($"No hay cantidad suficiente en inventario para el producto {oExcursion.IdExcursion} {oExcursion.Descripcion}, cantidad disponible: {oExcursion.CantidadAsientos}");
+            else
+                return oExcursion;
+        }
+
     }
 }
