@@ -27,7 +27,7 @@ namespace TravelXperience.Layers.BLL
                 //EncryptTarjeta(encabezado);
 
                 // Calcular impuestos y totales
-                CalcularTotalesEImpuestos(encabezado._ListaFacturaDetalle);
+            //    CalcularTotalesEImpuestos(encabezado._ListaFacturaDetalle);
 
                 return _dalFactura.SaveFactura(encabezado, encabezado._ListaFacturaDetalle);
             }

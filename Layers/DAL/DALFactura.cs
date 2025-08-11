@@ -265,10 +265,14 @@ namespace TravelXperience.Layers.DAL
                 IdFactura = Convert.ToInt32(reader["IdFactura"]),
                 IdTiquete = Convert.ToInt32(reader["IdTiquete"]),
                 CantidadPersonas = Convert.ToInt32(reader["CantidadPersonas"]),
-                DescuentoPorcentaje = Convert.ToDecimal(reader["DescuentoPorcentaje"]),
-                Impuesto = Convert.ToDecimal(reader["Impuesto"]),
-                MontoVentaDolar = Convert.ToDecimal(reader["MontoVentaDolar"]),
-                Precio = Convert.ToDecimal(reader["Precio"])
+                DescuentoPorcentaje = reader["DescuentoPorcentaje"] != DBNull.Value ? Convert.ToDecimal(reader["DescuentoPorcentaje"]) : 0,
+                Impuesto = reader["Impuesto"] != DBNull.Value ? Convert.ToDecimal(reader["Impuesto"]) : 0,
+                MontoVentaDolar = reader["MontoVentaDolar"] != DBNull.Value ? Convert.ToDecimal(reader["MontoVentaDolar"]) : 0,
+                Precio = reader["Precio"] != DBNull.Value ? Convert.ToDecimal(reader["Precio"]) : 0
+                //DescuentoPorcentaje = Convert.ToDecimal(reader["DescuentoPorcentaje"]),
+                //Impuesto = Convert.ToDecimal(reader["Impuesto"]),
+                //MontoVentaDolar = Convert.ToDecimal(reader["MontoVentaDolar"]),
+                //Precio = Convert.ToDecimal(reader["Precio"])
             };
         }
 
