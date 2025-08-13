@@ -10,6 +10,7 @@ using log4net;
 using TravelXperience.Extensions;
 using TravelXperience.Interfaces.DAL;
 using TravelXperience.Layers.Entities;
+using TravelXperience.Layers.Entities.DTO;
 
 namespace TravelXperience.Layers.DAL
 {
@@ -213,6 +214,59 @@ namespace TravelXperience.Layers.DAL
             {
                 msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
                 _MyLogControlEventos.ErrorFormat("Error {0}", msg);
+                throw;
+            }
+        }
+        public async Task<IEnumerable<VentasDTO>> GetTotalVentasXFecha(DateTime pFechaInicial, DateTime pFechaFinal)
+        {
+
+
+            SqlCommand command = new SqlCommand();
+            List<VentasDTO> lista = new List<VentasDTO>();
+            string msg = "";
+            try
+            {
+
+                string sql = @"SELECT   Year(FacturaEncabezado.Fecha) as Anno ,
+                                    sum((FacturaDetalle.CantidadPersonas * FacturaDetalle.Precio)+ FacturaDetalle.Impuesto) as TotalVenta
+                            FROM    FacturaDetalle INNER JOIN
+                                     FacturaEncabezado ON FacturaDetalle.IdFactura = FacturaEncabezado.IdFactura 
+                            WHERE FacturaEncabezado.Fecha between  @pFechaInicial  and @pFechaFinal
+                            GROUP  BY  Year(FacturaEncabezado.Fecha) ";
+
+
+                command.CommandText = sql;
+                command.CommandType = CommandType.Text;
+                command.Parameters.AddWithValue("@pFechaInicial", pFechaInicial);
+                command.Parameters.AddWithValue("@pFechaFinal", new DateTime(pFechaFinal.Year, pFechaFinal.Month, pFechaFinal.Day, 23, 59, 59));
+
+                using (IDataBase db = FactoryDatabase.CreateDataBase(FactoryConexion.CreateConnection()))
+                {
+
+                    DataTable dt = await db.ExecuteReaderAsync(command, "T");
+
+                    // Iterar en todas las filas 
+                    foreach (DataRow reader in dt.Rows)
+                    {
+                        // Mapearlas
+                        VentasDTO oVentasDTO = new VentasDTO();
+                        oVentasDTO.Anno = int.Parse(reader["Anno"].ToString());
+                        oVentasDTO.TotalVenta = Convert.ToDouble(reader["TotalVenta"]);
+                        lista.Add(oVentasDTO);
+                    }
+
+                    return lista;
+                }
+            }
+            catch (SqlException er)
+            {
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(MethodBase.GetCurrentMethod(), er, command));
+                throw new CustomException(msg.ToSqlServerDetailError(er));
+            }
+            catch (Exception er)
+            {
+                msg = msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod());
+                _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToString());
                 throw;
             }
         }

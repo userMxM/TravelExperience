@@ -8,6 +8,7 @@ using TravelXperience.Interfaces.BLL;
 using TravelXperience.Interfaces.DAL;
 using TravelXperience.Layers.DAL;
 using TravelXperience.Layers.Entities;
+using TravelXperience.Layers.Entities.DTO;
 using TravelXperience.Util;
 
 namespace TravelXperience.Layers.BLL
@@ -85,7 +86,11 @@ namespace TravelXperience.Layers.BLL
                 throw new BusinessException("Error al recuperar la factura", ex);
             }
         }
-
+        public async Task<IEnumerable<VentasDTO>> GetTotalVentasXFecha(DateTime pFechaInicial, DateTime pFechaFinal)
+        {
+            DALFactura dalFactura = new DALFactura();
+            return await dalFactura.GetTotalVentasXFecha(pFechaInicial, pFechaFinal);
+        }
         private void ValidateFactura(EncabezadoFactura encabezado, List<DetalleFactura> detalles)
         {
             if (encabezado == null)

@@ -12,6 +12,7 @@ using log4net;
 using TravelXperience.Extensions;
 using TravelXperience.Layers.UI.Mantenimientos;
 using TravelXperience.Layers.UI.Procesos;
+using TravelXperience.Layers.UI.Reportes;
 using TravelXperience.Layers.UI.Seguridad;
 
 namespace TravelXperience.Layers.UI
@@ -130,6 +131,79 @@ namespace TravelXperience.Layers.UI
             try
             {
                 oForm = new frmProcesoFacturacion();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void clientesToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            frmReporteCliente oForm;
+
+            try
+            {
+                oForm = new frmReporteCliente();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void graficoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmGraficoVenta oForm;
+
+            try
+            {
+                oForm = new frmGraficoVenta();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void facturaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReporteFactura oForm;
+
+            try
+            {
+                oForm = new frmReporteFactura();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void excursionesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            frmReporteExcursiones oForm;
+
+            try
+            {
+                oForm = new frmReporteExcursiones();
                 oForm.MdiParent = this;
                 oForm.Show();
             }

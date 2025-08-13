@@ -99,6 +99,7 @@
       <HintPath>packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
     </Reference>
     <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -123,6 +124,7 @@
     <Compile Include="Interfaces\BLL\IBLLExcursion.cs" />
     <Compile Include="Interfaces\BLL\IBLLFactura.cs" />
     <Compile Include="Interfaces\BLL\IBLLIva.cs" />
+    <Compile Include="Interfaces\BLL\IBLLReporte.cs" />
     <Compile Include="Interfaces\BLL\IBLLRol.cs" />
     <Compile Include="Interfaces\BLL\IBLLTipoPago.cs" />
     <Compile Include="Interfaces\BLL\IBLLTiquete.cs" />
@@ -132,6 +134,7 @@
     <Compile Include="Interfaces\DAL\IDALExcursion.cs" />
     <Compile Include="Interfaces\DAL\IDALFactura.cs" />
     <Compile Include="Interfaces\DAL\IDALIva.cs" />
+    <Compile Include="Interfaces\DAL\IDALReporte.cs" />
     <Compile Include="Interfaces\DAL\IDALRol.cs" />
     <Compile Include="Interfaces\DAL\IDALTipoPago.cs" />
     <Compile Include="Interfaces\DAL\IDALTiquete.cs" />
@@ -143,6 +146,7 @@
     <Compile Include="Layers\BLL\BLLIva.cs" />
     <Compile Include="Layers\BLL\BLLNacional.cs" />
     <Compile Include="Layers\BLL\BLLProvincia.cs" />
+    <Compile Include="Layers\BLL\BLLReporte.cs" />
     <Compile Include="Layers\BLL\BLLRol.cs" />
     <Compile Include="Layers\BLL\BLLTipoPago.cs" />
     <Compile Include="Layers\BLL\BLLTiquete.cs" />
@@ -156,6 +160,7 @@
     <Compile Include="Layers\DAL\DALFactura.cs" />
     <Compile Include="Layers\DAL\DALIva.cs" />
     <Compile Include="Layers\DAL\DALProvincia.cs" />
+    <Compile Include="Layers\DAL\DALReporte.cs" />
     <Compile Include="Layers\DAL\DALRol.cs" />
     <Compile Include="Layers\DAL\DALTipoPago.cs" />
     <Compile Include="Layers\DAL\DALTiquete.cs" />
@@ -166,12 +171,15 @@
     <Compile Include="Layers\Entities\DetalleFactura.cs" />
     <Compile Include="Layers\Entities\Dolar.cs" />
     <Compile Include="Layers\Entities\DTO\ExcursionDTO.cs" />
+    <Compile Include="Layers\Entities\DTO\FacturaDTO.cs" />
     <Compile Include="Layers\Entities\DTO\NombreCompleto.cs" />
+    <Compile Include="Layers\Entities\DTO\VentasDTO.cs" />
     <Compile Include="Layers\Entities\EncabezadoFactura.cs" />
     <Compile Include="Layers\Entities\Excursion.cs" />
     <Compile Include="Layers\Entities\Iva.cs" />
     <Compile Include="Layers\Entities\Nacional.cs" />
     <Compile Include="Layers\Entities\Provincia.cs" />
+    <Compile Include="Layers\Entities\ReporteExcursion.cs" />
     <Compile Include="Layers\Entities\Rol.cs" />
     <Compile Include="Layers\Entities\TipoPago.cs" />
     <Compile Include="Layers\Entities\Tiquete.cs" />
@@ -228,6 +236,30 @@
     <Compile Include="Layers\UI\Procesos\frmProcesoFacturacion.Designer.cs">
       <DependentUpon>frmProcesoFacturacion.cs</DependentUpon>
     </Compile>
+    <Compile Include="Layers\UI\Reportes\frmGraficoVenta.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Layers\UI\Reportes\frmGraficoVenta.Designer.cs">
+      <DependentUpon>frmGraficoVenta.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Layers\UI\Reportes\frmReporteCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Layers\UI\Reportes\frmReporteCliente.Designer.cs">
+      <DependentUpon>frmReporteCliente.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Layers\UI\Reportes\frmReporteExcursiones.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Layers\UI\Reportes\frmReporteExcursiones.Designer.cs">
+      <DependentUpon>frmReporteExcursiones.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Layers\UI\Reportes\frmReporteFactura.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Layers\UI\Reportes\frmReporteFactura.Designer.cs">
+      <DependentUpon>frmReporteFactura.cs</DependentUpon>
+    </Compile>
     <Compile Include="Layers\UI\Seguridad\frmSeguridad.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -270,6 +302,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Layers\UI\Procesos\frmProcesoFacturacion.resx">
       <DependentUpon>frmProcesoFacturacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Layers\UI\Reportes\frmGraficoVenta.resx">
+      <DependentUpon>frmGraficoVenta.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Layers\UI\Reportes\frmReporteCliente.resx">
+      <DependentUpon>frmReporteCliente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Layers\UI\Reportes\frmReporteExcursiones.resx">
+      <DependentUpon>frmReporteExcursiones.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Layers\UI\Reportes\frmReporteFactura.resx">
+      <DependentUpon>frmReporteFactura.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Layers\UI\Seguridad\frmSeguridad.resx">
       <DependentUpon>frmSeguridad.cs</DependentUpon>
@@ -336,6 +380,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\Aceptar.png" />
+    <None Include="Resources\window-close-2.png" />
     <None Include="Resources\Imagen1.png" />
     <None Include="Resources\Cancelar1.png" />
     <None Include="Resources\Aceptar1.png" />
@@ -364,8 +409,10 @@
     <Content Include="Resources\Nueva Factura.png" />
     <None Include="Resources\Nueva Factura1.png" />
     <Content Include="Resources\Nuevo.png" />
+    <None Include="Resources\office-chart-area.png" />
     <Content Include="Resources\orden Color.png" />
     <Content Include="Resources\OrdenTrabajo.png" />
+    <None Include="Resources\pdf-icon.png" />
     <Content Include="Resources\Procesos.png" />
     <Content Include="Resources\Productos.png" />
     <Content Include="Resources\Reporte.png" />

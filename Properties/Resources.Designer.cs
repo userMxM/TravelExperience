@@ -143,6 +143,26 @@ namespace TravelXperience.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap office_chart_area {
+            get {
+                object obj = ResourceManager.GetObject("office-chart-area", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap pdf_icon {
+            get {
+                object obj = ResourceManager.GetObject("pdf-icon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Restart {
             get {
                 object obj = ResourceManager.GetObject("Restart", resourceCulture);
@@ -196,6 +216,16 @@ namespace TravelXperience.Properties {
         internal static System.Drawing.Bitmap Usuario_Col {
             get {
                 object obj = ResourceManager.GetObject("Usuario Col", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap window_close_2 {
+            get {
+                object obj = ResourceManager.GetObject("window-close-2", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

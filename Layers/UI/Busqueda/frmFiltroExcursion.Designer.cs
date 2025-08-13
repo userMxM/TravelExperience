@@ -29,15 +29,15 @@
         private void InitializeComponent()
         {
             this.dgvDatos = new System.Windows.Forms.DataGridView();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.txtFiltro = new System.Windows.Forms.TextBox();
             this.tspBarraSuperior = new System.Windows.Forms.ToolStrip();
             this.toolStripBtnNuevo = new System.Windows.Forms.ToolStripButton();
             this.toolStripBtnBuscar = new System.Windows.Forms.ToolStripButton();
             this.toolStripBtnSalir = new System.Windows.Forms.ToolStripButton();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
             this.tspBarraSuperior.SuspendLayout();
             this.SuspendLayout();
@@ -57,6 +57,31 @@
             this.dgvDatos.TabIndex = 12;
             this.dgvDatos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDatos_CellClick);
             // 
+            // Column1
+            // 
+            this.Column1.DataPropertyName = "IdExcursion";
+            this.Column1.HeaderText = "Codigo Excursion";
+            this.Column1.Name = "Column1";
+            // 
+            // Column2
+            // 
+            this.Column2.DataPropertyName = "ExcursionDescripcion";
+            this.Column2.HeaderText = "Descripcion Excursion";
+            this.Column2.Name = "Column2";
+            this.Column2.Width = 150;
+            // 
+            // Column3
+            // 
+            this.Column3.DataPropertyName = "Precio";
+            this.Column3.HeaderText = "Precio";
+            this.Column3.Name = "Column3";
+            // 
+            // Column4
+            // 
+            this.Column4.DataPropertyName = "CantidadAsientos";
+            this.Column4.HeaderText = "Cantidad";
+            this.Column4.Name = "Column4";
+            // 
             // txtFiltro
             // 
             this.txtFiltro.Location = new System.Drawing.Point(0, 31);
@@ -66,7 +91,7 @@
             // 
             // tspBarraSuperior
             // 
-            this.tspBarraSuperior.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(1)))), ((int)(((byte)(123)))), ((int)(((byte)(153)))));
+            this.tspBarraSuperior.BackColor = System.Drawing.Color.Olive;
             this.tspBarraSuperior.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripBtnNuevo,
             this.toolStripBtnBuscar,
@@ -109,31 +134,6 @@
             this.toolStripBtnSalir.Size = new System.Drawing.Size(56, 34);
             this.toolStripBtnSalir.Text = "Salir";
             this.toolStripBtnSalir.Click += new System.EventHandler(this.toolStripBtnSalir_Click);
-            // 
-            // Column1
-            // 
-            this.Column1.DataPropertyName = "IdExcursion";
-            this.Column1.HeaderText = "Codigo Excursion";
-            this.Column1.Name = "Column1";
-            // 
-            // Column2
-            // 
-            this.Column2.DataPropertyName = "ExcursionDescripcion";
-            this.Column2.HeaderText = "Descripcion Excursion";
-            this.Column2.Name = "Column2";
-            this.Column2.Width = 150;
-            // 
-            // Column3
-            // 
-            this.Column3.DataPropertyName = "Precio";
-            this.Column3.HeaderText = "Precio";
-            this.Column3.Name = "Column3";
-            // 
-            // Column4
-            // 
-            this.Column4.DataPropertyName = "CantidadAsientos";
-            this.Column4.HeaderText = "Cantidad";
-            this.Column4.Name = "Column4";
             // 
             // frmFiltroExcursion
             // 

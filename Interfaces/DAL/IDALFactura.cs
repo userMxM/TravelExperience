@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TravelXperience.Layers.Entities;
+using TravelXperience.Layers.Entities.DTO;
 
 namespace TravelXperience.Interfaces.DAL
 {
@@ -13,5 +14,6 @@ namespace TravelXperience.Interfaces.DAL
         EncabezadoFactura GetFactura(int idFactura);
         int GetNextNumeroFactura();
         int GetCurrentNumeroFactura();
+        Task<IEnumerable<VentasDTO>> GetTotalVentasXFecha(DateTime pFechaInicial, DateTime pFechaFinal);
     }
 }
