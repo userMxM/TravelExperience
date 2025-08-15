@@ -10,17 +10,19 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using log4net;
 using TravelXperience.Extensions;
+using TravelXperience.Layers.Entities;
 using TravelXperience.Layers.UI.Mantenimientos;
 using TravelXperience.Layers.UI.Procesos;
 using TravelXperience.Layers.UI.Reportes;
 using TravelXperience.Layers.UI.Seguridad;
+using TravelXperience.Patrones;
 
 namespace TravelXperience.Layers.UI
 {
     public partial class Main : Form
 
     {
-
+        private readonly Usuario currentUser = SingletonUserSession.Instance.CurrentUser;
         private static readonly ILog _myLogControlEventos =
           log4net.LogManager.GetLogger("MyControlEventos");
 
@@ -121,7 +123,26 @@ namespace TravelXperience.Layers.UI
 
         private void Main_Load(object sender, EventArgs e)
         {
-
+            if (currentUser.IdRol == 1)
+            {
+                clienteToolStripMenuItem.Visible = false;
+                stpTxtRol.Text = "Administrador";
+            }
+            if (currentUser.IdRol == 2)
+            {
+                administracionToolStripMenuItem.Visible = false;
+                clienteToolStripMenuItem.Visible = false;
+                stpTxtRol.Text = "Vendedor";
+            }
+            if (currentUser.IdRol == 3)
+            {
+                administracionToolStripMenuItem.Visible = false;
+                mantenimientosToolStripMenuItem.Visible = false;
+                procesosToolStripMenuItem.Visible = false;
+                reportesToolStripMenuItem.Visible = false;
+                stpTxtRol.Text = "Reportes";
+            }
+            stpTxtUsuario.Text = $"{currentUser.NombreUsuario}";
         }
 
         private void facturacionToolStripMenuItem_Click(object sender, EventArgs e)
@@ -199,6 +220,24 @@ namespace TravelXperience.Layers.UI
         private void excursionesToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+            frmReporteExcursiones oForm;
+
+            try
+            {
+                oForm = new frmReporteExcursiones();
+                oForm.MdiParent = this;
+                oForm.Show();
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void clienteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
             frmReporteExcursiones oForm;
 
             try

@@ -163,6 +163,7 @@
             this.Controls.Add(this.btnSalir);
             this.Controls.Add(this.btnGrafico);
             this.Name = "frmGraficoVenta";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Grafico";
             this.Load += new System.EventHandler(this.frmGraficoVenta_Load);
             ((System.ComponentModel.ISupportInitialize)(this.chartVentas)).EndInit();

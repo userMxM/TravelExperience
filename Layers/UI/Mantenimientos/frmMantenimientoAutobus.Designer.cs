@@ -273,6 +273,7 @@
             this.Controls.Add(this.tblContainerClientes);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoAutobus";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Autobus";
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             this.tblContainerClientes.ResumeLayout(false);

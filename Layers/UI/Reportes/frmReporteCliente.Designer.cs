@@ -73,6 +73,7 @@
             this.Controls.Add(this.btnReporte);
             this.Controls.Add(this.sttBarraInferior);
             this.Name = "frmReporteCliente";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Reporte Clientes";
             this.ResumeLayout(false);
             this.PerformLayout();

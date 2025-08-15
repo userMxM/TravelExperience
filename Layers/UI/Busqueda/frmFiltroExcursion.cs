@@ -87,5 +87,10 @@ namespace TravelXperience.Layers.UI.Busqueda
 
             }
         }
+
+        private void dgvDatos_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

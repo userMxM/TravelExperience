@@ -7,7 +7,7 @@ using TravelXperience.Layers.Entities;
 
 namespace TravelXperience.Patrones
 {
-    internal class SingletonUserSession
+    public class SingletonUserSession
     {
         private static SingletonUserSession instance = null;
         private static readonly object padlock = new object();

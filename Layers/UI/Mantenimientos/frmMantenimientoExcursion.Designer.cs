@@ -33,6 +33,8 @@
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.dgvDatos = new System.Windows.Forms.DataGridView();
             this.tblContainerClientes = new System.Windows.Forms.TableLayoutPanel();
+            this.txtCantidadAsientos = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.lblNombre = new System.Windows.Forms.Label();
@@ -40,11 +42,13 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.txtCodigo = new System.Windows.Forms.TextBox();
-            this.cmbAutobus = new System.Windows.Forms.ComboBox();
             this.dtpFechaSalida = new System.Windows.Forms.DateTimePicker();
             this.dtpFechaRegreso = new System.Windows.Forms.DateTimePicker();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.btnCancelar = new System.Windows.Forms.Button();
+            this.cmbAutobus = new System.Windows.Forms.ComboBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.txtPrecio = new System.Windows.Forms.TextBox();
             this.tstPrincipal = new System.Windows.Forms.ToolStrip();
             this.btnNuevo = new System.Windows.Forms.ToolStripButton();
             this.btnEditar = new System.Windows.Forms.ToolStripButton();
@@ -52,10 +56,6 @@
             this.btnSalir = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.erp = new System.Windows.Forms.ErrorProvider(this.components);
-            this.label3 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.txtCantidadAsientos = new System.Windows.Forms.TextBox();
-            this.txtPrecio = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
             this.tblContainerClientes.SuspendLayout();
             this.tstPrincipal.SuspendLayout();
@@ -120,6 +120,26 @@
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 9F));
             this.tblContainerClientes.Size = new System.Drawing.Size(435, 257);
             this.tblContainerClientes.TabIndex = 14;
+            // 
+            // txtCantidadAsientos
+            // 
+            this.txtCantidadAsientos.BackColor = System.Drawing.Color.White;
+            this.txtCantidadAsientos.Location = new System.Drawing.Point(170, 134);
+            this.txtCantidadAsientos.Name = "txtCantidadAsientos";
+            this.txtCantidadAsientos.Size = new System.Drawing.Size(175, 20);
+            this.txtCantidadAsientos.TabIndex = 45;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(3, 104);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(62, 18);
+            this.label3.TabIndex = 43;
+            this.label3.Text = "Autobus";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label5
             // 
@@ -197,14 +217,6 @@
             this.txtCodigo.Size = new System.Drawing.Size(175, 20);
             this.txtCodigo.TabIndex = 2;
             // 
-            // cmbAutobus
-            // 
-            this.cmbAutobus.FormattingEnabled = true;
-            this.cmbAutobus.Location = new System.Drawing.Point(170, 107);
-            this.cmbAutobus.Name = "cmbAutobus";
-            this.cmbAutobus.Size = new System.Drawing.Size(121, 21);
-            this.cmbAutobus.TabIndex = 31;
-            // 
             // dtpFechaSalida
             // 
             this.dtpFechaSalida.Format = System.Windows.Forms.DateTimePickerFormat.Short;
@@ -250,6 +262,34 @@
             this.btnCancelar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnCancelar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnCancelar.UseVisualStyleBackColor = true;
+            // 
+            // cmbAutobus
+            // 
+            this.cmbAutobus.FormattingEnabled = true;
+            this.cmbAutobus.Location = new System.Drawing.Point(170, 107);
+            this.cmbAutobus.Name = "cmbAutobus";
+            this.cmbAutobus.Size = new System.Drawing.Size(121, 21);
+            this.cmbAutobus.TabIndex = 31;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.Location = new System.Drawing.Point(3, 157);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(51, 18);
+            this.label6.TabIndex = 44;
+            this.label6.Text = "Precio";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txtPrecio
+            // 
+            this.txtPrecio.BackColor = System.Drawing.Color.White;
+            this.txtPrecio.Location = new System.Drawing.Point(170, 160);
+            this.txtPrecio.Name = "txtPrecio";
+            this.txtPrecio.Size = new System.Drawing.Size(175, 20);
+            this.txtPrecio.TabIndex = 46;
             // 
             // tstPrincipal
             // 
@@ -323,46 +363,6 @@
             // 
             this.erp.ContainerControl = this;
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(3, 104);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(62, 18);
-            this.label3.TabIndex = 43;
-            this.label3.Text = "Autobus";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(3, 157);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(51, 18);
-            this.label6.TabIndex = 44;
-            this.label6.Text = "Precio";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // txtCantidadAsientos
-            // 
-            this.txtCantidadAsientos.BackColor = System.Drawing.Color.White;
-            this.txtCantidadAsientos.Location = new System.Drawing.Point(170, 134);
-            this.txtCantidadAsientos.Name = "txtCantidadAsientos";
-            this.txtCantidadAsientos.Size = new System.Drawing.Size(175, 20);
-            this.txtCantidadAsientos.TabIndex = 45;
-            // 
-            // txtPrecio
-            // 
-            this.txtPrecio.BackColor = System.Drawing.Color.White;
-            this.txtPrecio.Location = new System.Drawing.Point(170, 160);
-            this.txtPrecio.Name = "txtPrecio";
-            this.txtPrecio.Size = new System.Drawing.Size(175, 20);
-            this.txtPrecio.TabIndex = 46;
-            // 
             // frmMantenimientoExcursion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -373,6 +373,7 @@
             this.Controls.Add(this.tblContainerClientes);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoExcursion";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Excursion";
             this.Load += new System.EventHandler(this.frmMantenimientoExcursion_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();

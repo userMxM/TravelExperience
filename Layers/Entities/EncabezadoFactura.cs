@@ -31,10 +31,6 @@ namespace TravelXperience.Layers.Entities
 
         public decimal GetImpuesto() => _ListaFacturaDetalle.Sum(p => p.Impuesto);
 
-        public Cliente Cliente { get; set; }
-        public Usuario Usuario { get; set; }
-        public TipoPago TipoPago { get; set; }
-
-        public List<DetalleFactura> Detalles { get; set; }
+      
     }
 }

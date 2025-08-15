@@ -30,33 +30,59 @@ namespace TravelXperience.Layers.UI.Seguridad
         {
             IBLLUsuario _BLLUsuario = new BLLUsuario();
             IEnumerable<Usuario> lista;
-            TreeNode raiz;
+            TreeNode raizAdmin, raizVendedores, raizReportes;
+
             try
             {
                 this.trvUsuarios.Invoke((MethodInvoker)delegate
                 {
                     trvUsuarios.Nodes.Clear();
+
                     lista = _BLLUsuario.GetAllLogin();
-                    raiz = trvUsuarios.Nodes.Add("Usuarios", "Usuarios", 0, 0);
+
+                    // Crear nodos raíz
+                    raizAdmin = trvUsuarios.Nodes.Add("Administradores", "Administradores", 0, 0);
+                    raizVendedores = trvUsuarios.Nodes.Add("Vendedores", "Vendedores", 0, 0);
+                    raizReportes = trvUsuarios.Nodes.Add("Reportes", "Reportes", 0, 0);
+
+                    // Insertar cada usuario en el nodo correspondiente
                     foreach (var item in lista)
                     {
-                        TreeNode nodo = new TreeNode(item.ToString(), 1, 1);
+                        TreeNode nodo = new TreeNode(item.NombreUsuario + " - " + item.Nombre + " " + item.Apellidos, 1, 1);
                         nodo.Tag = item;
-                        trvUsuarios.Nodes[0].Nodes.Add(nodo);
+
+                        switch (item.IdRol) // aquí depende de cómo manejes los IdRol
+                        {
+                            case 1: // Administrador
+                                raizAdmin.Nodes.Add(nodo);
+                                break;
+
+                            case 2: // Vendedor
+                                raizVendedores.Nodes.Add(nodo);
+                                break;
+
+                            case 3: // Reportes
+                                raizReportes.Nodes.Add(nodo);
+                                break;
+
+                            default:
+                                // Si no está clasificado lo dejo en Usuarios
+                                trvUsuarios.Nodes.Add(nodo);
+                                break;
+                        }
                     }
+
                     trvUsuarios.ExpandAll();
                 });
-
             }
             catch (Exception er)
             {
                 string msg = "";
                 _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
                 MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-
             }
         }
+
         private void TaskBarMensaje()
         {
             ntfMensaje.Visible = true;

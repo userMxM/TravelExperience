@@ -16,7 +16,6 @@ namespace TravelXperience.Layers.Entities
         public string Apellidos { get; set; }
         public string Correo { get; set; }
 
-        public Rol Rol { get; set; }
-        public override string ToString() => $"{NombreUsuario.Trim()} - {Nombre.Trim()}";
+        
     }
 }

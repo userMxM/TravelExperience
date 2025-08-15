@@ -18,8 +18,7 @@ namespace TravelXperience.Layers.Entities
         public decimal Precio { get; set; }
 
 
-        public EncabezadoFactura Factura { get; set; }
-        public Tiquete Tiquete { get; set; }
+      
        
     }
 }

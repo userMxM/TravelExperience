@@ -105,6 +105,7 @@
             this.Controls.Add(this.btnSalir);
             this.Controls.Add(this.btnReporte);
             this.Name = "frmReporteExcursiones";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Reporte Excursiones";
             this.Load += new System.EventHandler(this.frmReporteExcursiones_Load);
             this.ResumeLayout(false);

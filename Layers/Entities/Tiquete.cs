@@ -13,6 +13,6 @@ namespace TravelXperience.Layers.Entities
         public bool Estado { get; set; }
         public decimal Precio { get; set; }
 
-        public Excursion Excursion { get; set; }
+    
     }
 }

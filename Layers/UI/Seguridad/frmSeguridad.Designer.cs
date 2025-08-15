@@ -352,6 +352,7 @@
             this.Controls.Add(this.tspBarraPrincipal);
             this.Controls.Add(this.sttBarraInferior);
             this.Name = "frmSeguridad";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Seguridad";
             this.Load += new System.EventHandler(this.frmSeguridad_Load);
             this.spcContenedor.Panel1.ResumeLayout(false);

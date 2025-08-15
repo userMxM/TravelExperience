@@ -16,6 +16,6 @@ namespace TravelXperience.Layers.Entities
         public int CantidadAsientos { get; set; }
         public decimal Precio { get; set; }
 
-        public Autobus Autobus { get; set; }
+      
     }
 }

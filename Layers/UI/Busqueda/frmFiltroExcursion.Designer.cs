@@ -56,6 +56,7 @@
             this.dgvDatos.Size = new System.Drawing.Size(554, 189);
             this.dgvDatos.TabIndex = 12;
             this.dgvDatos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDatos_CellClick);
+            this.dgvDatos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDatos_CellContentClick);
             // 
             // Column1
             // 
@@ -144,7 +145,8 @@
             this.Controls.Add(this.txtFiltro);
             this.Controls.Add(this.tspBarraSuperior);
             this.Name = "frmFiltroExcursion";
-            this.Text = "frmFiltroExcursion";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Buscar Excursion";
             this.Load += new System.EventHandler(this.frmFiltroExcursion_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             this.tspBarraSuperior.ResumeLayout(false);

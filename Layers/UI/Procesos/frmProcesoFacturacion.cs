@@ -79,15 +79,15 @@ namespace TravelXperience.Layers.UI.Procesos
         {
             ServiceBCCR services = new ServiceBCCR();
             DateTime date = DateTime.Today;
-            var dolar = services.GetDolar(date, date, "318");
-            lblPrecioDolar.Text = dolar.FirstOrDefault().Monto.ToString();
+            var dolar = services.GetDolar(date, date, "317");
+            lblDolar.Text = "Venta del Dolar " + dolar.FirstOrDefault().Monto.ToString();
         }
         private decimal CargarPrecioDolar()
         {
             ServiceBCCR services = new ServiceBCCR();
             DateTime date = DateTime.Today;
-            var dolar = services.GetDolar(date, date, "318");
-            lblPrecioDolar.Text = dolar.FirstOrDefault().Monto.ToString();
+            var dolar = services.GetDolar(date, date, "317");
+            lblDolar.Text = dolar.FirstOrDefault().Monto.ToString();
             return (decimal)dolar.FirstOrDefault().Monto;
         }
 
@@ -159,33 +159,37 @@ namespace TravelXperience.Layers.UI.Procesos
 
         private void btnBuscarCliente_Click(object sender, EventArgs e)
         {
-            ImageUtils imageUtils = new ImageUtils();
-            IBLLCliente _BLLCliente = new BLLCliente();
+            frmFiltroCliente ofrmFiltroCliente = new frmFiltroCliente();
+            BLLCliente _BLLCliente = new BLLCliente();
             try
             {
                 erpError.Clear();
 
-                if (string.IsNullOrEmpty(this.txtClienteId.Text))
-                {
-                    MessageBox.Show("Ingrese el numero de identificacion del Cliente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
-                }
                 if (!string.IsNullOrEmpty(this.txtClienteId.Text))
                 {
                     _Cliente = _BLLCliente.GetClienteByIdentificacion(this.txtClienteId.Text);
                 }
+                else
+                {
+                    // Mostrar ventan de filtro
+                    ofrmFiltroCliente.ShowDialog();
+                    if (ofrmFiltroCliente.DialogResult == DialogResult.OK)
+                    {
+                        _Cliente = ofrmFiltroCliente.Cliente;
+                    }
+                }
+
                 if (_Cliente == null)
                 {
                     MessageBox.Show("No existe el Cliente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
-
                 this.txtNombreCliente.Text = _Cliente.ToString();
-                this.txtClienteId.Text = _Cliente.Identificacion;
+                this.txtClienteId.Text = _Cliente.Identificacion.ToString();
 
                 _EncabezadoFactura = new EncabezadoFactura
                 {
-                   // IdFactura = int.Parse(txtNumeroFactura.Text),
+                    // IdFactura = int.Parse(txtNumeroFactura.Text),
                     IdCliente = _Cliente.Identificacion,
                     IdUsuario = Convert.ToString(cmbVendedor.SelectedValue),
                     Fecha = DateTime.Now,
@@ -193,7 +197,6 @@ namespace TravelXperience.Layers.UI.Procesos
                     NumeroPago = mskNoTarjeta.Text,
                     _ListaFacturaDetalle = new List<DetalleFactura>()
                 };
-
             }
             catch (Exception er)
             {
@@ -202,6 +205,49 @@ namespace TravelXperience.Layers.UI.Procesos
                 MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+            //ImageUtils imageUtils = new ImageUtils();
+            //IBLLCliente _BLLCliente = new BLLCliente();
+            //try
+            //{
+            //    erpError.Clear();
+
+            //    if (string.IsNullOrEmpty(this.txtClienteId.Text))
+            //    {
+            //        MessageBox.Show("Ingrese el numero de identificacion del Cliente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //        return;
+            //    }
+            //    if (!string.IsNullOrEmpty(this.txtClienteId.Text))
+            //    {
+            //        _Cliente = _BLLCliente.GetClienteByIdentificacion(this.txtClienteId.Text);
+            //    }
+            //    if (_Cliente == null)
+            //    {
+            //        MessageBox.Show("No existe el Cliente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //        return;
+            //    }
+
+            //    this.txtNombreCliente.Text = _Cliente.ToString();
+            //    this.txtClienteId.Text = _Cliente.Identificacion;
+
+            //    _EncabezadoFactura = new EncabezadoFactura
+            //    {
+            //       // IdFactura = int.Parse(txtNumeroFactura.Text),
+            //        IdCliente = _Cliente.Identificacion,
+            //        IdUsuario = Convert.ToString(cmbVendedor.SelectedValue),
+            //        Fecha = DateTime.Now,
+            //        IdTipoPago = (int)cmbTarjeta.SelectedValue,
+            //        NumeroPago = mskNoTarjeta.Text,
+            //        _ListaFacturaDetalle = new List<DetalleFactura>()
+            //    };
+
+            //}
+            //catch (Exception er)
+            //{
+            //    string msg = "";
+            //    _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+            //    MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            //}
         }
 
         private Byte[] CrearReportePDF(EncabezadoFactura pFacturaEncabezado)

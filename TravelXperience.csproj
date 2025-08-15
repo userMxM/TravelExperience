@@ -144,7 +144,6 @@
     <Compile Include="Layers\BLL\BLLExcursion.cs" />
     <Compile Include="Layers\BLL\BLLFactura.cs" />
     <Compile Include="Layers\BLL\BLLIva.cs" />
-    <Compile Include="Layers\BLL\BLLNacional.cs" />
     <Compile Include="Layers\BLL\BLLProvincia.cs" />
     <Compile Include="Layers\BLL\BLLReporte.cs" />
     <Compile Include="Layers\BLL\BLLRol.cs" />
@@ -188,6 +187,12 @@
     <Compile Include="Layers\Persistencia\FactoryConexion.cs" />
     <Compile Include="Layers\Persistencia\FactoryDataBase.cs" />
     <Compile Include="Layers\Persistencia\IDataBase.cs" />
+    <Compile Include="Layers\UI\Busqueda\frmFiltroCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Layers\UI\Busqueda\frmFiltroCliente.Designer.cs">
+      <DependentUpon>frmFiltroCliente.cs</DependentUpon>
+    </Compile>
     <Compile Include="Layers\UI\Busqueda\frmFiltroExcursion.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -279,6 +284,9 @@
     <Compile Include="Util\UtilError.cs" />
     <Compile Include="Util\Utils.cs" />
     <Compile Include="Util\ValidarNoTarjeta.cs" />
+    <EmbeddedResource Include="Layers\UI\Busqueda\frmFiltroCliente.resx">
+      <DependentUpon>frmFiltroCliente.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Layers\UI\Busqueda\frmFiltroExcursion.resx">
       <DependentUpon>frmFiltroExcursion.cs</DependentUpon>
     </EmbeddedResource>

@@ -104,6 +104,7 @@
             this.Controls.Add(this.btnSalir);
             this.Controls.Add(this.btnReporte);
             this.Name = "frmReporteFactura";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Reporte Factura";
             this.Load += new System.EventHandler(this.frmReporteFactura_Load);
             this.ResumeLayout(false);

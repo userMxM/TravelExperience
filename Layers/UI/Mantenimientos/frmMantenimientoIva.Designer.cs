@@ -251,6 +251,7 @@
             this.Controls.Add(this.tblContainerClientes);
             this.Controls.Add(this.tstPrincipal);
             this.Name = "frmMantenimientoIva";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Iva";
             this.Load += new System.EventHandler(this.frmMantenimientoIva_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();

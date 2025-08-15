@@ -26,14 +26,14 @@ namespace TravelXperience.Layers.BLL
 
             if (pAutobus == null)
             {
-                mensaje = "La tienda no puede ser nula";
+                mensaje = "El autobus no puede ser nulo";
                 return false;
             }
 
             if (string.IsNullOrEmpty(pAutobus.Descripcion))
             {
                 isValid = false;
-                mensaje += "La cédula jurídica de la tienda es requerida.\n";
+                mensaje += "La placa del atuobus es requerido.\n";
             }
 
             return isValid;
@@ -77,7 +77,7 @@ namespace TravelXperience.Layers.BLL
             {
                 if (placa == 0)
                 {
-                    throw new BusinessException("La cédula jurídica de la tienda no puede estar vacía.");
+                    throw new BusinessException("La placa del atuobus es requerido.");
                 }
 
                 return _dalAutobus.GetAutobusByPlaca(placa);
@@ -120,14 +120,14 @@ namespace TravelXperience.Layers.BLL
             {
                 if (placa == 0)
                 {
-                    throw new BusinessException("La cédula jurídica de la tienda no puede estar vacía.");
+                    throw new BusinessException("La placa del atuobus es requerido.");
                 }
 
                 // Verificar si la tienda existe antes de eliminarla
                 var tienda = GetAutobusByPlaca(placa);
                 if (tienda == null)
                 {
-                    throw new BusinessException("No se encontró la tienda especificada.");
+                    throw new BusinessException("No se encontró la placa especificada.");
                 }
 
                 return _dalAutobus.DeleteAutobus(placa);
@@ -160,7 +160,7 @@ namespace TravelXperience.Layers.BLL
                 var tiendaExistente = GetAutobusByPlaca(pAutobus.IdAutobus);
                 if (tiendaExistente == null)
                 {
-                    throw new BusinessException("No se encontró la tienda especificada para actualizar.");
+                    throw new BusinessException("No se encontró la placa especificada para actualizar.");
                 }
 
                 return _dalAutobus.UpdateAutobus(pAutobus);

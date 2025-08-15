@@ -261,6 +261,12 @@ namespace TravelXperience.Layers.BLL
             }
         }
 
+        public List<Cliente> GetClienteByFliter(string pDescripcion)
+        {
+            DALCliente _DAL = new DALCliente();
+            return _DAL.GetClienteByFliter(pDescripcion);
+        }
+
         public Cliente UpdateCliente(Cliente pCliente)
         {
             _dalCliente = new DALCliente();

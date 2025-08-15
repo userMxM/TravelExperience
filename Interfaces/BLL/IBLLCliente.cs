@@ -14,5 +14,6 @@ namespace TravelXperience.Interfaces.BLL
         List<Cliente> GetAllClientes();
         bool DeleteCliente(string identificacion);
         Cliente UpdateCliente(Cliente pCliente);
+        List<Cliente> GetClienteByFliter(string pDescripcion);
     }
 }

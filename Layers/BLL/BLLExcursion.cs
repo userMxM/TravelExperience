@@ -26,14 +26,14 @@ namespace TravelXperience.Layers.BLL
 
             if (pExcursion == null)
             {
-                mensaje = "La tienda no puede ser nula";
+                mensaje = "La excurdion no puede ser nula";
                 return false;
             }
 
             if (string.IsNullOrEmpty(pExcursion.Descripcion))
             {
                 isValid = false;
-                mensaje += "La cédula jurídica de la tienda es requerida.\n";
+                mensaje += "La descripcion es requerida.\n";
             }
 
             return isValid;
@@ -77,7 +77,7 @@ namespace TravelXperience.Layers.BLL
             {
                 if (id == 0)
                 {
-                    throw new BusinessException("La cédula jurídica de la tienda no puede estar vacía.");
+                    throw new BusinessException("El codigo excursion no puede estar vacío.");
                 }
 
                 return _dalExcursion.GetExcursionByIdentificacion(id);
@@ -120,7 +120,7 @@ namespace TravelXperience.Layers.BLL
             {
                 if (id == 0)
                 {
-                    throw new BusinessException("La cédula jurídica de la tienda no puede estar vacía.");
+                    throw new BusinessException("El codigo excursion no puede estar vacío.");
                 }
 
                 // Verificar si la tienda existe antes de eliminarla
@@ -178,7 +178,7 @@ namespace TravelXperience.Layers.BLL
                 var excursionExistente = GetExcursionByIdentificacion(pExcursion.IdExcursion);
                 if (excursionExistente == null)
                 {
-                    throw new BusinessException("No se encontró la tienda especificada para actualizar.");
+                    throw new BusinessException("No se encontró la excursion especificada para actualizar.");
                 }
 
                 return _dalExcursion.UpdateExcursion(pExcursion);

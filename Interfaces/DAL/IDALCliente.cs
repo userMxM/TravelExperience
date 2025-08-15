@@ -15,5 +15,6 @@ namespace TravelXperience.Interfaces.DAL
         bool DeleteCliente(string identificacion);
         Cliente UpdateCliente(Cliente pCliente);
 
+        List<Cliente> GetClienteByFliter(string pDescripcion);
     }
 }

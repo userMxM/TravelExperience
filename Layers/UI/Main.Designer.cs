@@ -48,6 +48,7 @@
             this.facturaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.graficoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.excursionesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.clienteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sttBarraInferior.SuspendLayout();
             this.mspMenuPrincipal.SuspendLayout();
             this.SuspendLayout();
@@ -198,7 +199,8 @@
             // administracionToolStripMenuItem
             // 
             this.administracionToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItemUsuarios});
+            this.toolStripMenuItemUsuarios,
+            this.clienteToolStripMenuItem});
             this.administracionToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.administracionToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.administracionToolStripMenuItem.Name = "administracionToolStripMenuItem";
@@ -251,6 +253,15 @@
             this.excursionesToolStripMenuItem.Text = "Excursiones";
             this.excursionesToolStripMenuItem.Click += new System.EventHandler(this.excursionesToolStripMenuItem_Click);
             // 
+            // clienteToolStripMenuItem
+            // 
+            this.clienteToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
+            this.clienteToolStripMenuItem.ForeColor = System.Drawing.Color.White;
+            this.clienteToolStripMenuItem.Name = "clienteToolStripMenuItem";
+            this.clienteToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.clienteToolStripMenuItem.Text = "Cliente";
+            this.clienteToolStripMenuItem.Click += new System.EventHandler(this.clienteToolStripMenuItem_Click);
+            // 
             // Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -297,5 +308,6 @@
         private System.Windows.Forms.ToolStripMenuItem facturaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem graficoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem excursionesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem clienteToolStripMenuItem;
     }
 }
