@@ -29,20 +29,14 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlFirma = new System.Windows.Forms.Panel();
             this.lblFirma = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.dgvDetalleFactura = new System.Windows.Forms.DataGridView();
-            this.NoFactura = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tlbPanelTotalPagar = new System.Windows.Forms.TableLayoutPanel();
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
@@ -80,11 +74,7 @@
             this.btnAgregar = new System.Windows.Forms.Button();
             this.label12 = new System.Windows.Forms.Label();
             this.txtPrecioExcursion = new System.Windows.Forms.TextBox();
-            this.txtCantidad = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.txtIdTiquete = new System.Windows.Forms.TextBox();
             this.tspBarraSuperior = new System.Windows.Forms.ToolStrip();
             this.toolStripBtnNuevo = new System.Windows.Forms.ToolStripButton();
             this.toolStripBtnFacturar = new System.Windows.Forms.ToolStripButton();
@@ -96,6 +86,12 @@
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.lblDolar = new System.Windows.Forms.ToolStripStatusLabel();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.NoFactura = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDetalleFactura)).BeginInit();
             this.tlbPanelTotalPagar.SuspendLayout();
@@ -161,66 +157,7 @@
             this.dgvDetalleFactura.ReadOnly = true;
             this.dgvDetalleFactura.Size = new System.Drawing.Size(438, 257);
             this.dgvDetalleFactura.TabIndex = 7;
-            // 
-            // NoFactura
-            // 
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.Black;
-            this.NoFactura.DefaultCellStyle = dataGridViewCellStyle13;
-            this.NoFactura.HeaderText = "No";
-            this.NoFactura.Name = "NoFactura";
-            this.NoFactura.ReadOnly = true;
-            this.NoFactura.Width = 30;
-            // 
-            // Column2
-            // 
-            this.Column2.DataPropertyName = "IdExcursion";
-            dataGridViewCellStyle14.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.Black;
-            this.Column2.DefaultCellStyle = dataGridViewCellStyle14;
-            this.Column2.HeaderText = "Excursion";
-            this.Column2.Name = "Column2";
-            this.Column2.ReadOnly = true;
-            // 
-            // Column6
-            // 
-            this.Column6.DataPropertyName = "Descripcion";
-            this.Column6.HeaderText = "Descripcion";
-            this.Column6.Name = "Column6";
-            this.Column6.ReadOnly = true;
-            // 
-            // Column3
-            // 
-            this.Column3.DataPropertyName = "CantidadAsientos";
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.Black;
-            this.Column3.DefaultCellStyle = dataGridViewCellStyle15;
-            this.Column3.HeaderText = "Cantidad";
-            this.Column3.Name = "Column3";
-            this.Column3.ReadOnly = true;
-            this.Column3.ToolTipText = "0";
-            this.Column3.Width = 60;
-            // 
-            // Column4
-            // 
-            this.Column4.DataPropertyName = "Precio";
-            this.Column4.HeaderText = "Precio";
-            this.Column4.Name = "Column4";
-            this.Column4.ReadOnly = true;
-            // 
-            // Column5
-            // 
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle16.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle16.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle16.Format = "C2";
-            dataGridViewCellStyle16.NullValue = "0";
-            this.Column5.DefaultCellStyle = dataGridViewCellStyle16;
-            this.Column5.HeaderText = "Total";
-            this.Column5.Name = "Column5";
-            this.Column5.ReadOnly = true;
-            this.Column5.Width = 120;
+            this.dgvDetalleFactura.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDetalleFactura_CellContentClick);
             // 
             // tlbPanelTotalPagar
             // 
@@ -354,17 +291,13 @@
             this.tlpAgrupamiento.Controls.Add(this.label5, 0, 10);
             this.tlpAgrupamiento.Controls.Add(this.txtDescripcioExcursion, 1, 10);
             this.tlpAgrupamiento.Controls.Add(this.txtExistenciaExcursion, 1, 11);
-            this.tlpAgrupamiento.Controls.Add(this.btnAgregar, 2, 13);
-            this.tlpAgrupamiento.Controls.Add(this.label12, 0, 13);
-            this.tlpAgrupamiento.Controls.Add(this.txtPrecioExcursion, 1, 13);
-            this.tlpAgrupamiento.Controls.Add(this.txtCantidad, 1, 12);
-            this.tlpAgrupamiento.Controls.Add(this.label6, 0, 12);
+            this.tlpAgrupamiento.Controls.Add(this.btnAgregar, 2, 12);
+            this.tlpAgrupamiento.Controls.Add(this.label12, 0, 12);
+            this.tlpAgrupamiento.Controls.Add(this.txtPrecioExcursion, 1, 12);
             this.tlpAgrupamiento.Controls.Add(this.label7, 0, 11);
-            this.tlpAgrupamiento.Controls.Add(this.label13, 0, 14);
-            this.tlpAgrupamiento.Controls.Add(this.txtIdTiquete, 1, 14);
             this.tlpAgrupamiento.Location = new System.Drawing.Point(16, 25);
             this.tlpAgrupamiento.Name = "tlpAgrupamiento";
-            this.tlpAgrupamiento.RowCount = 15;
+            this.tlpAgrupamiento.RowCount = 14;
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -377,8 +310,7 @@
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 31F));
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
-            this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 25F));
-            this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+            this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 9F));
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 8F));
             this.tlpAgrupamiento.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
@@ -478,7 +410,6 @@
             this.txtClienteId.Name = "txtClienteId";
             this.txtClienteId.Size = new System.Drawing.Size(145, 20);
             this.txtClienteId.TabIndex = 3;
-            this.txtClienteId.Text = "119500081";
             this.txtClienteId.TextChanged += new System.EventHandler(this.txtClienteId_TextChanged);
             // 
             // lblVendedor
@@ -629,7 +560,7 @@
             this.btnAgregar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAgregar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnAgregar.Image = global::TravelXperience.Properties.Resources.Save;
-            this.btnAgregar.Location = new System.Drawing.Point(345, 396);
+            this.btnAgregar.Location = new System.Drawing.Point(345, 371);
             this.btnAgregar.Name = "btnAgregar";
             this.btnAgregar.Size = new System.Drawing.Size(139, 42);
             this.btnAgregar.TabIndex = 67;
@@ -642,7 +573,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label12.Location = new System.Drawing.Point(3, 393);
+            this.label12.Location = new System.Drawing.Point(3, 368);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(37, 13);
             this.label12.TabIndex = 77;
@@ -650,27 +581,10 @@
             // 
             // txtPrecioExcursion
             // 
-            this.txtPrecioExcursion.Location = new System.Drawing.Point(132, 396);
+            this.txtPrecioExcursion.Location = new System.Drawing.Point(132, 371);
             this.txtPrecioExcursion.Name = "txtPrecioExcursion";
             this.txtPrecioExcursion.Size = new System.Drawing.Size(176, 20);
             this.txtPrecioExcursion.TabIndex = 76;
-            // 
-            // txtCantidad
-            // 
-            this.txtCantidad.Location = new System.Drawing.Point(132, 371);
-            this.txtCantidad.Name = "txtCantidad";
-            this.txtCantidad.Size = new System.Drawing.Size(176, 20);
-            this.txtCantidad.TabIndex = 78;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label6.Location = new System.Drawing.Point(3, 368);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(49, 13);
-            this.label6.TabIndex = 73;
-            this.label6.Text = "Cantidad";
             // 
             // label7
             // 
@@ -681,24 +595,6 @@
             this.label7.Size = new System.Drawing.Size(55, 13);
             this.label7.TabIndex = 74;
             this.label7.Text = "Existencia";
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label13.Location = new System.Drawing.Point(3, 441);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(43, 13);
-            this.label13.TabIndex = 79;
-            this.label13.Text = "Tiquete";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // txtIdTiquete
-            // 
-            this.txtIdTiquete.Location = new System.Drawing.Point(132, 444);
-            this.txtIdTiquete.Name = "txtIdTiquete";
-            this.txtIdTiquete.Size = new System.Drawing.Size(176, 20);
-            this.txtIdTiquete.TabIndex = 80;
             // 
             // tspBarraSuperior
             // 
@@ -814,6 +710,66 @@
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
             // 
+            // NoFactura
+            // 
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black;
+            this.NoFactura.DefaultCellStyle = dataGridViewCellStyle1;
+            this.NoFactura.HeaderText = "No";
+            this.NoFactura.Name = "NoFactura";
+            this.NoFactura.ReadOnly = true;
+            this.NoFactura.Width = 30;
+            // 
+            // Column2
+            // 
+            this.Column2.DataPropertyName = "IdTiquete";
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
+            this.Column2.DefaultCellStyle = dataGridViewCellStyle2;
+            this.Column2.HeaderText = "Tiquete";
+            this.Column2.Name = "Column2";
+            this.Column2.ReadOnly = true;
+            // 
+            // Column6
+            // 
+            this.Column6.DataPropertyName = "Descripcion";
+            this.Column6.HeaderText = "Descripcion";
+            this.Column6.Name = "Column6";
+            this.Column6.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            this.Column3.DataPropertyName = "CantidadAsientos";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black;
+            this.Column3.DefaultCellStyle = dataGridViewCellStyle3;
+            this.Column3.HeaderText = "Cantidad";
+            this.Column3.Name = "Column3";
+            this.Column3.ReadOnly = true;
+            this.Column3.ToolTipText = "0";
+            this.Column3.Width = 60;
+            // 
+            // Column4
+            // 
+            this.Column4.DataPropertyName = "Precio";
+            this.Column4.HeaderText = "Precio";
+            this.Column4.Name = "Column4";
+            this.Column4.ReadOnly = true;
+            // 
+            // Column5
+            // 
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle4.Format = "C2";
+            dataGridViewCellStyle4.NullValue = "0";
+            this.Column5.DefaultCellStyle = dataGridViewCellStyle4;
+            this.Column5.HeaderText = "Total";
+            this.Column5.Name = "Column5";
+            this.Column5.ReadOnly = true;
+            this.Column5.Width = 120;
+            // 
             // frmProcesoFacturacion
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -900,22 +856,18 @@
         private System.Windows.Forms.NumericUpDown nudCantidadPersonas;
         private System.Windows.Forms.ComboBox cmbDescuento;
         private System.Windows.Forms.ComboBox cmbVendedor;
-        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.TextBox txtExistenciaExcursion;
         private System.Windows.Forms.TextBox txtPrecioExcursion;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.StatusStrip statusStrip1;
+        private System.Windows.Forms.ToolStripStatusLabel lblDolar;
+        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.DataGridViewTextBoxColumn NoFactura;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column6;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.TextBox txtCantidad;
-        private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.TextBox txtIdTiquete;
-        private System.Windows.Forms.StatusStrip statusStrip1;
-        private System.Windows.Forms.ToolStripStatusLabel lblDolar;
-        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
     }
 }

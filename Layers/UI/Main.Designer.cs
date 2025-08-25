@@ -42,12 +42,12 @@
             this.procesosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.facturacionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.reportesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.administracionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItemUsuarios = new System.Windows.Forms.ToolStripMenuItem();
             this.clientesToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.facturaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.graficoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.excursionesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.administracionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItemUsuarios = new System.Windows.Forms.ToolStripMenuItem();
             this.clienteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sttBarraInferior.SuspendLayout();
             this.mspMenuPrincipal.SuspendLayout();
@@ -130,7 +130,7 @@
             this.clientesToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.clientesToolStripMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.clientesToolStripMenuItem.Name = "clientesToolStripMenuItem";
-            this.clientesToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.clientesToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.clientesToolStripMenuItem.Text = "Clientes";
             this.clientesToolStripMenuItem.Click += new System.EventHandler(this.clientesToolStripMenuItem_Click);
             // 
@@ -139,7 +139,7 @@
             this.autobusToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
             this.autobusToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.autobusToolStripMenuItem.Name = "autobusToolStripMenuItem";
-            this.autobusToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.autobusToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.autobusToolStripMenuItem.Text = "Autobus";
             this.autobusToolStripMenuItem.Click += new System.EventHandler(this.autobusToolStripMenuItem_Click);
             // 
@@ -148,7 +148,7 @@
             this.ivaToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
             this.ivaToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.ivaToolStripMenuItem.Name = "ivaToolStripMenuItem";
-            this.ivaToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.ivaToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.ivaToolStripMenuItem.Text = "Iva";
             this.ivaToolStripMenuItem.Click += new System.EventHandler(this.ivaToolStripMenuItem_Click);
             // 
@@ -157,7 +157,7 @@
             this.excursionToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
             this.excursionToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.excursionToolStripMenuItem.Name = "excursionToolStripMenuItem";
-            this.excursionToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.excursionToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.excursionToolStripMenuItem.Text = "Excursion";
             this.excursionToolStripMenuItem.Click += new System.EventHandler(this.excursionToolStripMenuItem_Click);
             // 
@@ -171,6 +171,7 @@
             this.procesosToolStripMenuItem.Name = "procesosToolStripMenuItem";
             this.procesosToolStripMenuItem.Size = new System.Drawing.Size(89, 25);
             this.procesosToolStripMenuItem.Text = "Procesos";
+            this.procesosToolStripMenuItem.Click += new System.EventHandler(this.procesosToolStripMenuItem_Click);
             // 
             // facturacionToolStripMenuItem
             // 
@@ -196,6 +197,42 @@
             this.reportesToolStripMenuItem.Size = new System.Drawing.Size(89, 25);
             this.reportesToolStripMenuItem.Text = "Reportes";
             // 
+            // clientesToolStripMenuItem1
+            // 
+            this.clientesToolStripMenuItem1.BackColor = System.Drawing.Color.OliveDrab;
+            this.clientesToolStripMenuItem1.ForeColor = System.Drawing.Color.White;
+            this.clientesToolStripMenuItem1.Name = "clientesToolStripMenuItem1";
+            this.clientesToolStripMenuItem1.Size = new System.Drawing.Size(170, 26);
+            this.clientesToolStripMenuItem1.Text = "Clientes";
+            this.clientesToolStripMenuItem1.Click += new System.EventHandler(this.clientesToolStripMenuItem1_Click);
+            // 
+            // facturaToolStripMenuItem
+            // 
+            this.facturaToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
+            this.facturaToolStripMenuItem.ForeColor = System.Drawing.Color.White;
+            this.facturaToolStripMenuItem.Name = "facturaToolStripMenuItem";
+            this.facturaToolStripMenuItem.Size = new System.Drawing.Size(170, 26);
+            this.facturaToolStripMenuItem.Text = "Factura";
+            this.facturaToolStripMenuItem.Click += new System.EventHandler(this.facturaToolStripMenuItem_Click);
+            // 
+            // graficoToolStripMenuItem
+            // 
+            this.graficoToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
+            this.graficoToolStripMenuItem.ForeColor = System.Drawing.Color.White;
+            this.graficoToolStripMenuItem.Name = "graficoToolStripMenuItem";
+            this.graficoToolStripMenuItem.Size = new System.Drawing.Size(170, 26);
+            this.graficoToolStripMenuItem.Text = "Grafico";
+            this.graficoToolStripMenuItem.Click += new System.EventHandler(this.graficoToolStripMenuItem_Click);
+            // 
+            // excursionesToolStripMenuItem
+            // 
+            this.excursionesToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
+            this.excursionesToolStripMenuItem.ForeColor = System.Drawing.Color.White;
+            this.excursionesToolStripMenuItem.Name = "excursionesToolStripMenuItem";
+            this.excursionesToolStripMenuItem.Size = new System.Drawing.Size(170, 26);
+            this.excursionesToolStripMenuItem.Text = "Excursiones";
+            this.excursionesToolStripMenuItem.Click += new System.EventHandler(this.excursionesToolStripMenuItem_Click);
+            // 
             // administracionToolStripMenuItem
             // 
             this.administracionToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -217,48 +254,12 @@
             this.toolStripMenuItemUsuarios.Text = "Usuarios";
             this.toolStripMenuItemUsuarios.Click += new System.EventHandler(this.toolStripMenuItemUsuarios_Click);
             // 
-            // clientesToolStripMenuItem1
-            // 
-            this.clientesToolStripMenuItem1.BackColor = System.Drawing.Color.OliveDrab;
-            this.clientesToolStripMenuItem1.ForeColor = System.Drawing.Color.White;
-            this.clientesToolStripMenuItem1.Name = "clientesToolStripMenuItem1";
-            this.clientesToolStripMenuItem1.Size = new System.Drawing.Size(180, 26);
-            this.clientesToolStripMenuItem1.Text = "Clientes";
-            this.clientesToolStripMenuItem1.Click += new System.EventHandler(this.clientesToolStripMenuItem1_Click);
-            // 
-            // facturaToolStripMenuItem
-            // 
-            this.facturaToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
-            this.facturaToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.facturaToolStripMenuItem.Name = "facturaToolStripMenuItem";
-            this.facturaToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
-            this.facturaToolStripMenuItem.Text = "Factura";
-            this.facturaToolStripMenuItem.Click += new System.EventHandler(this.facturaToolStripMenuItem_Click);
-            // 
-            // graficoToolStripMenuItem
-            // 
-            this.graficoToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
-            this.graficoToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.graficoToolStripMenuItem.Name = "graficoToolStripMenuItem";
-            this.graficoToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
-            this.graficoToolStripMenuItem.Text = "Grafico";
-            this.graficoToolStripMenuItem.Click += new System.EventHandler(this.graficoToolStripMenuItem_Click);
-            // 
-            // excursionesToolStripMenuItem
-            // 
-            this.excursionesToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
-            this.excursionesToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.excursionesToolStripMenuItem.Name = "excursionesToolStripMenuItem";
-            this.excursionesToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
-            this.excursionesToolStripMenuItem.Text = "Excursiones";
-            this.excursionesToolStripMenuItem.Click += new System.EventHandler(this.excursionesToolStripMenuItem_Click);
-            // 
             // clienteToolStripMenuItem
             // 
             this.clienteToolStripMenuItem.BackColor = System.Drawing.Color.OliveDrab;
             this.clienteToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.clienteToolStripMenuItem.Name = "clienteToolStripMenuItem";
-            this.clienteToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.clienteToolStripMenuItem.Size = new System.Drawing.Size(146, 26);
             this.clienteToolStripMenuItem.Text = "Cliente";
             this.clienteToolStripMenuItem.Click += new System.EventHandler(this.clienteToolStripMenuItem_Click);
             // 

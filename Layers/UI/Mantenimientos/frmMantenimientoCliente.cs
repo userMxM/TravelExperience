@@ -33,6 +33,10 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Carga asíncronamente las provincias desde la API y las asigna al combobox.
+        /// </summary>
+        /// <returns>Tarea asíncrona que representa la operación de carga</returns>
         private async Task CargarProvinciasAsync()
         {
             try
@@ -47,6 +51,11 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                 MessageBox.Show("Error al cargar provincias: " + ex.Message);
             }
         }
+
+        /// <summary>
+        /// Cambia el estado del formulario habilitando/deshabilitando controles según la operación.
+        /// </summary>
+        /// <param name="estado">Estado de mantenimiento a establecer</param>
         private void CambiarEstado(EstadoMantenimiento estado)
         {
             erp.Clear();
@@ -62,18 +71,18 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             pbFoto.Image = null;
             mskTelefono.Clear();
 
-            //this.txtIdentificacion.Enabled = false;
-            //this.txtNombre.Enabled = false;
-            //this.txtApellido1.Enabled = false;
-            //this.txtApellido2.Enabled = false;
-            //this.btnAceptar.Enabled = false;
-            //this.btnCancelar.Enabled = false;
-            //this.btnBuscar.Enabled = false;
-            //this.cmbProvincia.Enabled = false;
-            //this.txtDireccionExacta.Enabled = false;
-            //this.rbtFemenino.Enabled = false;
-            //this.mskTelefono.Enabled = false;
-            //this.rbtMasculino.Enabled = false;
+            this.txtIdentificacion.Enabled = false;
+            this.txtNombre.Enabled = false;
+            this.txtApellido1.Enabled = false;
+            this.txtApellido2.Enabled = false;
+            this.btnAceptar.Enabled = false;
+            this.btnCancelar.Enabled = false;
+            this.btnBuscar.Enabled = false;
+            this.cmbProvincia.Enabled = false;
+            this.txtDireccionExacta.Enabled = false;
+            this.rbtFemenino.Enabled = false;
+            this.mskTelefono.Enabled = false;
+            this.rbtMasculino.Enabled = false;
 
 
             switch (estado)
@@ -122,6 +131,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
 
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al cargar el formulario.
+        /// Inicializa las provincias y carga los datos de clientes.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void frmMantenimientoCliente_Load(object sender, EventArgs e)
         {
            
@@ -138,6 +153,14 @@ namespace TravelXperience.Layers.UI.Mantenimientos
         {
 
         }
+
+        /// <summary>
+        /// Redimensiona una imagen al tamaño especificado manteniendo la calidad.
+        /// </summary>
+        /// <param name="image">Imagen original a redimensionar</param>
+        /// <param name="width">Ancho deseado</param>
+        /// <param name="height">Alto deseado</param>
+        /// <returns>Imagen redimensionada</returns>
         private Image ResizeImage(Image image, int width, int height)
         {
             Bitmap resized = new Bitmap(width, height);
@@ -148,6 +171,10 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
             return resized;
         }
+
+        /// <summary>
+        /// Carga todos los clientes en la grilla de datos y restablece el estado del formulario.
+        /// </summary>
         private void CargarDatos()
         {
             this.CambiarEstado(EstadoMantenimiento.Ninguno);
@@ -160,6 +187,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
 
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de búsqueda.
+        /// Busca y carga los datos del cliente según la identificación proporcionada.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private async void btnBuscar_Click(object sender, EventArgs e)
         {
             try
@@ -186,41 +219,23 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
-        public static string Capitalizar(string texto)
-        {
-            if (string.IsNullOrWhiteSpace(texto))
-                return string.Empty;
-
-            // Dividimos el texto en palabras
-            var palabras = texto.Split(' ');
-
-            // Capitalizamos cada palabra
-            for (int i = 0; i < palabras.Length; i++)
-            {
-                if (palabras[i].Length > 0)
-                {
-                    palabras[i] = char.ToUpper(palabras[i][0]) + palabras[i].Substring(1).ToLower();
-                }
-            }
-
-            // Unimos las palabras capitalizadas con un espacio
-            return string.Join(" ", palabras);
-        }
-        public static string ObtenerPrimeraPalabra(string texto)
-        {
-            if (string.IsNullOrWhiteSpace(texto))
-                return string.Empty;
-
-            // Dividimos el texto en palabras y tomamos la primera
-            var palabras = texto.Split(' ', (char)StringSplitOptions.RemoveEmptyEntries);
-            return palabras.Length > 0 ? palabras[0] : string.Empty;
-        }
-
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de nuevo.
+        /// Prepara el formulario para ingresar un nuevo cliente.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             this.CambiarEstado(EstadoMantenimiento.Nuevo);
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de editar.
+        /// Carga los datos del cliente seleccionado para su modificación.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnEditar_Click(object sender, EventArgs e)
         {
             Cliente oCliente = null;
@@ -250,18 +265,7 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                      //   this.pbFoto.Image = imageUtils.ConvertirBytesAImagen(oCliente.Fotografia);
                       this.pbFoto.SizeMode = PictureBoxSizeMode.StretchImage;
                         this.pbFoto.Tag = oCliente.Fotografia;
-                        // Cargar fotografía si existe
-                        //if (oCliente.Fotografia != null && oCliente.Fotografia.Length > 0)
-                        //{
-                        //    using (MemoryStream ms = new MemoryStream(oCliente.Fotografia))
-                        //    {
-                        //        pbFoto.Image = Image.FromStream(ms);
-                        //    }
-                        //}
-                        //else
-                        //{
-                        //    pbFoto.Image = null; // Limpiar si no hay imagen
-                        //}
+                       
                     }
                 }
                 else
@@ -277,6 +281,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta cuando cambia la selección en la grilla de datos.
+        /// Actualiza los controles con los datos del cliente seleccionado.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private async void dgvClientes_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvClientes.SelectedRows.Count > 0)
@@ -320,6 +330,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de borrar.
+        /// Elimina el cliente seleccionado después de confirmación.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnBorrar_Click(object sender, EventArgs e)
         {
             IBLLCliente _IBLLCliente = new BLLCliente();
@@ -352,6 +368,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de aceptar.
+        /// Guarda los datos del cliente (nuevo o editado) en la base de datos.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnAceptar_Click(object sender, EventArgs e)
         {
             Cliente cliente = null;
@@ -407,17 +429,6 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     return;
                 }
 
-                //// Convertir la imagen a byte[]
-                //byte[] fotoBytes = null;
-                //if (pbFoto.Image != null)
-                //{
-                //    using (MemoryStream ms = new MemoryStream())
-                //    {
-                //        pbFoto.Image.Save(ms, pbFoto.Image.RawFormat);
-                //        fotoBytes = ms.ToArray();
-                //    }
-                //}
-
                 // Crear el cliente
                 cliente = new Cliente
                 {
@@ -447,6 +458,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en la imagen del PictureBox.
+        /// Permite seleccionar y cargar una nueva imagen para el cliente.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void pbFoto_Click(object sender, EventArgs e)
         {
             OpenFileDialog opt = new OpenFileDialog();
@@ -469,8 +486,14 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     }
                 }
             }
-            }
+        }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de imagen.
+        /// Permite seleccionar y cargar una nueva imagen para el cliente.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnImagen_Click(object sender, EventArgs e)
         {
             OpenFileDialog opt = new OpenFileDialog();
@@ -493,6 +516,11 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     }
                 }
             }
+        }
+
+        private void toolStripButton1_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

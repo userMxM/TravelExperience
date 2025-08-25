@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -16,6 +18,7 @@ using TravelXperience.Layers.UI.Procesos;
 using TravelXperience.Layers.UI.Reportes;
 using TravelXperience.Layers.UI.Seguridad;
 using TravelXperience.Patrones;
+using TravelXperience.Properties;
 
 namespace TravelXperience.Layers.UI
 {
@@ -123,28 +126,102 @@ namespace TravelXperience.Layers.UI
 
         private void Main_Load(object sender, EventArgs e)
         {
+            //if (currentUser.IdRol == 1)
+            //{
+            //    clienteToolStripMenuItem.Visible = false;
+            //    stpTxtRol.Text = "Administrador";
+            //}
+            //if (currentUser.IdRol == 2)
+            //{
+            //    administracionToolStripMenuItem.Visible = false;
+            //    clienteToolStripMenuItem.Visible = false;
+            //    stpTxtRol.Text = "Vendedor";
+            //}
+            //if (currentUser.IdRol == 3)
+            //{
+            //    administracionToolStripMenuItem.Visible = false;
+            //    mantenimientosToolStripMenuItem.Visible = false;
+            //    procesosToolStripMenuItem.Visible = false;
+            //    reportesToolStripMenuItem.Visible = false;
+            //    stpTxtRol.Text = "Reportes";
+            //}
+            try
+            {
+
+                Utils.CultureInfo();
+                this.Text = ConfigurationManager.AppSettings["TravelXperience"] + " " + Application.ProductName + " Versión:  " + Application.ProductVersion;
+
+                //toolStripStatusLblMensaje.Text = "Usuario Conectado: " + Settings.Default.Login + "/" + Settings.Default.Nombre;
+                stpTxtUsuario.Text = $"{currentUser.NombreUsuario}";
+                stpTxtRol.Text = $"{currentUser.IdRol}";
+                if (!Directory.Exists(@"C:\temp"))
+                    Directory.CreateDirectory(@"C:\temp");
+
+                _myLogControlEventos.InfoFormat("Conectado al Main");
+
+
+
+                // Activar Seguridad
+                Seguridad();
+
+            }
+            catch (Exception er)
+            {
+                string msg = "";
+                _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
+                MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            
+        }
+        private void Seguridad()
+        {
+            List<string> menus = new List<string>();
+
+            // Se deshabilita TODO primero
+            foreach (ToolStripItem opcionMenu in this.mspMenuPrincipal.Items) //para cada opción de la barra de menú
+            {
+                // deshabita todos !
+                ((ToolStripItem)(opcionMenu)).Enabled = false;
+            }
+            
+
+            // Admin
             if (currentUser.IdRol == 1)
             {
-                clienteToolStripMenuItem.Visible = false;
-                stpTxtRol.Text = "Administrador";
+                menus.Add("mantenimientosToolStripMenuItem");
+                menus.Add("procesosToolStripMenuItem");
+                menus.Add("reportesToolStripMenuItem");
+                menus.Add("administracionToolStripMenuItem");
             }
+
+            // Vendedor
             if (currentUser.IdRol == 2)
             {
-                administracionToolStripMenuItem.Visible = false;
-                clienteToolStripMenuItem.Visible = false;
-                stpTxtRol.Text = "Vendedor";
+                menus.Add("toolStripMenuItemMantenimientos");
+                menus.Add("procesosToolStripMenuItem");
             }
+
+            // Reportes
             if (currentUser.IdRol == 3)
             {
-                administracionToolStripMenuItem.Visible = false;
-                mantenimientosToolStripMenuItem.Visible = false;
-                procesosToolStripMenuItem.Visible = false;
-                reportesToolStripMenuItem.Visible = false;
-                stpTxtRol.Text = "Reportes";
+                menus.Add("reportesToolStripMenuItem");
             }
-            stpTxtUsuario.Text = $"{currentUser.NombreUsuario}";
-        }
 
+
+            foreach (ToolStripItem opcionMenu in this.mspMenuPrincipal.Items) //para cada opción de la barra de menú
+            {
+                if (opcionMenu is ToolStripDropDownButton)
+                {
+                    foreach (ToolStripMenuItem oToolStripMenuItem in ((ToolStripDropDownButton)opcionMenu).DropDownItems)
+                    {
+                        oToolStripMenuItem.Enabled = menus.Exists(p => p.Equals(oToolStripMenuItem.Name, StringComparison.InvariantCultureIgnoreCase));
+                    }
+                }
+                // Habilita solo las opciones que se encuentrna en la lista "menu"
+                opcionMenu.Enabled = menus.Exists(p => p.Equals(opcionMenu.Name, StringComparison.InvariantCultureIgnoreCase));
+            }
+
+        }
         private void facturacionToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmProcesoFacturacion oForm;
@@ -252,6 +329,11 @@ namespace TravelXperience.Layers.UI
                 _myLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
                 MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void procesosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

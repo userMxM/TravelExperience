@@ -23,9 +23,6 @@ namespace TravelXperience.Layers.BLL
         {
             try
             {
-               // ValidateFactura(encabezado, encabezado._ListaFacturaDetalle);
-                //ValidateTarjeta(encabezado);
-                //EncryptTarjeta(encabezado);
 
                 // Calcular impuestos y totales
                 CalcularTotalesEImpuestos(encabezado._ListaFacturaDetalle);
@@ -38,7 +35,11 @@ namespace TravelXperience.Layers.BLL
                 throw new BusinessException("Error al procesar la factura", ex);
             }
         }
-
+        /// <summary>
+        /// Obtiene el siguiente número de factura
+        /// </summary>
+        /// <returns>El número de factura</returns>
+        /// <exception cref="BusinessException"></exception>
         public int GetNextNumeroFactura()
         {
             try
@@ -52,7 +53,7 @@ namespace TravelXperience.Layers.BLL
             }
         }
         /// <summary>
-        /// Obtiene el siguiente número de factura
+        /// Obtiene el número actual de factura
         /// </summary>
         /// <returns>El número de factura</returns>
         /// <exception cref="BusinessException"></exception>

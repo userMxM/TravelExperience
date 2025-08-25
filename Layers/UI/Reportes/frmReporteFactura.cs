@@ -28,6 +28,13 @@ namespace TravelXperience.Layers.UI.Reportes
 
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de generar reporte.
+        /// Obtiene las facturas dentro del rango de fechas especificado y genera
+        /// un reporte PDF con la información financiera correspondiente.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnReporte_Click(object sender, EventArgs e)
         {
             try
@@ -45,10 +52,11 @@ namespace TravelXperience.Layers.UI.Reportes
                 }
 
                 // Logo
-                //Bitmap logoBitmap = new Bitmap(Properties.Resources.smalllogo, 200, 200);
-                //MemoryStream memory = new MemoryStream();
-                //logoBitmap.Save(memory, System.Drawing.Imaging.ImageFormat.Png);
-                //byte[] logoBytes = memory.ToArray();
+                Bitmap logoBitmap = new Bitmap(Properties.Resources.LogoTX, 200, 200);
+                byte[] logoBytes;
+                MemoryStream memory = new MemoryStream();
+                logoBitmap.Save(memory, System.Drawing.Imaging.ImageFormat.Png);
+                logoBytes = memory.ToArray();
 
                 QuestPDF.Settings.License = LicenseType.Community;
 
@@ -67,10 +75,11 @@ namespace TravelXperience.Layers.UI.Reportes
                             row.RelativeItem().Column(col =>
                             {
                                 col.Item().AlignLeft().Text("Reporte de Facturas").Bold().FontSize(20).FontColor("#2058b3");
+                                row.ConstantItem(100).AlignRight().Height(100).Image(logoBytes);
                                 col.Item().AlignLeft().Text($"Fecha: {DateTime.Now}").FontSize(9);
                                 col.Item().LineHorizontal(1f);
                             });
-                           // row.ConstantItem(100).AlignRight().Height(100).Image(logoBytes);
+                        
                         });
 
                         // Contenido

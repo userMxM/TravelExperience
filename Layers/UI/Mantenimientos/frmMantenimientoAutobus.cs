@@ -21,6 +21,11 @@ namespace TravelXperience.Layers.UI.Mantenimientos
     {
 
         private static readonly ILog _MyLogControlEventos = log4net.LogManager.GetLogger("MyControlEventos");
+
+        /// <summary>
+        /// Cambia el estado del formulario habilitando/deshabilitando controles según la operación.
+        /// </summary>
+        /// <param name="estado">Estado de mantenimiento a establecer</param>
         private void CambiarEstado(EstadoMantenimiento estado)
         {
             erp.Clear();
@@ -55,6 +60,10 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Carga todos los autobuses en el drid de datos y restablece el estado del formulario.
+        /// </summary>
+
         private void CargarDatos()
         {
             this.CambiarEstado(EstadoMantenimiento.Ninguno);
@@ -82,6 +91,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             Close();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de borrar.
+        /// Elimina el autobús seleccionado después de confirmación.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnBorrar_Click(object sender, EventArgs e)
         {
             IBLLAutobus _IBLLAutobus = new BLLAutobus();
@@ -114,11 +129,23 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de nuevo.
+        /// Prepara el formulario para ingresar un nuevo autobús.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             this.CambiarEstado(EstadoMantenimiento.Nuevo);
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de editar.
+        /// Carga los datos del autobús seleccionado para su modificación.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnEditar_Click(object sender, EventArgs e)
         {
             Autobus oAutobus = null;
@@ -148,6 +175,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta cuando cambia la selección en la grilla de datos.
+        /// Actualiza los controles con los datos del autobús seleccionado.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void dgvDatos_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvDatos.SelectedRows.Count > 0)
@@ -160,6 +193,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de aceptar.
+        /// Guarda los datos del autobús (nuevo o editado) en la base de datos.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnAceptar_Click(object sender, EventArgs e)
         {
             Autobus oAutobus = null;
@@ -215,6 +254,16 @@ namespace TravelXperience.Layers.UI.Mantenimientos
         }
 
         private void dgvDatos_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void frmMantenimientoAutobus_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tblContainerClientes_Paint(object sender, PaintEventArgs e)
         {
 
         }

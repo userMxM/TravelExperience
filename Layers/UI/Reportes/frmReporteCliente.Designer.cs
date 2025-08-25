@@ -75,6 +75,7 @@
             this.Name = "frmReporteCliente";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Reporte Clientes";
+            this.Load += new System.EventHandler(this.frmReporteCliente_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

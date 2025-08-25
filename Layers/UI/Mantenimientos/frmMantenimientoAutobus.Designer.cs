@@ -45,7 +45,6 @@
             this.btnNuevo = new System.Windows.Forms.ToolStripButton();
             this.btnEditar = new System.Windows.Forms.ToolStripButton();
             this.btnBorrar = new System.Windows.Forms.ToolStripButton();
-            this.btnSalir = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.erp = new System.Windows.Forms.ErrorProvider(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
@@ -105,6 +104,7 @@
             this.tblContainerClientes.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tblContainerClientes.Size = new System.Drawing.Size(377, 257);
             this.tblContainerClientes.TabIndex = 15;
+            this.tblContainerClientes.Paint += new System.Windows.Forms.PaintEventHandler(this.tblContainerClientes_Paint);
             // 
             // txtDescripcion
             // 
@@ -198,7 +198,6 @@
             this.btnNuevo,
             this.btnEditar,
             this.btnBorrar,
-            this.btnSalir,
             this.toolStripButton1});
             this.tstPrincipal.Location = new System.Drawing.Point(0, 0);
             this.tstPrincipal.Name = "tstPrincipal";
@@ -239,15 +238,6 @@
             this.btnBorrar.Text = "&Borrar";
             this.btnBorrar.Click += new System.EventHandler(this.btnBorrar_Click);
             // 
-            // btnSalir
-            // 
-            this.btnSalir.ForeColor = System.Drawing.Color.White;
-            this.btnSalir.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.btnSalir.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btnSalir.Name = "btnSalir";
-            this.btnSalir.Size = new System.Drawing.Size(56, 36);
-            this.btnSalir.Text = "&Buscar";
-            // 
             // toolStripButton1
             // 
             this.toolStripButton1.ForeColor = System.Drawing.Color.White;
@@ -275,6 +265,7 @@
             this.Name = "frmMantenimientoAutobus";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Autobus";
+            this.Load += new System.EventHandler(this.frmMantenimientoAutobus_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
             this.tblContainerClientes.ResumeLayout(false);
             this.tblContainerClientes.PerformLayout();
@@ -302,7 +293,6 @@
         private System.Windows.Forms.ToolStripButton btnNuevo;
         private System.Windows.Forms.ToolStripButton btnEditar;
         private System.Windows.Forms.ToolStripButton btnBorrar;
-        private System.Windows.Forms.ToolStripButton btnSalir;
         private System.Windows.Forms.ToolStripButton toolStripButton1;
         private System.Windows.Forms.ErrorProvider erp;
         private System.Windows.Forms.Button btnAceptar;

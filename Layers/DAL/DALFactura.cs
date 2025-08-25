@@ -16,7 +16,9 @@ namespace TravelXperience.Layers.DAL
 {
     public class DALFactura : BaseDLL, IDALFactura
     {
-
+        /// <summary>
+        /// Constantes para los nombres de stored procedures
+        /// </summary>
         private static readonly ILog _MyLogControlEventos = LogManager.GetLogger("MyControlEventos");
         private const string SP_INSERTAR_ENCABEZADO = "usp_INSERT_FacturaEncabezado";
         private const string SP_INSERTAR_DETALLE = "usp_INSERT_FacturaDetalle";
@@ -25,6 +27,16 @@ namespace TravelXperience.Layers.DAL
         private const string SP_SIGUIENTE_FACTURA = "usp_SELECT_NextFactura";
         private const string SP_CURRENT_FACTURA = "usp_SELECT_CurrentFactura";
 
+
+        /// <summary>
+        /// Guarda una factura completa (encabezado y detalles) en la base de datos.
+        /// Utiliza una transacción para asegurar la integridad de los datos.
+        /// </summary>
+        /// <param name="encabezado">Encabezado de la factura a guardar</param>
+        /// <param name="detalles">Lista de detalles de la factura</param>
+        /// <returns>Encabezado de factura guardado con todos sus detalles</returns>
+        /// <exception cref="CustomException">Se lanza cuando ocurre un error específico de SQL Server</exception>
+        /// <exception cref="Exception">Se lanza cuando ocurre un error general</exception>
         public EncabezadoFactura SaveFactura(EncabezadoFactura encabezado, List<DetalleFactura> detalles)
         {
             string msg = string.Empty;
@@ -126,7 +138,13 @@ namespace TravelXperience.Layers.DAL
             }
 
         }
-
+        /// <summary>
+        /// Obtiene el número de factura actual de la secuencia de la base de datos.
+        /// Este método consulta el valor actual sin incrementar la secuencia.
+        /// </summary>
+        /// <returns>Número de factura actual de la secuencia</returns>
+        /// <exception cref="CustomException">Se lanza cuando ocurre un error específico de SQL Server</exception>
+        /// <exception cref="Exception">Se lanza cuando ocurre un error general</exception>
         public int GetCurrentNumeroFactura()
         {
 
@@ -167,7 +185,14 @@ namespace TravelXperience.Layers.DAL
             }
 
         }
-
+        /// <summary>
+        /// Obtiene una factura completa por su identificador.
+        /// Incluye tanto el encabezado como todos sus detalles.
+        /// </summary>
+        /// <param name="pIdFactura">Identificador de la factura a consultar</param>
+        /// <returns>Factura completa con encabezado y detalles</returns>
+        /// <exception cref="CustomException">Se lanza cuando ocurre un error específico de SQL Server</exception>
+        /// <exception cref="Exception">Se lanza cuando ocurre un error general</exception>
         public EncabezadoFactura GetFactura(int pIdFactura)
         {
             SqlCommand comando = CrearComando(SP_SELECCIONAR_ENCABEZADO_POR_ID);
@@ -217,6 +242,15 @@ namespace TravelXperience.Layers.DAL
                 throw;
             }
         }
+        // <summary>
+        /// Obtiene el total de ventas agrupado por año dentro de un rango de fechas específico.
+        /// Método asíncrono para consultas de reportes.
+        /// </summary>
+        /// <param name="pFechaInicial">Fecha inicial del período a consultar</param>
+        /// <param name="pFechaFinal">Fecha final del período a consultar</param>
+        /// <returns>Lista de ventas agrupadas por año</returns>
+        /// <exception cref="CustomException">Se lanza cuando ocurre un error específico de SQL Server</exception>
+        /// <exception cref="Exception">Se lanza cuando ocurre un error general</exception>
         public async Task<IEnumerable<VentasDTO>> GetTotalVentasXFecha(DateTime pFechaInicial, DateTime pFechaFinal)
         {
 
@@ -271,6 +305,11 @@ namespace TravelXperience.Layers.DAL
             }
         }
 
+        /// <summary>
+        /// Agrega los parámetros necesarios para el stored procedure de inserción de encabezado de factura.
+        /// </summary>
+        /// <param name="comando">Comando SQL al que se agregarán los parámetros</param>
+        /// <param name="encabezado">Encabezado de factura con los datos a insertar</param>
         private static void AgregarParametrosEncabezado(SqlCommand comando, EncabezadoFactura encabezado)
         {
             comando.Parameters.AddWithValue("@IdFactura", encabezado.IdFactura);
@@ -283,7 +322,11 @@ namespace TravelXperience.Layers.DAL
             comando.Parameters.AddWithValue("@FirmaCliente", encabezado.FirmaCliente ?? (object)DBNull.Value);
         }
 
-
+        /// <summary>
+        /// Agrega los parámetros necesarios para el stored procedure de inserción de detalle de factura.
+        /// </summary>
+        /// <param name="comando">Comando SQL al que se agregarán los parámetros</param>
+        /// <param name="detalle">Detalle de factura con los datos a insertar</param>
         private static void AgregarParametrosDetalle(SqlCommand comando, DetalleFactura detalle)
         {
             comando.Parameters.AddWithValue("@NoLinea", detalle.NoLinea);
@@ -295,6 +338,11 @@ namespace TravelXperience.Layers.DAL
             comando.Parameters.AddWithValue("@MontoVentaDolar", detalle.MontoVentaDolar);
             comando.Parameters.AddWithValue("@Precio", detalle.Precio);
         }
+        /// <summary>
+        /// Crea un objeto EncabezadoFactura a partir de un DataReader.
+        /// </summary>
+        /// <param name="reader">DataReader con los datos del encabezado</param>
+        /// <returns>Objeto EncabezadoFactura poblado</returns>
         private static EncabezadoFactura CrearEncabezadoDesdeReader(IDataReader reader)
         {
             return new EncabezadoFactura
@@ -311,6 +359,11 @@ namespace TravelXperience.Layers.DAL
             };
         }
 
+        // <summary>
+        /// Crea un objeto DetalleFactura a partir de un DataReader.
+        /// </summary>
+        /// <param name="reader">DataReader con los datos del detalle</param>
+        /// <returns>Objeto DetalleFactura poblado</returns>
         private static DetalleFactura CrearDetalleDesdeReader(IDataReader reader)
         {
             return new DetalleFactura

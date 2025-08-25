@@ -26,6 +26,12 @@ namespace TravelXperience.Layers.UI.Reportes
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al cargar el formulario.
+        /// Inicializa el combobox con los tipos de gráficos disponibles.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void frmGraficoVenta_Load(object sender, EventArgs e)
         {
             this.cmbTipoGrafico.Items.Add("Column");
@@ -38,6 +44,13 @@ namespace TravelXperience.Layers.UI.Reportes
             this.cmbTipoGrafico.SelectedIndex = 0;
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de generar gráfico.
+        /// Obtiene los datos de ventas asíncronamente y genera el gráfico según
+        /// el tipo seleccionado y el rango de fechas especificado.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private async void btnGrafico_Click(object sender, EventArgs e)
         {
             IBLLFactura bllFactura = new BLLFactura();
@@ -94,7 +107,13 @@ namespace TravelXperience.Layers.UI.Reportes
             }
         }
 
-        private  void btnSalvar_Click(object sender, EventArgs e)
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de guardar.
+        /// Permite guardar el gráfico actual como una imagen PNG en la ubicación seleccionada.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
+        private void btnSalvar_Click(object sender, EventArgs e)
         {
             SaveFileDialog dialog = new SaveFileDialog();
 

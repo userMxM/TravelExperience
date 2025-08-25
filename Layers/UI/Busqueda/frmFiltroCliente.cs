@@ -31,6 +31,12 @@ namespace TravelXperience.Layers.UI.Busqueda
             txtFiltro.Focus();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón "Buscar" de la barra de herramientas.
+        /// Realiza una búsqueda de clientes según el filtro especificado.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento.</param>
+        /// <param name="e">Argumentos del evento.</param>
         private void toolStripBtnBuscar_Click(object sender, EventArgs e)
         {
             BLLCliente _BLLCliente = new BLLCliente();
@@ -62,6 +68,12 @@ namespace TravelXperience.Layers.UI.Busqueda
             Close();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al cargar el formulario.
+        /// Inicializa el grid con todos los clientes disponibles.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento.</param>
+        /// <param name="e">Argumentos del evento.</param>
         private void frmFiltroCliente_Load(object sender, EventArgs e)
         {
             BLLCliente _BLLCliente = new BLLCliente();
@@ -73,7 +85,12 @@ namespace TravelXperience.Layers.UI.Busqueda
             this.dgvDatos.Columns[3].DataPropertyName = "Segundo_Apellido";
             this.dgvDatos.DataSource = _BLLCliente.GetAllClientes();
         }
-
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en una celda de la grilla de datos.
+        /// Selecciona el cliente correspondiente y cierra el formulario con resultado OK.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento.</param>
+        /// <param name="e">Argumentos del evento que contienen información sobre la celda clickeada.</param>
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             try

@@ -283,5 +283,10 @@ namespace TravelXperience.Layers.UI.Seguridad
         {
 
         }
+
+        private void sttBarraInferior_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
     }
 }

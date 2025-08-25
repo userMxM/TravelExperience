@@ -25,6 +25,13 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             InitializeComponent();
 
         }
+
+        /// <summary>
+        /// Carga todos los datos necesarios para el formulario:
+        /// - Lista de excursiones en la grilla
+        /// - Lista de autobuses en el combobox
+        /// Restablece el estado del formulario a Ninguno.
+        /// </summary>
         private void CargarDatos()
         {
             this.CambiarEstado(EstadoMantenimiento.Ninguno);
@@ -42,6 +49,11 @@ namespace TravelXperience.Layers.UI.Mantenimientos
 
         
         }
+
+        /// <summary>
+        /// Cambia el estado del formulario habilitando/deshabilitando controles según la operación.
+        /// </summary>
+        /// <param name="estado">Estado de mantenimiento a establecer</param>
         private void CambiarEstado(EstadoMantenimiento estado)
         {
             erp.Clear();
@@ -98,11 +110,23 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             CargarDatos();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de nuevo.
+        /// Prepara el formulario para ingresar una nueva excursión.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             this.CambiarEstado(EstadoMantenimiento.Nuevo);
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de editar.
+        /// Carga los datos de la excursión seleccionada para su modificación.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnEditar_Click(object sender, EventArgs e)
         {
             Excursion oExcursion = null;
@@ -135,6 +159,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de aceptar.
+        /// Guarda los datos de la excursión (nueva o editada) en la base de datos.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnAceptar_Click(object sender, EventArgs e)
         {
             Excursion oExcursion = null;
@@ -180,6 +210,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de borrar.
+        /// Elimina la excursión seleccionada después de confirmación.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnBorrar_Click(object sender, EventArgs e)
         {
             IBLLExcursion _IBLLExcursion = new BLLExcursion();
@@ -212,6 +248,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta cuando cambia la selección en la grilla de datos.
+        /// Actualiza los controles con los datos de la excursión seleccionada.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void dgvDatos_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvDatos.SelectedRows.Count > 0)
@@ -232,6 +274,11 @@ namespace TravelXperience.Layers.UI.Mantenimientos
         private void dgvDatos_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        private void toolStripButton1_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

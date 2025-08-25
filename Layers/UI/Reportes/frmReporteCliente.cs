@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -32,6 +33,13 @@ namespace TravelXperience.Layers.UI.Reportes
             Close();
         }
 
+        // <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de generar reporte.
+        /// Obtiene todos los clientes de la base de datos, genera un reporte PDF
+        /// profesional y lo muestra inmediatamente al usuario.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnReporte_Click(object sender, EventArgs e)
         {
             IBLLCliente bllCliente = new BLLCliente();
@@ -46,12 +54,12 @@ namespace TravelXperience.Layers.UI.Reportes
                 // Ordenado
                 lista = lista.OrderBy(x => x.Identificacion).ToList();
 
-                //// Logo
-                //Bitmap logoBitmap = new Bitmap(Properties.Resources.smalllogo, 200, 200);
-                //byte[] logoBytes;
-                //MemoryStream memory = new MemoryStream();
-                //logoBitmap.Save(memory, System.Drawing.Imaging.ImageFormat.Png);
-                //logoBytes = memory.ToArray();
+                // Logo
+                Bitmap logoBitmap = new Bitmap(Properties.Resources.LogoTX, 200, 200);
+                byte[] logoBytes;
+                MemoryStream memory = new MemoryStream();
+                logoBitmap.Save(memory, System.Drawing.Imaging.ImageFormat.Png);
+                logoBytes = memory.ToArray();
 
 
 
@@ -74,7 +82,7 @@ namespace TravelXperience.Layers.UI.Reportes
                             row.RelativeItem().Column(col =>
                             {
                                 col.Item().AlignLeft().Text("TravelXperience S.A.").Bold().FontSize(50).Bold().FontColor("#2058b3");
-                                //row.ConstantItem(100).AlignRight().Height(100).Image(logoBytes);
+                                row.ConstantItem(100).AlignRight().Height(100).Image(logoBytes);
                                 col.Item().AlignLeft().Text($"Fecha: {DateTime.Now} ").FontSize(9);
                                 col.Item().LineHorizontal(1f);
 
@@ -146,19 +154,10 @@ namespace TravelXperience.Layers.UI.Reportes
 
                                 });
 
-                                //Agregar espacio
-                                //tabla.Cell().Text(" ");                                
-                                //int bodega = lista[0].IdBodega;
-                                //bool firstTime = true;
-                                // recorrer la lista
+                              
                                 foreach (var item in lista)
                                 {
-                                    // Agrupamiento
-                                    //if (bodega != item.IdBodega || firstTime == true) {
-                                    //   bodega = item.IdBodega;
-                                    //  tabla.Cell().ColumnSpan(6).Text($"Bodega No {bodega.ToString()}").BackgroundColor("#4666FF").FontColor("#fff").Bold();
-                                    //  firstTime = false;
-                                    // 
+                               
 
                                     // Column 1 
                                     tabla.Cell().BorderBottom(0.5f).BorderColor("#D9D9D9")
@@ -230,6 +229,11 @@ namespace TravelXperience.Layers.UI.Reportes
                 MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+        }
+
+        private void frmReporteCliente_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

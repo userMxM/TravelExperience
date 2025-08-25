@@ -413,6 +413,7 @@
     <Content Include="Resources\Imagen.png" />
     <Content Include="Resources\Inventario.png" />
     <Content Include="Resources\Juridica.png" />
+    <None Include="Resources\LogoTX.png" />
     <Content Include="Resources\Mantenimiento.png" />
     <Content Include="Resources\Nueva Factura.png" />
     <None Include="Resources\Nueva Factura1.png" />

@@ -306,6 +306,7 @@
             this.sttBarraInferior.Size = new System.Drawing.Size(696, 22);
             this.sttBarraInferior.TabIndex = 3;
             this.sttBarraInferior.Text = "statusStrip1";
+            this.sttBarraInferior.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.sttBarraInferior_ItemClicked);
             // 
             // ntfMensaje
             // 

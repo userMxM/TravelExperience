@@ -53,7 +53,6 @@
             this.btnNuevo = new System.Windows.Forms.ToolStripButton();
             this.btnEditar = new System.Windows.Forms.ToolStripButton();
             this.btnBorrar = new System.Windows.Forms.ToolStripButton();
-            this.btnSalir = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.erp = new System.Windows.Forms.ErrorProvider(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
@@ -299,7 +298,6 @@
             this.btnNuevo,
             this.btnEditar,
             this.btnBorrar,
-            this.btnSalir,
             this.toolStripButton1});
             this.tstPrincipal.Location = new System.Drawing.Point(0, 0);
             this.tstPrincipal.Name = "tstPrincipal";
@@ -340,15 +338,6 @@
             this.btnBorrar.Text = "&Borrar";
             this.btnBorrar.Click += new System.EventHandler(this.btnBorrar_Click);
             // 
-            // btnSalir
-            // 
-            this.btnSalir.ForeColor = System.Drawing.Color.White;
-            this.btnSalir.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.btnSalir.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btnSalir.Name = "btnSalir";
-            this.btnSalir.Size = new System.Drawing.Size(56, 36);
-            this.btnSalir.Text = "&Buscar";
-            // 
             // toolStripButton1
             // 
             this.toolStripButton1.ForeColor = System.Drawing.Color.White;
@@ -358,6 +347,7 @@
             this.toolStripButton1.Name = "toolStripButton1";
             this.toolStripButton1.Size = new System.Drawing.Size(74, 36);
             this.toolStripButton1.Text = "&Salir";
+            this.toolStripButton1.Click += new System.EventHandler(this.toolStripButton1_Click);
             // 
             // erp
             // 
@@ -406,7 +396,6 @@
         private System.Windows.Forms.ToolStripButton btnNuevo;
         private System.Windows.Forms.ToolStripButton btnEditar;
         private System.Windows.Forms.ToolStripButton btnBorrar;
-        private System.Windows.Forms.ToolStripButton btnSalir;
         private System.Windows.Forms.ToolStripButton toolStripButton1;
         private System.Windows.Forms.ErrorProvider erp;
         private System.Windows.Forms.Button btnAceptar;

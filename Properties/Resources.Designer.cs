@@ -133,6 +133,16 @@ namespace TravelXperience.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap LogoTX {
+            get {
+                object obj = ResourceManager.GetObject("LogoTX", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Nueva_Factura {
             get {
                 object obj = ResourceManager.GetObject("Nueva Factura", resourceCulture);

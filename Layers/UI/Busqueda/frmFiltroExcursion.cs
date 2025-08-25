@@ -16,6 +16,7 @@ using TravelXperience.Layers.Entities.DTO;
 
 namespace TravelXperience.Layers.UI.Busqueda
 {
+
     public partial class frmFiltroExcursion : Form
     {
 
@@ -44,6 +45,12 @@ namespace TravelXperience.Layers.UI.Busqueda
             Close();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón "Buscar" de la barra de herramientas.
+        /// Realiza una búsqueda de excursiones según el filtro especificado en el campo de texto.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento.</param>
+        /// <param name="e">Argumentos del evento.</param>
         private void toolStripBtnBuscar_Click(object sender, EventArgs e)
         {
             IBLLExcursion _IBLLExcursion = new BLLExcursion();
@@ -65,7 +72,12 @@ namespace TravelXperience.Layers.UI.Busqueda
 
             }
         }
-
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en una celda de la grilla de datos.
+        /// Selecciona la excursión correspondiente y cierra el formulario con resultado OK.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento.</param>
+        /// <param name="e">Argumentos del evento que contienen información sobre la celda clickeada.</param>
         private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             try

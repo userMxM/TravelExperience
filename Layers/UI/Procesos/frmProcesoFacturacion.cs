@@ -43,6 +43,10 @@ namespace TravelXperience.Layers.UI.Procesos
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Carga los datos iniciales necesarios para el proceso de facturación.
+        /// Incluye tipos de pago, vendedores, descuentos y número de factura actual.
+        /// </summary>
         private void CargarDatos()
         {
             IBLLFactura _BLLFactura = new BLLFactura();
@@ -69,12 +73,15 @@ namespace TravelXperience.Layers.UI.Procesos
             cmbVendedor.DataSource = vendedores;
             cmbVendedor.ValueMember = "NombreUsuario";
             cmbVendedor.DisplayMember = "Nombre";
-            var num = _BLLFactura.GetNextNumeroFactura();
+            var num = _BLLFactura.GetCurrentNumeroFactura(); //cambio
             this.txtNumeroFactura.Text = num.ToString();
             CargarPrecioDolartxt();
            // CargarPrecioDolar();
         }
 
+        /// <summary>
+        /// Carga y muestra el precio de venta del dólar en la interfaz.
+        /// </summary>
         private void CargarPrecioDolartxt()
         {
             ServiceBCCR services = new ServiceBCCR();
@@ -82,6 +89,11 @@ namespace TravelXperience.Layers.UI.Procesos
             var dolar = services.GetDolar(date, date, "317");
             lblDolar.Text = "Venta del Dolar " + dolar.FirstOrDefault().Monto.ToString();
         }
+
+        /// <summary>
+        /// Obtiene el precio actual del dólar para cálculos financieros.
+        /// </summary>
+        /// <returns>Precio actual del dólar en colones</returns>
         private decimal CargarPrecioDolar()
         {
             ServiceBCCR services = new ServiceBCCR();
@@ -101,6 +113,12 @@ namespace TravelXperience.Layers.UI.Procesos
 
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al cargar el formulario.
+        /// Inicializa los datos y prepara el área de firma.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void frmProcesoFacturacion_Load(object sender, EventArgs e)
         {
             try
@@ -118,6 +136,12 @@ namespace TravelXperience.Layers.UI.Procesos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de nueva factura.
+        /// Limpia todos los campos y prepara el formulario para una nueva factura.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void toolStripBtnNuevo_Click(object sender, EventArgs e)
         {
             IBLLFactura _BLLFactura = new BLLFactura();
@@ -157,6 +181,12 @@ namespace TravelXperience.Layers.UI.Procesos
             Close();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de buscar cliente.
+        /// Permite buscar y seleccionar un cliente para la factura.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnBuscarCliente_Click(object sender, EventArgs e)
         {
             frmFiltroCliente ofrmFiltroCliente = new frmFiltroCliente();
@@ -205,51 +235,14 @@ namespace TravelXperience.Layers.UI.Procesos
                 MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
-            //ImageUtils imageUtils = new ImageUtils();
-            //IBLLCliente _BLLCliente = new BLLCliente();
-            //try
-            //{
-            //    erpError.Clear();
-
-            //    if (string.IsNullOrEmpty(this.txtClienteId.Text))
-            //    {
-            //        MessageBox.Show("Ingrese el numero de identificacion del Cliente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //        return;
-            //    }
-            //    if (!string.IsNullOrEmpty(this.txtClienteId.Text))
-            //    {
-            //        _Cliente = _BLLCliente.GetClienteByIdentificacion(this.txtClienteId.Text);
-            //    }
-            //    if (_Cliente == null)
-            //    {
-            //        MessageBox.Show("No existe el Cliente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //        return;
-            //    }
-
-            //    this.txtNombreCliente.Text = _Cliente.ToString();
-            //    this.txtClienteId.Text = _Cliente.Identificacion;
-
-            //    _EncabezadoFactura = new EncabezadoFactura
-            //    {
-            //       // IdFactura = int.Parse(txtNumeroFactura.Text),
-            //        IdCliente = _Cliente.Identificacion,
-            //        IdUsuario = Convert.ToString(cmbVendedor.SelectedValue),
-            //        Fecha = DateTime.Now,
-            //        IdTipoPago = (int)cmbTarjeta.SelectedValue,
-            //        NumeroPago = mskNoTarjeta.Text,
-            //        _ListaFacturaDetalle = new List<DetalleFactura>()
-            //    };
-
-            //}
-            //catch (Exception er)
-            //{
-            //    string msg = "";
-            //    _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
-            //    MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-            //}
+           
         }
 
+        /// <summary>
+        /// Crea un reporte PDF de la factura con todos los detalles y formatos requeridos.
+        /// </summary>
+        /// <param name="pFacturaEncabezado">Encabezado de la factura a generar en PDF</param>
+        /// <returns>Array de bytes con el contenido del PDF</returns>
         private Byte[] CrearReportePDF(EncabezadoFactura pFacturaEncabezado)
         {
             IBLLCliente bLLCliente = new BLLCliente();
@@ -305,8 +298,8 @@ namespace TravelXperience.Layers.UI.Procesos
                             {
                                 tabla.ColumnsDefinition(columns =>
                                 {
-                                    columns.RelativeColumn(2); // Código del Producto
-                                    columns.RelativeColumn(2); // Descripción
+                                    columns.RelativeColumn(2); // Código 
+                                    columns.RelativeColumn(2); // desc
                                     columns.RelativeColumn(2); // Cantidad
                                     columns.RelativeColumn(2); // Precio
                                     columns.RelativeColumn(2); // Precio en Dólares
@@ -317,9 +310,9 @@ namespace TravelXperience.Layers.UI.Procesos
                                 // Encabezado de la tabla
                                 tabla.Header(header =>
                                 {
-                                    header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Código Del Producto").FontColor("#fff");
-                                    header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Descripcion").FontColor("#fff");
-                                    header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Cantidad").FontColor("#fff");
+                                    header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Código Del Tiquete").FontColor("#fff");
+                                    header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Descuento").FontColor("#fff");
+                                    header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Cantidad de personas").FontColor("#fff");
                                     header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Precio").FontColor("#fff");
                                     header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Precio en Dólares").FontColor("#fff");
                                     header.Cell().Background("#4666FF").Padding(2).AlignCenter().Text("Impuesto").FontColor("#fff");
@@ -413,24 +406,11 @@ namespace TravelXperience.Layers.UI.Procesos
                 return pdfStream.ToArray(); // Devolver los bytes del PDF
             }
         }
-        private Tiquete GuardarTiqueteTemporal()
-        {
-            IBLLTiquete bllTiquete = new BLLTiquete();
-            Tiquete t = new Tiquete
-            {
-                IdExcursion = int.Parse(txtIdExcursion.Text),
-                Estado = true,
-                Precio = decimal.Parse(txtPrecioExcursion.Text)
-            };
-            return bllTiquete.SaveTiquete(t);
-        }
 
-        private decimal ObtenerDescuento()
-        {
-            string val = cmbDescuento.SelectedItem.ToString().Replace("%", "");
-            return decimal.Parse(val);
-        }
-
+        /// <summary>
+        /// Obtiene el porcentaje de descuento seleccionado en el combobox.
+        /// </summary>
+        /// <returns>Porcentaje de descuento como decimal</returns>
         private decimal ObtenerDescuentoSeleccionado()
         {
             try
@@ -443,6 +423,12 @@ namespace TravelXperience.Layers.UI.Procesos
         }
 
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de guardar firma.
+        /// Convierte la firma dibujada en bytes y la almacena.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnGuardarFirma_Click(object sender, EventArgs e)
         {
             using (MemoryStream ms = new MemoryStream())
@@ -491,6 +477,12 @@ namespace TravelXperience.Layers.UI.Procesos
           e.Graphics.DrawImage(bmp, 0, 0);
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de buscar excursión.
+        /// Permite buscar y seleccionar una excursión para agregar a la factura.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnBuscarExcursion_Click(object sender, EventArgs e)
         {
             frmFiltroExcursion ofrmFiltroExcursion = new frmFiltroExcursion();
@@ -518,6 +510,12 @@ namespace TravelXperience.Layers.UI.Procesos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de agregar item.
+        /// Agrega la excursión seleccionada al detalle de la factura.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             try
@@ -596,7 +594,7 @@ namespace TravelXperience.Layers.UI.Procesos
                 dgvDetalleFactura.Rows.Add(new object[]
                 {
                 detalle.NoLinea,
-                idExcursion,
+                idTiqueteGenerado,
                 txtDescripcioExcursion.Text,
                 detalle.CantidadPersonas,
                 detalle.Precio.ToString("F2"),
@@ -626,6 +624,12 @@ namespace TravelXperience.Layers.UI.Procesos
 
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de facturar.
+        /// Completa el proceso de facturación, guarda la factura y genera documentos.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void toolStripBtnFacturar_Click(object sender, EventArgs e)
         {
            try
@@ -641,17 +645,6 @@ namespace TravelXperience.Layers.UI.Procesos
                 MessageBox.Show("No hay items en la factura", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-                //Debug.WriteLine($"Factura ID: {_EncabezadoFactura.IdFactura}");
-                //Debug.WriteLine($"Cliente ID: {_EncabezadoFactura.IdCliente}");
-                //Debug.WriteLine($"Usuario ID: {_EncabezadoFactura.IdUsuario}");
-                //Debug.WriteLine($"Tipo Pago: {_EncabezadoFactura.IdTipoPago}");
-                //Debug.WriteLine($"Número Pago: {_EncabezadoFactura.NumeroPago}");
-                //Debug.WriteLine($"Items: {_EncabezadoFactura._ListaFacturaDetalle.Count}");
-
-                //if (_EncabezadoFactura.XmlFactura == null)
-                //    Debug.WriteLine("XML Factura es NULL");
-                //else
-                //    Debug.WriteLine($"XML Factura length: {_EncabezadoFactura.XmlFactura.Length}");
 
 
                 // completar encabezado: firma, numero de tarjeta, tipo pago
@@ -702,66 +695,15 @@ namespace TravelXperience.Layers.UI.Procesos
 
             }
 
-            //IBLLFactura _BLLFactura = new BLLFactura();
-            //EnviarCorreo enviarCorreo = new EnviarCorreo();
-            //IBLLCliente _BLLCliente = new BLLCliente();
-            //FacturaXml facturaXml = new FacturaXml();
-
-            //try
-            //{
-            //    if (_Cliente == null)
-            //    {
-            //        MessageBox.Show("Debe Seleccionar un Cliente", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //        this.txtClienteId.Focus();
-            //        return;
-            //    }
-
-            //    if (_EncabezadoFactura == null)
-            //    {
-            //        MessageBox.Show("No hay datos por facturar", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //        return;
-            //    }
-            //    if (_EncabezadoFactura._ListaFacturaDetalle.Count == 0)
-            //    {
-            //        MessageBox.Show("No hay items en la factura ", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //        return;
-            //    }
-
-            //    toolStripBtnFacturar.Enabled = false;
-            //    _EncabezadoFactura = _BLLFactura.SaveFactura(_EncabezadoFactura);
-
-            //    if (_EncabezadoFactura != null)
-            //    {
-            //        var pdf = CrearReportePDF(_EncabezadoFactura);
-            //        var xml = facturaXml.CrearXmlFactura(_EncabezadoFactura);
-            //        var cliente = _BLLCliente.GetClienteByIdentificacion(_EncabezadoFactura.IdCliente);
-            //        enviarCorreo.EnviarCorreoConAdjuntos($"Factura del cliente : {cliente.Nombre}", "Gracias por su compra y preferirnos",
-            //                cliente.Correo, pdf, $"Factura : {_EncabezadoFactura.IdFactura}", xml, $"Factura{_EncabezadoFactura.IdFactura}.xml");
-            //        MessageBox.Show("Facturado Correcatamente", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //        CargarDatos();
-            //    }
-            //    if (_EncabezadoFactura == null)
-            //        MessageBox.Show("Error al crear factura!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    else
-            //        toolStripBtnNuevo_Click(null, null);
-
-
-            //}
-            //catch (Exception er)
-            //{
-            //    string msg = "";
-            //    _MyLogControlEventos.ErrorFormat("Error {0}", msg.ToExceptionDetail(er, MethodBase.GetCurrentMethod()));
-            //    MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-            //}
-            //finally
-            //{
-
-            //    toolStripBtnFacturar.Enabled = true;
-            //}
+      
         }
 
         private void txtClienteId_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvDetalleFactura_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }

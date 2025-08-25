@@ -22,6 +22,10 @@ namespace TravelXperience.Layers.UI.Mantenimientos
         private static readonly ILog _MyLogControlEventos = log4net.LogManager.GetLogger("MyControlEventos");
 
 
+        /// <summary>
+        /// Cambia el estado del formulario habilitando/deshabilitando controles según la operación.
+        /// </summary>
+        /// <param name="estado">Estado de mantenimiento a establecer</param>
         private void CambiarEstado(EstadoMantenimiento estado)
         {
             erp.Clear();
@@ -54,6 +58,10 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                     break;
             }
         }
+
+        /// <summary>
+        /// Carga todas las tasas de IVA en la grilla de datos y restablece el estado del formulario.
+        /// </summary>
         private void CargarDatos()
         {
             this.CambiarEstado(EstadoMantenimiento.Ninguno);
@@ -87,6 +95,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             CargarDatos();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de borrar.
+        /// Elimina la tasa de IVA seleccionada después de confirmación.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnBorrar_Click(object sender, EventArgs e)
         {
             IBLLIva _IBLLIva = new BLLIva();
@@ -124,11 +138,23 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             Close();
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de nuevo.
+        /// Prepara el formulario para ingresar una nueva tasa de IVA.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             this.CambiarEstado(EstadoMantenimiento.Nuevo);
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de editar.
+        /// Carga los datos de la tasa de IVA seleccionada para su modificación.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnEditar_Click(object sender, EventArgs e)
         {
             Iva oIva = null;
@@ -155,8 +181,15 @@ namespace TravelXperience.Layers.UI.Mantenimientos
                 MessageBox.Show("Se ha producido el siguiente error: " + er.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+        
         }
 
+        /// <summary>
+        /// Evento que se ejecuta cuando cambia la selección en la grilla de datos.
+        /// Actualiza los controles con los datos de la tasa de IVA seleccionada.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void dgvDatos_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvDatos.SelectedRows.Count > 0)
@@ -169,6 +202,12 @@ namespace TravelXperience.Layers.UI.Mantenimientos
             }
         }
 
+        /// <summary>
+        /// Evento que se ejecuta al hacer clic en el botón de aceptar.
+        /// Guarda los datos de la tasa de IVA (nueva o editada) en la base de datos.
+        /// </summary>
+        /// <param name="sender">Objeto que generó el evento</param>
+        /// <param name="e">Argumentos del evento</param>
         private void btnAceptar_Click(object sender, EventArgs e)
         {
             Iva oIva = null;
